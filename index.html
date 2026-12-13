@@ -961,17 +961,16 @@ body.dnd-on [data-drop-class].admin-class,body.dnd-on [data-drop-class].cls-bloc
 .ab-rate i{font-style:normal;font-size:9px;font-weight:800;margin-left:1px;opacity:.7}
 .ab-bar{height:6px;border-radius:99px;background:#F0E7DA;margin-top:9px;overflow:hidden}
 .ab-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8DC8A2,#5FA97C)}
-.ab-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.ab-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 7px;border-radius:999px;
-  background:#fff;border:1px solid #EFE3D4;box-shadow:0 1px 3px rgba(122,96,72,.05);
-  font-size:10.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
-.ab-chip:active{background:#FBF3E9}
-.ab-chip.full{background:#F1FAF4;border-color:#D8EEDF}
-.ab-dot{width:6px;height:6px;border-radius:99px;flex:0 0 auto}
-.ab-chip .ab-n{font-size:10px;font-weight:800;color:var(--present)}
-.ab-chip.zero .ab-n{color:var(--unchecked)}
-.ab-chip.full .ab-n{color:#3E8F60}
-.ab-foot{margin-top:7px;text-align:center;font-size:9.5px;font-weight:700;color:#B9ADA3;letter-spacing:-.1px}
+.ab-foot{margin-top:8px;text-align:center;font-size:9.5px;font-weight:700;color:#B9ADA3;letter-spacing:-.1px}
+/* v2.8 — 아주 좁은 화면(320px·폴드 커버)에서도 요약 줄이 한 줄에 들어가도록 */
+@media (max-width:335px){
+  .ab-card{padding:11px 12px 10px}
+  .ab-head{gap:7px}
+  .ab-ico{width:30px;height:30px;border-radius:10px;font-size:15px}
+  .ab-line{font-size:10px}
+  .ab-rate{font-size:13.5px;padding:5px 6px 4px}
+  .ab-foot{font-size:9px}
+}
 /* v2.7 — 🍎 현황판 → '이번 주 출석·결석 세부 명단' 시트 (읽기 전용) */
 .ab-card[data-action]{cursor:pointer}
 .ab-card[data-action]:active{transform:scale(.994)}
@@ -1391,7 +1390,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v2.7';   // 화면에 보이는 시범용 버전
+  var APP_VERSION_LABEL = 'v2.8';   // 화면에 보이는 시범용 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -3214,6 +3213,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- v2.6 — 🍎 이번 주일 아이들 출석 현황판 (로그인 화면) ---------- */
   // 개인정보 보호를 위해 아이 이름은 쓰지 않고 숫자·비율만 보여 준다.
+  // v2.8 — 반별 숫자는 아래 반 카드(.cc-att)와 명단 창의 반 필터 칩에 있으므로 현황판 카드에서는 뺐다.
   function abShortName(n) {
     var s = String(n || '');
     return (s.length > 1 && /반$/.test(s)) ? s.slice(0, -1) : s;
@@ -3242,18 +3242,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var line = b.total
       ? '<span>총 <b>' + b.p + '</b> / ' + b.total + '명 출석</span> <span>· 결석 ' + b.a + '</span> <span>· 미체크 ' + b.u + '</span>'
       : '<span>아직 등록된 아이가 없어요</span>';
-    var chips = b.rows.filter(function (r) { return r.n.total > 0; }).map(function (r) {
-      var full = !!r.n.total && r.n.p === r.n.total;
-      return '<button type="button" class="ab-chip' + (full ? ' full' : '') + (r.n.p ? '' : ' zero') + '"' +
-          ' data-action="ab-summary" data-cls="' + r.c.id + '"' +
-          ' aria-label="' + esc(r.c.name + ' ' + r.n.total + '명 중 ' + r.n.p + '명 출석 · 눌러서 이번 주 출석·결석 명단 보기') + '">' +
-          '<span class="ab-dot" style="background:' + r.meta.color + '"></span>' +
-          '<span class="ab-nm">' + esc(abShortName(r.c.name)) + '</span> ' +
-          '<span class="ab-n">' + r.n.p + '/' + r.n.total + '</span>' +
-        '</button>';
-    }).join('');
     return '<section class="ab-card" data-action="ab-summary" data-cls="all" tabindex="0" role="button"' +
-        ' aria-label="' + esc(fmtMD(b.dk) + ' 주일 출석 현황 · 눌러서 이번 주 출석·결석 명단 보기') + '">' +
+        ' aria-label="' + esc(fmtMD(b.dk) + ' 주일 출석 현황 · 눌러서 전체 출석·결석 명단 보기') + '">' +
         '<div class="ab-head">' +
           '<span class="ab-ico" aria-hidden="true">🍎</span>' +
           '<span class="ab-tx">' +
@@ -3263,8 +3253,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
           '<span class="ab-rate">' + b.rate + '<i>%</i></span>' +
         '</div>' +
         (b.total ? '<div class="ab-bar"><i style="width:' + b.rate + '%"></i></div>' : '') +
-        (chips ? '<div class="ab-chips">' + chips + '</div>' : '') +
-        (chips ? '<div class="ab-foot">눌러서 이번 주 출석·결석 명단 보기 ›</div>' : '') +
+        '<div class="ab-foot">눌러서 전체 출석·결석 명단 보기 ›</div>' +
       '</section>';
   }
 

@@ -55,6 +55,11 @@
    v2.3 — 🐑 순복이 가져간 친구를 로그인(메인) 화면에서도 바로 고르기: 반에 입장하지 않아도
           순복이 창의 [🐑 이번 주 고르기] 탭에서 모든 반 친구를 골라 저장·메모·기록 지우기
           (반에 입장한 선생님·관리자의 기존 권한과 화면은 그대로)
+   v2.4 — 🙏 기도제목이 새 주일에 지워져 보이지 않게: 그 주일에 적은 기도제목이 없으면 가장 가까운
+          지난 주일 기도제목을 그대로 이어받아 기도 탭·출석 카드·아이 정보에 보여 준다(이어받음 표시).
+          새로 쓰면 그 주일에 기록되고, [지우기]를 누른 주일부터는 이어받지 않는다.
+          👩‍🏫 선생님 출석·불참 달력: 한 달 달력에서 날짜를 골라 선생님의 불참(사유)을 원탭으로 등록·취소,
+          출석 화면 담당 선생님 표기에 '❌ 불참(사유)' 배지 (att:__tabsence 행 · 기존 자료는 그대로)
    ========================================================= */
 :root{
   --bg:#FAF6EF;
@@ -910,6 +915,58 @@ body.dnd-on [data-drop-class].admin-class,body.dnd-on [data-drop-class].cls-bloc
 .admin-row.tools{flex-wrap:wrap;gap:6px}
 .class-teachers{font-size:10.5px;line-height:1.5;color:var(--muted);font-weight:700;word-break:keep-all}
 
+/* ============ v2.4 — 🙏 기도제목 이어받기 · 👩‍🏫 선생님 불참 달력 ============ */
+.pr-carry{margin-top:6px;font-size:10.5px;font-weight:800;color:#6A5CAE;background:#F6F4FD;border-radius:9px;padding:4px 8px;display:inline-block}
+.pr-note-carry{margin:0 0 10px;padding:9px 11px;border-radius:12px;background:#F6F4FD;border:1px dashed #DED7F5;color:#6A5CAE;font-size:11px;font-weight:700;line-height:1.55}
+.t-ab{color:#B25A60;font-weight:800;white-space:nowrap}
+.tcal-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.tcal-card .tc-ico{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:#EAF7F3}
+.tcal-card .tc-tx{flex:1;min-width:0}
+.tcal-card .tc-tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.tcal-card .tc-tx small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcal-card .tc-n{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#FBECEE;color:#B25A60}
+.tcal-card .tc-n.none{background:var(--bg-soft);color:var(--muted)}
+.tc-nav{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.tc-nav .mn-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#FFFDF9;font-size:15px;color:var(--ink-soft)}
+.tc-nav .tc-mid{flex:1;text-align:center;font-size:14px;font-weight:800;letter-spacing:-.2px}
+.tc-nav .tc-today{font-size:10.5px;font-weight:800;color:#2E7E70;background:#EAF7F3;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.tc-wd,.tc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.tc-wd span{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:2px 0}
+.tc-wd span.sun{color:#C9777E}
+.tc-cell{position:relative;height:44px;border-radius:11px;border:1px solid #F4EDE2;background:#FFFDF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:800;color:var(--ink-soft)}
+.tc-cell.empty{background:transparent;border-color:transparent}
+.tc-cell.sun .tc-d{color:#C9777E}
+.tc-cell.today{border-color:#D7C4A8}
+.tc-cell.sel{background:var(--primary);border-color:var(--primary-dark)}
+.tc-cell.sel .tc-d{color:#fff}
+.tc-cell.has{background:#FBECEE}
+.tc-cell.has.sel{background:var(--primary)}
+.tc-cell .tc-n{position:absolute;top:3px;right:4px;min-width:14px;height:14px;border-radius:999px;background:#D4787F;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;padding:0 3px}
+.tc-legend{display:flex;gap:10px;margin:7px 2px 0;font-size:9.5px;color:var(--muted);font-weight:700}
+.ta-head{display:flex;align-items:center;gap:6px;padding:12px 2px 2px;font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.ta-head small{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.ta-cls{padding:4px 0 0}
+.ta-cls-h{display:flex;align-items:center;gap:6px;padding:5px 2px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.ta-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:5px}
+.ta-row.absent{background:#FBECEE;border-color:#F0D8DA}
+.ta-row .ta-nm{font-size:12.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-row .ta-st{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-row.absent .ta-st{color:#B25A60}
+.ta-row button{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:5px 10px;background:var(--bg-soft);color:var(--ink-soft)}
+.ta-row.absent button{background:#fff;color:#B25A60;border:1px solid #F0D8DA}
+.ta-row .ta-ro{flex:0 0 auto;font-size:9.5px;color:var(--muted);font-weight:700}
+.tup{margin-top:10px;border-top:1px solid #F6F0E7;padding-top:8px}
+.tup-h{font-size:10.5px;font-weight:800;color:var(--muted);padding:0 2px 4px}
+.tup-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.tup-row .d{font-weight:800;color:var(--ink-soft);flex:0 0 52px}
+.tup-row .n{color:#B25A60;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ab-hint{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--muted);font-weight:700}
+.rq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 11px}
+.rq-chips button{font-size:11px;font-weight:800;padding:7px 11px;border-radius:999px;background:#F6F4FD;color:#6A5CAE;border:1px solid #DED7F5}
+.rq-chips button.on{background:#6A5CAE;border-color:#6A5CAE;color:#fff}
+.tf-who{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:var(--bg-soft);margin-bottom:11px;font-size:12px;font-weight:800}
+.tf-who small{font-size:10.5px;color:var(--muted);font-weight:700}
+
 /* ---------------- 탭바 ---------------- */
 .tabbar{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;
@@ -1246,7 +1303,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v2.3';   // 화면에 보이는 시범용 버전
+  var APP_VERSION_LABEL = 'v2.4';   // 화면에 보이는 시범용 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -1393,6 +1450,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     mgMoveOpen: false,         // v2.2 — 아이 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
     tMoveOpen: false           // v2.2 — 선생님 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
   };
+
+  // v2.4 — 선생님 출석·불참 달력 창의 상태 (달력에서 고른 날짜 · 사유 입력 중인 선생님)
+  var tcal = { y: null, m: null, date: null, edit: null };
 
   /* =========================================================
      3. 유틸
@@ -1863,6 +1923,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       // v2.1 — 순복이 가져간 친구(주일별) · 선생님 기도제목(선생님별). 처음엔 비어 있고, 쓴 사람부터 채워진다
       soonboki: {},
       teacherPrayers: {},
+      // v2.4 — 선생님 출석·불참 달력 (날짜별). 처음엔 비어 있고, 표시한 사람부터 채워진다
+      teacherAbsence: {},
       // v0.6 — 반 선생님은 확인 한 번으로 입장. 이 잠금을 켜야 반별 4자리 PIN을 물어본다
       classPinEnabled: false
     };
@@ -2018,6 +2080,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       // v2.1 — 새로 생긴 기록은 없으면 빈 객체. 예전 저장값·서버 자료는 건드리지 않고 그대로 살린다
       soonboki: normSoonboki(src.soonboki),
       teacherPrayers: normTeacherPrayers(src.teacherPrayers),
+      // v2.4 — 선생님 출석·불참 달력 기록 (없으면 빈 객체, 예전 저장값은 그대로)
+      teacherAbsence: normTeacherAbsence(src.teacherAbsence),
       // v0.6 — 반별 PIN 잠금 스위치 (기본 OFF, 켜면 반 카드에서 4자리 PIN을 물어본다)
       classPinEnabled: (typeof src.classPinEnabled === 'boolean') ? src.classPinEnabled : false
     };
@@ -2075,6 +2139,54 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       };
     });
     return out;
+  }
+
+  // v2.4 — 선생님 불참은 { 'YYYY-MM-DD': { 선생님id: { reason, by, byName, at } } }
+  //  사유가 빈 기록은 '불참 취소' 표시로 남긴다 (다른 기기에서 되살아나지 않게). 60일이 지난 취소 표시는 정리.
+  function normTeacherAbsence(src) {
+    var out = {};
+    if (!src || typeof src !== 'object' || Object.prototype.toString.call(src) === '[object Array]') return out;
+    var horizon = Date.now() - 60 * 86400000;
+    Object.keys(src).forEach(function (d) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      var day = src[d];
+      if (!day || typeof day !== 'object' || Object.prototype.toString.call(day) === '[object Array]') return;
+      var rows = {};
+      Object.keys(day).forEach(function (tid) {
+        var e = day[tid];
+        if (!e || typeof e !== 'object') return;
+        var reason = (typeof e.reason === 'string') ? e.reason.trim().slice(0, 40) : '';
+        var at = Number(e.at) || 0;
+        if (!reason && at < horizon) return;
+        rows[String(tid)] = {
+          reason: reason,
+          by: (typeof e.by === 'string') ? e.by : null,
+          byName: String(e.byName || '').slice(0, 30),
+          at: at
+        };
+      });
+      if (Object.keys(rows).length) out[d] = rows;
+    });
+    return out;
+  }
+  // 두 기기의 불참 기록을 날짜·선생님별로 더 늦게 적은 것으로 합친다
+  function mergeTeacherAbsence(localMap, remoteMap) {
+    var out = {};
+    [remoteMap, localMap].forEach(function (src) {
+      if (!src || typeof src !== 'object') return;
+      Object.keys(src).forEach(function (d) {
+        var day = src[d];
+        if (!day || typeof day !== 'object') return;
+        if (!out[d]) out[d] = {};
+        Object.keys(day).forEach(function (tid) {
+          var e = day[tid];
+          if (!e || typeof e !== 'object') return;
+          var cur = out[d][tid];
+          if (!cur || (Number(e.at) || 0) >= (Number(cur.at) || 0)) out[d][tid] = e;
+        });
+      });
+    });
+    return normTeacherAbsence(out);
   }
 
   // v2.1 — 선생님 기도제목은 { 선생님 id: { text, by, byName, at } } · 빈 글은 저장하지 않는다
@@ -2379,10 +2491,28 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return r && r.note ? r.note : '';
   }
 
-  /* ---------- 주간 기도제목 ---------- */
-  function prayerOf(week, childId) {
-    var w = data.prayers && data.prayers[week];
-    return w ? (w[childId] || null) : null;
+  /* ---------- 주간 기도제목 · v2.4 이어받기 ---------- */
+  // v2.4 — 새 주일이 되어도 지난 기도제목이 지워진 것처럼 보이지 않게,
+  //  그 주일에 적은 기록이 없으면 가장 가까운 지난 주일의 기도제목을 그대로 이어받는다.
+  //  돌려주는 값: { p: 기도제목(없으면 null), week: 실제 적힌 주일, own: 그 주일에 적었나 }
+  //  빈 기록(text:'')을 만나면 거기서 멈춘다 — [지우기]를 누른 주일부터는 이어받지 않는다.
+  function prayerFind(week, childId) {
+    if (!data || !data.prayers) return { p: null, week: null, own: false };
+    var w = data.prayers[week];
+    if (w && w[childId]) return { p: (w[childId].text ? w[childId] : null), week: week, own: true };
+    var keys = Object.keys(data.prayers).filter(function (k) { return k < week; }).sort().reverse();
+    for (var i = 0; i < keys.length; i++) {
+      var day = data.prayers[keys[i]];
+      if (!day || !day[childId]) continue;
+      return { p: (day[childId].text ? day[childId] : null), week: keys[i], own: false };
+    }
+    return { p: null, week: null, own: false };
+  }
+  function prayerOf(week, childId) { return prayerFind(week, childId).p; }
+  // 이어받은 기도제목인가 — 화면에 '지난 M/D 기도제목'이라고 알려 주려고
+  function prayerCarried(week, childId) {
+    var r = prayerFind(week, childId);
+    return (r.p && !r.own) ? r : null;
   }
   function prayerCount(p) {
     return p && p.prayed ? p.prayed.length : 0;
@@ -2410,12 +2540,21 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     if (!data.prayers[week]) data.prayers[week] = {};
     var t = String(text == null ? '' : text).trim();
     var t2 = currentTeacher();
-    if (!t) { delete data.prayers[week][childId]; return; }
-    var prev = data.prayers[week][childId] || { prayed: [] };
+    if (!t2) return;
+    var byName = t2.role === 'admin' ? t2.name : className(t2.classId);
+    // v2.4 — 내용을 비우면 그 주일에는 '지움' 기록을 남긴다 (지난 기도제목이 다시 이어받아지지 않게)
+    if (!t) {
+      var gone = data.prayers[week][childId] || prayerFind(week, childId).p || { prayed: [] };
+      data.prayers[week][childId] = {
+        text: '', by: actorKey(), byName: byName, at: Date.now(), prayed: gone.prayed || []
+      };
+      return;
+    }
+    var prev = data.prayers[week][childId] || prayerFind(week, childId).p || { prayed: [] };
     data.prayers[week][childId] = {
       text: t,
       by: actorKey(),
-      byName: t2.role === 'admin' ? t2.name : className(t2.classId),
+      byName: byName,
       at: Date.now(),
       prayed: prev.prayed || []
     };
@@ -2513,6 +2652,88 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return !!(tr && (tr.classIds || []).indexOf(t.classId) >= 0);
   }
   function tpDateText(at) { return at ? fmtMD(iso(new Date(at))) : ''; }
+
+  /* =========================================================
+     6-3. v2.4 — 👩‍🏫 선생님 출석·불참 달력
+     주일(또는 행사日)에 못 나오는 선생님을 날짜별로 남긴다.
+       data.teacherAbsence = { 'YYYY-MM-DD': { 선생님id: { reason, by, byName, at } } }
+     서버에는 att:__tabsence 한 줄로 간다 (v2.1의 att:__soonboki · att:__tprayer와 같은 방식).
+     기존 기기·기존 자료는 건드리지 않고, 이 키를 모르는 화면은 그냥 무시한다.
+     ========================================================= */
+  function tAbsLog() {
+    if (!data.teacherAbsence || typeof data.teacherAbsence !== 'object' ||
+        Object.prototype.toString.call(data.teacherAbsence) === '[object Array]') {
+      data.teacherAbsence = {};
+    }
+    return data.teacherAbsence;
+  }
+  // 그 날 불참 기록이 있으면 돌려준다 (사유가 빈 기록은 '취소됨'으로 보고 없는 것으로 본다)
+  function tAbsOf(dateKey, teacherId) {
+    var day = tAbsLog()[dateKey];
+    var e = day ? day[teacherId] : null;
+    return (e && e.reason) ? e : null;
+  }
+  function tAbsCount(dateKey) {
+    var day = tAbsLog()[dateKey] || {};
+    var n = 0;
+    Object.keys(day).forEach(function (id) {
+      if (day[id] && day[id].reason && teacherById(id)) n++;
+    });
+    return n;
+  }
+  // 그 날 불참인 선생님 목록 — { t: 선생님, e: 기록 }. classId를 주면 그 반만
+  function tAbsList(dateKey, classId) {
+    var out = [];
+    data.teachers.forEach(function (tr) {
+      if (classId && (tr.classIds || []).indexOf(classId) < 0) return;
+      var e = tAbsOf(dateKey, tr.id);
+      if (e) out.push({ t: tr, e: e });
+    });
+    return out;
+  }
+  // 누가 적을 수 있나 — 관리자는 모두, 반 선생님은 자기 반 선생님만
+  function canMarkAbsence(t, tr) {
+    if (!t || !tr) return false;
+    if (t.role === 'admin') return true;
+    return !!t.classId && ((tr.classIds || []).indexOf(t.classId) >= 0 || tr.classId === t.classId);
+  }
+  function tAbsActorName() {
+    var t = currentTeacher();
+    if (!t) return '';
+    if (t.role === 'admin') return t.name || '관리자';
+    return (t.className || className(t.classId)) + ' 교사';
+  }
+  function tAbsSet(dateKey, teacherId, reason) {
+    var tr = teacherById(teacherId);
+    if (!tr || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+    var r = String(reason == null ? '' : reason).trim().slice(0, 40);
+    if (!r) return false;
+    var log = tAbsLog();
+    if (!log[dateKey]) log[dateKey] = {};
+    log[dateKey][teacherId] = { reason: r, by: actorKey(), byName: tAbsActorName(), at: Date.now() };
+    return true;
+  }
+  // 불참 취소 — 다른 기기에서 되살아나지 않게 '취소됨(빈 사유)' 기록을 남긴다
+  function tAbsClear(dateKey, teacherId) {
+    var log = tAbsLog();
+    if (!log[dateKey]) return false;
+    if (!log[dateKey][teacherId]) return false;
+    log[dateKey][teacherId] = { reason: '', by: actorKey(), byName: tAbsActorName(), at: Date.now() };
+    return true;
+  }
+  // 선생님을 명단에서 지울 때 그 선생님의 불참 기록도 함께 정리
+  function purgeTeacherAbsence(ids) {
+    var set = {};
+    (ids || []).forEach(function (id) { set[id] = true; });
+    var log = tAbsLog();
+    Object.keys(log).forEach(function (d) {
+      var day = log[d];
+      if (!day || typeof day !== 'object') { delete log[d]; return; }
+      Object.keys(day).forEach(function (tid) { if (set[tid]) delete day[tid]; });
+      if (!Object.keys(day).length) delete log[d];
+    });
+  }
+
   function kidsOf(classId, dateKey) {
     return data.children.filter(function (c) {
       if (classId && c.classId !== classId) return false;
@@ -2928,6 +3149,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
           '<b>한 주 동안 순복이와 함께 지내요.</b> 로그인 화면 맨 위 <span class="k">이번 주 순복이</span> 카드나 출석 화면의 순복이 카드를 누르면 이번 주와 <span class="k">지난 기록</span>을 볼 수 있어요. 로그인 화면에서도 [🐑 이번 주 고르기] 탭에서 누가 가져갔는지 한 번 눌러 고르고, 한 줄 메모도 남길 수 있어요.') +
         item('🙏', '선생님 기도제목',
           '<span class="k">기도</span> 탭에 선생님 기도제목이 <b>바로 보여요</b>. 내 이름을 누르면 내 기도제목을 적고 고칠 수 있어요(관리자 PIN 필요 없음). 다른 반은 보기만 돼요.') +
+        item('🔁', '기도제목 이어받기',
+          '새 주일이 되어도 지난 기도제목이 지워지지 않아요. 그 주일에 적은 기도제목이 없으면 <b>가장 가까운 지난 주일 기도제목을 그대로 이어받아</b> 기도 탭·출석 카드에 보여 줘요. 고쳐서 저장하면 이번 주일 기도제목으로 새로 적히고, <span class="k">지우기</span>를 누른 주일부터는 이어받지 않아요.') +
+        item('👩‍🏫', '선생님 출석·불참 달력',
+          '출석 화면의 <span class="k">선생님 출석·불참 달력</span>을 누르면 한 달 달력이 열려요. 날짜를 고르고 선생님을 눌러 <b>불참 사유</b>(출장 · 한국 방문 · 몸살 …)를 적으면, 그 날 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b> 배지로 보여요. 같은 것을 다시 눌러 취소할 수 있어요.') +
       '</div>' +
       '<div class="help-foot">머리글의 <b>순복이 얼굴</b>이나 <b>?</b>를 누르면 언제든 이 안내를 다시 볼 수 있어요.</div>' +
       '<button type="button" class="btn primary help-close" data-action="modal-close">알겠어요</button>';
@@ -3637,7 +3862,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<div class="group-head">' +
           '<span class="dot" style="background:' + classMeta(c.id).color + '"></span>' +
           '<span>' + esc(c.name) + '</span>' +
-          '<span class="sub">' + (c.desc ? esc(c.desc) + ' · ' : '') + esc(teacherNamesText(c.id)) + '</span>' +
+          '<span class="sub">' + (c.desc ? esc(c.desc) + ' · ' : '') + teacherNamesAbsHtml(c.id, dateKey) + '</span>' +
           '<span class="cnt">' + st.p + '/' + st.total + '</span>' +
         '</div>';
       if (c.id === NEW_FRIEND_CLASS && (isAdmin || canAddNewFriend(t))) {
@@ -3657,7 +3882,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<button class="add-btn" data-action="new-friend">+ 새친구 등록</button>'
       : '';
 
-    return noticeHtml() + dateBar + chips + summary + sbCardHtml(t) + rosterHtml(t, cls) + readOnly + bStrip + tStrip + gradStripHtml() +
+    return noticeHtml() + dateBar + chips + summary + tcalCardHtml(t) + sbCardHtml(t) + rosterHtml(t, cls) + readOnly + bStrip + tStrip + gradStripHtml() +
       '<div class="section-title"><span>출석 명단 <small>' + esc(fmtLong(dateKey)) + ' ' + fmtWk(dateKey) + '</small></span></div>' +
       list + addBtn;
   }
@@ -3669,12 +3894,25 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       '</button>';
   }
 
+  // v2.4 — 고른 주일에 ❌ 불참인 선생님은 이름 옆에 '❌ 불참(사유)' 배지
+  // 선생님 이름 + 그 날 불참 배지 (HTML — 이름은 이 함수에서 escape 한다)
+  function teacherNamesAbsHtml(classId, dateKey) {
+    var ts = teachersOfClass(classId);
+    if (!ts.length) return '선생님 미배정';
+    return ts.map(function (tr) {
+      var e = dateKey ? tAbsOf(dateKey, tr.id) : null;
+      return esc(tr.name) + (e
+        ? ' <span class="t-ab">❌ 불참' + (e.reason ? '(' + esc(e.reason) + ')' : '') + '</span>'
+        : '');
+    }).join(' · ');
+  }
   // v0.9 — 담당 선생님 명단 — 반마다 누가 맡고 있는지 누구나 보고, 필요하면 펼쳐서 전번을 본다
   function rosterHtml(t, cls) {
     var mine = (cls && cls !== 'all') ? cls : (t.role === 'admin' ? null : t.classId);
+    var mineAbs = mine ? tAbsList(ui.date, mine).length : tAbsList(ui.date).length;
     var headNames = mine
-      ? (className(mine) + ' · ' + teacherNamesText(mine, ', '))
-      : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명');
+      ? (className(mine) + ' · ' + teacherNamesText(mine, ', ') + (mineAbs ? ' · ❌ ' + mineAbs + '명 불참' : ''))
+      : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명' + (mineAbs ? ' · ❌ ' + mineAbs + '명 불참' : ''));
     var open = !!ui.rosterOpen;
     var body = data.classes.map(function (c) {
       var ts = teachersOfClass(c.id);
@@ -3683,7 +3921,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
         '<span class="rb-nm">' + meta.emoji + ' ' + esc(c.name) + '</span>' +
         '<span class="rb-t' + (ts.length ? '' : ' none') + '">' +
-          (ts.length ? esc(ts.map(function (x) { return x.name; }).join(' · ')) : '선생님 미배정') + '</span>' +
+          teacherNamesAbsHtml(c.id, ui.date) + '</span>' +
         (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
       '</div>';
     }).join('');
@@ -3695,6 +3933,177 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       '</button>' +
       (open ? '<div class="roster-body">' + body + '</div>' : '') +
     '</div>';
+  }
+
+  /* ---------- v2.4 — 👩‍🏫 선생님 출석·불참 달력 ---------- */
+  function tcalCardHtml(t) {
+    var dateKey = ui.date;
+    var list = tAbsList(dateKey);
+    var names = list.map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ');
+    return '<button type="button" class="tcal-card" data-action="tcal-open" data-date="' + dateKey + '" aria-label="선생님 출석·불참 달력 열기">' +
+        '<span class="tc-ico">👩‍🏫</span>' +
+        '<span class="tc-tx"><b>선생님 출석·불참 달력</b><small>' +
+          esc(fmtMD(dateKey)) + ' ' + esc(fmtWk(dateKey)) + ' · ' +
+          (list.length ? esc(names) : '불참 선생님 없음') + '</small></span>' +
+        '<span class="tc-n' + (list.length ? '' : ' none') + '">' + (list.length ? '❌ ' + list.length + '명' : '0명') + '</span>' +
+      '</button>';
+  }
+  function tcalMonthText() { return tcal.y + '년 ' + tcal.m + '월'; }
+  function tcalOpen(dateKey) {
+    var key = dateKey || ui.date || todayISO();
+    var d = parseISO(key);
+    tcal.date = key;
+    tcal.y = d.getFullYear();
+    tcal.m = d.getMonth() + 1;
+    tcal.edit = null;
+    openModal(tcalModalHtml(currentTeacher()));
+  }
+  function tcalGridHtml() {
+    var lead = new Date(tcal.y, tcal.m - 1, 1).getDay();
+    var days = new Date(tcal.y, tcal.m, 0).getDate();
+    var today = todayISO();
+    var cells = '';
+    for (var i = 0; i < lead; i++) cells += '<span class="tc-cell empty"></span>';
+    for (var d = 1; d <= days; d++) {
+      var key = tcal.y + '-' + pad2(tcal.m) + '-' + pad2(d);
+      var dow = new Date(tcal.y, tcal.m - 1, d).getDay();
+      var cnt = tAbsCount(key);
+      var cls = 'tc-cell' + (dow === 0 ? ' sun' : '') + (key === today ? ' today' : '') +
+        (key === tcal.date ? ' sel' : '') + (cnt ? ' has' : '');
+      cells += '<button type="button" class="' + cls + '" data-action="tcal-day" data-date="' + key + '"' +
+        ' aria-label="' + tcal.m + '월 ' + d + '일 ' + (cnt ? '불참 ' + cnt + '명' : '불참 없음') + '"' +
+        (key === tcal.date ? ' aria-current="date"' : '') + '>' +
+        '<span class="tc-d">' + d + '</span>' + (cnt ? '<span class="tc-n">' + cnt + '</span>' : '') + '</button>';
+    }
+    var rest = (7 - ((lead + days) % 7)) % 7;
+    for (var j = 0; j < rest; j++) cells += '<span class="tc-cell empty"></span>';
+    return '<div class="tc-wd">' + WD.map(function (w, i) {
+        return '<span' + (i === 0 ? ' class="sun"' : '') + '>' + w + '</span>';
+      }).join('') + '</div>' +
+      '<div class="tc-grid">' + cells + '</div>';
+  }
+  function tAbsRowHtml(t, dateKey, tr) {
+    var e = tAbsOf(dateKey, tr.id);
+    var can = canMarkAbsence(t, tr);
+    var btn = can
+      ? '<button type="button" data-action="tcal-edit" data-teacher="' + tr.id + '">' + (e ? '고치기' : '❌ 불참 표시') + '</button>'
+      : '<span class="ta-ro">보기만</span>';
+    return '<div class="ta-row' + (e ? ' absent' : '') + '">' +
+      '<span class="ta-nm">' + esc(tr.name) + '</span>' +
+      '<span class="ta-st">' + (e ? '❌ 불참 · ' + esc(e.reason) : '참석') + '</span>' + btn +
+    '</div>';
+  }
+  function tcalTeacherListHtml(t) {
+    var dateKey = tcal.date;
+    var out = '';
+    data.classes.forEach(function (c) {
+      var ts = teachersOfClass(c.id);
+      if (!ts.length) return;
+      var meta = classMeta(c.id);
+      out += '<div class="ta-cls"><div class="ta-cls-h">' +
+          '<span style="width:7px;height:7px;border-radius:99px;background:' + meta.color + '"></span>' +
+          meta.emoji + ' ' + esc(c.name) + '</div>' +
+        ts.map(function (tr) { return tAbsRowHtml(t, dateKey, tr); }).join('') + '</div>';
+    });
+    var loose = data.teachers.filter(function (tr) { return !(tr.classIds || []).length; });
+    if (loose.length) {
+      out += '<div class="ta-cls"><div class="ta-cls-h">🕊️ 미배정</div>' +
+        loose.map(function (tr) { return tAbsRowHtml(t, dateKey, tr); }).join('') + '</div>';
+    }
+    return out || '<div class="card empty" style="padding:15px">선생님 명단이 비어 있어요.</div>';
+  }
+  function tcalUpcomingHtml() {
+    var base = iso(mostRecentSunday(new Date()));
+    var rows = '';
+    for (var i = 0; i < 8; i++) {
+      var k = iso(addDays(parseISO(base), 7 * i));
+      var list = tAbsList(k);
+      if (!list.length) continue;
+      rows += '<button type="button" class="tup-row" data-action="tcal-day" data-date="' + k + '">' +
+        '<span class="d">' + esc(fmtMD(k)) + '</span>' +
+        '<span class="n">' + esc(list.map(function (x) { return x.t.name + ' ' + x.e.reason; }).join(' · ')) + '</span></button>';
+    }
+    return rows ? '<div class="tup"><div class="tup-h">다가오는 주일 불참</div>' + rows + '</div>' : '';
+  }
+  function tcalModalHtml(t) {
+    if (tcal.edit) return tAbsFormHtml(t);
+    var dateKey = tcal.date;
+    var n = tAbsCount(dateKey);
+    return '<div class="modal-head"><div><h3>선생님 출석·불참 달력</h3>' +
+        '<p>날짜를 골라 못 나오는 선생님을 표시해 두세요</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">✕</button></div>' +
+      '<div class="tc-nav">' +
+        '<button class="mn-btn" data-action="tcal-prev" aria-label="지난 달">‹</button>' +
+        '<span class="tc-mid">' + tcalMonthText() + '</span>' +
+        '<button class="mn-btn" data-action="tcal-next" aria-label="다음 달">›</button>' +
+        '<button class="tc-today" data-action="tcal-today">오늘</button>' +
+      '</div>' +
+      tcalGridHtml() +
+      '<div class="tc-legend"><span>🔴 숫자 = 그 날 불참 선생님 수</span><span>일요일 = 주일</span></div>' +
+      '<div class="ta-head">' + esc(fmtLong(dateKey)) + ' ' + esc(fmtWk(dateKey)) +
+        '<small>' + (n ? '불참 ' + n + '명' : '불참 없음') + '</small></div>' +
+      tcalTeacherListHtml(t) +
+      tcalUpcomingHtml() +
+      '<div class="ab-hint">고른 날의 불참은 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b>으로 보여요.' +
+        (t.role === 'admin' ? ' 관리자는 모든 선생님을 표시할 수 있어요.' : ' 반 선생님은 자기 반 선생님만 표시할 수 있어요.') + '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="modal-close">닫기</button></div>';
+  }
+  function tAbsFormHtml(t) {
+    var tr = teacherById(tcal.edit);
+    if (!tr) { tcal.edit = null; return tcalModalHtml(t); }
+    var e = tAbsOf(tcal.date, tr.id);
+    var can = canMarkAbsence(t, tr);
+    var quick = ['출장', '한국 방문', '몸살 · 아픔', '가정 사정', '다른 일'];
+    return '<div class="modal-head"><div><h3>' + esc(tr.name) + ' 선생님 불참</h3>' +
+        '<p>' + esc(fmtLong(tcal.date)) + ' ' + esc(fmtWk(tcal.date)) + '</p></div>' +
+        '<button class="x-btn" data-action="tcal-back" aria-label="달력으로">✕</button></div>' +
+      '<div class="tf-who">👩‍🏫 ' + esc(tr.name) + ' <small>' +
+        esc((tr.classIds || []).map(className).join(' · ') || '미배정') + '</small></div>' +
+      (can ? '' : '<div class="readonly-note"><span>🔒</span><span>다른 반 선생님은 그 반 선생님만 표시할 수 있어요.</span></div>') +
+      '<form id="absenceForm" novalidate>' +
+        '<label class="field"><span>불참 사유 <em>예: 출장 · 한국 방문 · 몸살</em></span>' +
+          '<input class="input" name="reason" type="text" maxlength="40" autocomplete="off" value="' +
+            esc(e ? e.reason : '') + '" placeholder="예: 출장"></label>' +
+        '<div class="rq-chips">' + quick.map(function (q) {
+          return '<button type="button" data-action="tcal-reason" data-reason="' + esc(q) + '">' + esc(q) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="form-error" id="taError" hidden></div>' +
+        '<div class="modal-actions">' +
+          (e && can ? '<button type="button" class="btn ghost" data-action="tcal-clear" data-teacher="' + tr.id + '" style="color:#B25A60">불참 취소</button>' : '') +
+          '<button type="button" class="btn ghost" data-action="tcal-back">취소</button>' +
+          (can ? '<button type="submit" class="btn primary">' + (e ? '고쳐서 저장' : '불참 등록') + '</button>' : '') +
+        '</div>' +
+      '</form>' +
+      '<div class="ab-hint">등록하면 그 날 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b>으로 보여요.</div>';
+  }
+  function submitAbsence(form) {
+    var tr = teacherById(tcal.edit);
+    var t = currentTeacher();
+    if (!tr) { closeModal(); return; }
+    if (!canMarkAbsence(t, tr)) { toast('그 반 선생님만 표시할 수 있어요.'); return; }
+    var reason = String(new FormData(form).get('reason') || '').trim();
+    var errEl = document.getElementById('taError');
+    if (!reason) {
+      if (errEl) { errEl.textContent = '불참 사유를 적어 주세요 (예: 출장).'; errEl.hidden = false; }
+      return;
+    }
+    var dk = tcal.date;
+    tAbsSet(dk, tr.id, reason);
+    save();
+    tcal.edit = null;
+    render();
+    openModal(tcalModalHtml(currentTeacher()));
+    toast(tr.name + ' 선생님 ' + fmtMD(dk) + ' 불참(' + reason.slice(0, 20) + ')을 기록했어요');
+  }
+  function tcalClearAbsence(teacherId) {
+    var tr = teacherById(teacherId);
+    if (!tr || !canMarkAbsence(currentTeacher(), tr)) { toast('그 반 선생님만 바꿀 수 있어요.'); return; }
+    tAbsClear(tcal.date, tr.id);
+    save();
+    tcal.edit = null;
+    render();
+    openModal(tcalModalHtml(currentTeacher()));
+    toast(tr.name + ' 선생님 불참을 취소했어요 · 참석으로 돌려놨어요');
   }
 
   /* ---------- v1.8 — 명단 정리의 아이 줄 · v2.2 한 카드에서 이동·삭제 ---------- */
@@ -3866,8 +4275,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     data.classes.forEach(function (c, i) { order[c.id] = i; });
     var rows = [];
     scope.forEach(function (k) {
-      var p = prayerOf(week, k.id);
-      rows.push({ k: k, p: (p && p.text) ? p : null });
+      var f = prayerFind(week, k.id);
+      var p = f.p;
+      rows.push({ k: k, p: (p && p.text) ? p : null, from: (p && p.text && !f.own) ? f.week : null });
       var own = t.classId === k.classId ? 0 : 1;
       rows[rows.length - 1].own = own;
     });
@@ -3893,6 +4303,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
             (editable ? '<button class="edit" data-action="prayer-edit" data-child="' + k.id + '">✏️ 수정</button>' : '') +
           '</div>' +
           '<div class="pr-text">' + esc(p.text) + '</div>' +
+          (r.from ? '<div class="pr-carry">🔁 ' + esc(fmtMD(r.from)) + ' 기도제목을 그대로 이어받았어요</div>' : '') +
           '<div class="pr-foot">' +
             '<span class="pr-by">' + esc(prayerByText(p)) + '</span>' +
             '<button class="amen-btn' + (on ? ' on' : '') + '" data-action="prayer-amen" data-child="' + k.id + '" data-week="' + week + '">' +
@@ -4862,7 +5273,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var n = 0;
     for (var i = 1; i <= 8 && n < (limit || 3); i++) {
       var w = iso(addDays(parseISO(week), -7 * i));
-      var p = prayerOf(w, c.id);
+      // v2.4 — 지난 기록은 '그 주일에 실제로 적은 것'만 보여 준다 (이어받은 기도제목이 겹치지 않게)
+      var day = data.prayers && data.prayers[w];
+      var p = day ? day[c.id] : null;
       if (!p || !p.text) continue;
       n++;
       out += '<div class="mini-row"><span class="n">' + esc(p.text) + '</span><span class="s">' + esc(fmtMD(w)) + '</span></div>';
@@ -4870,12 +5283,17 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return out ? '<div class="mini-list" style="margin-top:7px">' + out + '</div>' : '';
   }
   function prayerBlockHtml(c, can, week) {
-    var p = prayerOf(week, c.id);
+    var found = prayerFind(week, c.id);
+    var p = found.p;
     var on = iPrayed(p);
+    var carried = (p && !found.own)
+      ? '<div class="pr-carry">🔁 ' + esc(fmtMD(found.week)) + ' 기도제목을 그대로 이어받았어요</div>'
+      : '';
     return '<div class="section-title" style="padding:12px 2px 4px">이번 주 기도제목 <small>' + esc(fmtMD(week)) + ' 주일</small></div>' +
       (p && p.text
         ? '<div class="prayer-card" style="margin-top:0">' +
             '<div class="pr-text">' + esc(p.text) + '</div>' +
+            carried +
             '<div class="pr-foot">' +
               '<span class="pr-by">' + esc(prayerByText(p)) + '</span>' +
               '<button type="button" class="amen-btn' + (on ? ' on' : '') + '" data-action="prayer-amen" data-child="' + c.id + '" data-week="' + week + '">' +
@@ -4938,6 +5356,12 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
           : '');
     }
     var fvNow = firstVisitOf(c) || '';
+    // v2.4 — 이 주일에 적은 기도제목이 없으면 지난 기도제목을 이어받아 보여 준다
+    var pWeek = sundayOf(ui.date);
+    var pFound = prayerFind(pWeek, c.id);
+    var pNote = (pFound.p && !pFound.own)
+      ? '<div class="pr-note-carry">🔁 <b>' + esc(fmtMD(pFound.week)) + ' 주일</b> 기도제목을 이어받아 보여 주고 있어요. 고쳐서 저장하면 이 주일 기도제목으로 새로 적혀요.</div>'
+      : '';
     var dateFields =
       '<div class="field-row">' +
         '<label class="field"><span>생년월일</span>' +
@@ -4965,8 +5389,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<label class="field"><span>아이 메모 <em>선택</em></span>' +
           '<textarea class="input" name="note" maxlength="200" placeholder="예: 12시 픽업 / 할머니께서 데려감">' + esc(c.note || '') + '</textarea></label>' +
         '<label class="field"><span>기도제목 <em>' + esc(fmtMD(sundayOf(ui.date))) + ' 주일 · 🙏 함께 기도</em></span>' +
-          '<textarea class="input" name="prayer" maxlength="200" placeholder="예: 감기로 결석했는데 이번 주 건강하게 만나도록">' + esc((prayerOf(sundayOf(ui.date), c.id) || {}).text || '') + '</textarea></label>' +
-        '<div class="field-hint">기도 탭에서 모든 반 선생님·임원이 함께 볼 수 있어요. 비우면 그 주 기도제목이 지워집니다.</div>' +
+          pNote +
+          '<textarea class="input" name="prayer" maxlength="200" placeholder="예: 감기로 결석했는데 이번 주 건강하게 만나도록">' + esc((pFound.p || {}).text || '') + '</textarea></label>' +
+        '<div class="field-hint">기도 탭에서 모든 반 선생님·임원이 함께 볼 수 있어요. 비우면 이 주일부터는 기도제목이 보이지 않아요(지난 기도제목도 다시 이어받지 않아요).</div>' +
         prayerHistoryHtml(c, sundayOf(ui.date), 3) +
         recentStatHtml(c) +
         '<div class="form-error" id="ciError" hidden></div>' +
@@ -5175,6 +5600,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         var set = {};
         ids.forEach(function (id) { set[id] = true; });
         data.teachers = data.teachers.filter(function (x) { return !set[x.id]; });
+        purgeTeacherAbsence(ids);          // v2.4 — 지운 선생님의 불참 표시도 함께 정리
         save();
         resetTeacherSel();
         closeModal();
@@ -5200,6 +5626,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       tr.name + ' 선생님을 모든 반에서 빼고 명단에서 지웁니다. 출석·기도 기록은 그대로 남아요.',
       function () {
         data.teachers = data.teachers.filter(function (x) { return x.id !== teacherId; });
+        purgeTeacherAbsence([teacherId]);   // v2.4 — 이 선생님의 불참 표시도 함께 정리
         save();
         closeModal();
         render();
@@ -5574,7 +6001,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     if (!t || !c) return;
     if (!canEdit(t, c.classId)) { toast('다른 반 기도제목은 그 반 선생님만 쓸 수 있어요.'); return; }
     var week = (ui.view === 'prayers' && ui.pWeek) ? ui.pWeek : sundayOf(ui.date);
-    var p = prayerOf(week, c.id);
+    var found = prayerFind(week, c.id);
+    var p = found.p;
+    var carried = (p && !found.own) ? found : null;
     var meta = classMeta(c.classId);
     editState = { kind: 'prayer', id: c.id, week: week };
     openModal(
@@ -5582,6 +6011,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<p>' + esc(className(c.classId)) + ' · ' + esc(fmtMD(week)) + ' ' + fmtWk(week) + '</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">✕</button></div>' +
       (c.traits ? '<div class="trait-box"><b>⚠️ 유의사항 · 특징</b>' + esc(c.traits) + '</div>' : '') +
+      (carried
+        ? '<div class="pr-note-carry">🔁 <b>' + esc(fmtMD(carried.week)) + ' 주일</b>에 적은 기도제목을 그대로 보여 주고 있어요. 고쳐서 저장하면 <b>' + esc(fmtMD(week)) + ' 주일</b> 기도제목으로 새로 적혀요.</div>'
+        : '') +
       '<form id="prayerForm" novalidate>' +
         '<label class="field"><span>이번 주 기도제목 <em>🙏</em></span>' +
           '<textarea class="input" name="text" maxlength="200" placeholder="예: 감기로 결석했는데 이번 주 건강하게 만나도록">' + esc(p ? p.text : '') + '</textarea></label>' +
@@ -5609,18 +6041,25 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     save();
     closeModal();
     render();
-    toast(text ? c.name + ' 기도제목을 저장했어요 🙏' : '기도제목을 지웠어요');
+    toast(text ? c.name + ' 기도제목을 저장했어요 🙏' : '기도제목을 지웠어요 · 이 주일부터는 이어받지 않아요');
   }
   function deletePrayer(childId, week) {
     var c = childById(childId);
     if (!c) return;
-    openConfirm('기도제목을 지울까요?', c.name + ' 어린이의 ' + fmtMD(week) + ' 기도제목을 지웁니다.', function () {
-      if (data.prayers && data.prayers[week]) delete data.prayers[week][childId];
-      save();
-      closeModal();
-      render();
-      toast('기도제목을 지웠어요');
-    });
+    var f = prayerFind(week, c.id);
+    var carried = (f.p && !f.own) ? f : null;
+    openConfirm('기도제목을 지울까요?',
+      c.name + ' 어린이의 ' + fmtMD(week) + ' 기도제목을 지웁니다.' +
+      (carried
+        ? ' ' + fmtMD(carried.week) + '에 적은 기도제목을 이어받아 보여 주던 것이라, 이 주일부터는 다시 이어받지 않아요.'
+        : ''),
+      function () {
+        setPrayer(week, childId, '');
+        save();
+        closeModal();
+        render();
+        toast('기도제목을 지웠어요');
+      });
   }
   function openPrayerPick() {
     var t = currentTeacher();
@@ -6421,6 +6860,67 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         break;
       }
 
+      /* ---- v2.4 — 👩‍🏫 선생님 출석·불참 달력 ---- */
+      case 'tcal-open':
+        tcalOpen(el.getAttribute('data-date') || ui.date);
+        break;
+
+      case 'tcal-day': {
+        var tday = el.getAttribute('data-date');
+        if (!tday) break;
+        var tdObj = parseISO(tday);
+        tcal.y = tdObj.getFullYear();
+        tcal.m = tdObj.getMonth() + 1;
+        tcal.date = tday;
+        tcal.edit = null;
+        openModal(tcalModalHtml(currentTeacher()));
+        break;
+      }
+
+      case 'tcal-prev':
+      case 'tcal-next': {
+        var mStep = (a === 'tcal-prev') ? -1 : 1;
+        var mm2 = tcal.m + mStep, yy2 = tcal.y;
+        if (mm2 < 1) { mm2 = 12; yy2--; }
+        if (mm2 > 12) { mm2 = 1; yy2++; }
+        tcal.y = yy2;
+        tcal.m = mm2;
+        tcal.date = yy2 + '-' + pad2(mm2) + '-01';
+        tcal.edit = null;
+        openModal(tcalModalHtml(currentTeacher()));
+        break;
+      }
+
+      case 'tcal-today':
+        tcalOpen(todayISO());
+        break;
+
+      case 'tcal-edit':
+        tcal.edit = el.getAttribute('data-teacher');
+        openModal(tcalModalHtml(currentTeacher()));
+        break;
+
+      case 'tcal-back':
+        tcal.edit = null;
+        openModal(tcalModalHtml(currentTeacher()));
+        break;
+
+      case 'tcal-reason': {
+        var rForm = document.getElementById('absenceForm');
+        var rInput = rForm ? rForm.querySelector('input[name="reason"]') : null;
+        if (rInput) {
+          rInput.value = el.getAttribute('data-reason') || '';
+          try { rInput.focus(); } catch (e) {}
+        }
+        var rChips = document.querySelectorAll('#absenceForm .rq-chips button');
+        for (var rc = 0; rc < rChips.length; rc++) rChips[rc].classList.toggle('on', rChips[rc] === el);
+        break;
+      }
+
+      case 'tcal-clear':
+        tcalClearAbsence(el.getAttribute('data-teacher'));
+        break;
+
       case 'modal-close':
         closeModal();
         break;
@@ -6534,6 +7034,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     } else if (e.target.id === 'tpForm') {
       e.preventDefault();
       submitTp(e.target);
+    } else if (e.target.id === 'absenceForm') {
+      e.preventDefault();
+      submitAbsence(e.target);
     }
   });
 
@@ -6574,6 +7077,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   //  att:·prayer: 로 시작하는 key는 받은 그대로 다시 올리기 때문에 새 기록이 지워지지 않는다.
   var SB_ROW_KEY = 'att:__soonboki';
   var TP_ROW_KEY = 'att:__tprayer';
+  // v2.4 — 선생님 출석·불참 달력도 같은 att: 이름공간에 한 줄로 둔다 (모르는 기기는 그냥 무시)
+  var TA_ROW_KEY = 'att:__tabsence';
 
   var sb = null;
   var sync = {
@@ -6630,8 +7135,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     //  (빈초기 상태에서 서버에 빈 행을 만들지 않도록 — 처음 쓰는 순간 행이 생긴다)
     var sbRow = data.soonboki || {};
     var tpRow = data.teacherPrayers || {};
+    var taRow = data.teacherAbsence || {};
     if (canon(sbRow) !== '{}' || sync.base[SB_ROW_KEY] != null) out[SB_ROW_KEY] = sbRow;
     if (canon(tpRow) !== '{}' || sync.base[TP_ROW_KEY] != null) out[TP_ROW_KEY] = tpRow;
+    if (canon(taRow) !== '{}' || sync.base[TA_ROW_KEY] != null) out[TA_ROW_KEY] = taRow;
     return out;
   }
 
@@ -6662,6 +7169,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     // v2.1 — 순복이 기록 · 선생님 기도제목 (형식만 다듬어 그대로 받는다)
     if (key === SB_ROW_KEY) { data.soonboki = normSoonboki(value); return true; }
     if (key === TP_ROW_KEY) { data.teacherPrayers = normTeacherPrayers(value); return true; }
+    if (key === TA_ROW_KEY) { data.teacherAbsence = normTeacherAbsence(value); return true; }
     if (key.indexOf('att:') === 0) {
       if (!data.attendance) data.attendance = {};
       data.attendance[key.slice(4)] = (value && typeof value === 'object') ? value : {};
@@ -6675,7 +7183,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return false;
   }
 
-  function isWeekKey(key) { return key.indexOf('att:') === 0 || key.indexOf('prayer:') === 0; }
+  function isWeekKey(key) {
+    if (key === SB_ROW_KEY || key === TP_ROW_KEY || key === TA_ROW_KEY) return false;
+    return key.indexOf('att:') === 0 || key.indexOf('prayer:') === 0;
+  }
 
   // 같은 주일 기록이 두 기기에서 겹치면 아이별로 더 늦게 찍은 기록을 남긴다 (기도는 '함께 기도'도 합침)
   function mergeRecords(localMap, remoteMap, isPrayer) {
@@ -6714,7 +7225,14 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       }
       var localValue = rowsFromData()[key];
       var dirty = sync.base[key] !== canon(localValue);          // 이 기기에서 고친 내용이 아직 안 올라갔다
-      if (dirty && isWeekKey(key)) {
+      if (dirty && key === TA_ROW_KEY) {
+        // v2.4 — 선생님 불참은 다른 기기 기록과 합쳐서 둘 다 살린다 (날짜·선생님별로 더 늦은 기록)
+        writeRow(key, mergeTeacherAbsence(localValue, row.data));
+        sync.base[key] = canon(row.data);
+        sync.revs[key] = rev;
+        changed = true;
+        schedulePush(120);
+      } else if (dirty && isWeekKey(key)) {
         writeRow(key, mergeRecords(localValue, row.data, key.indexOf('prayer:') === 0));
         sync.base[key] = canon(row.data);
         sync.revs[key] = rev;

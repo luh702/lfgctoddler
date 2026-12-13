@@ -65,6 +65,10 @@
    v2.6 — 🍎 이번 주일 아이들 출석 현황판을 로그인(맨 앞) 화면에: 아이 이름 없이 숫자·비율만
           (총 출석 / 원아 · 결석 · 미체크 · 출석률 막대 · 반별 5/8 칩), 반 칩을 누르면 그 반 입장 창,
           반 카드에도 작은 '오늘 5/8' 배지
+   v2.7 — 🍎 현황판을 누르면 '이번 주 출석·결석 세부 명단' 창: 반 입장은 바로 아래 '반으로 입장' 카드에 있으므로
+          카드를 누르면 전체, 반 칩을 누르면 그 반이 선택된 명단(전체 | 믿음 | 소망 | 사랑 | 은혜 | 새친구 필터).
+          ✓ 출석 / ✕ 결석(사유 메모) / ⏳ 미체크로 묶어 이름·반 배지·생일·새친구 표시, 읽기 전용.
+          반별 PIN 잠금이 켜져 있으면 로그인 전 이름은 감추고 반별 숫자만 보여 준다(기본값 OFF는 그대로).
    ========================================================= */
 :root{
   --bg:#FAF6EF;
@@ -968,6 +972,40 @@ body.dnd-on [data-drop-class].admin-class,body.dnd-on [data-drop-class].cls-bloc
 .ab-chip.zero .ab-n{color:var(--unchecked)}
 .ab-chip.full .ab-n{color:#3E8F60}
 .ab-foot{margin-top:7px;text-align:center;font-size:9.5px;font-weight:700;color:#B9ADA3;letter-spacing:-.1px}
+/* v2.7 — 🍎 현황판 → '이번 주 출석·결석 세부 명단' 시트 (읽기 전용) */
+.ab-card[data-action]{cursor:pointer}
+.ab-card[data-action]:active{transform:scale(.994)}
+.as-sum{display:flex;align-items:center;gap:8px;margin:-2px 0 9px}
+.as-sum .as-rate{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#2F7A63;background:#EAF6EE;
+  border-radius:999px;padding:3px 8px;white-space:nowrap}
+.as-bar{flex:1;margin-top:0;height:5px;min-width:0}
+.as-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 -2px 11px;padding:2px 2px 0}
+.as-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;
+  padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);white-space:nowrap}
+.as-chip .as-cn{font-size:9.5px;font-weight:800;color:var(--muted)}
+.as-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.as-chip.on .as-cn{color:rgba(255,255,255,.82)}
+.as-grp{margin-bottom:11px}
+.as-gh{display:flex;align-items:center;gap:6px;padding:0 2px 5px}
+.as-gi{flex:0 0 auto;width:19px;height:19px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800}
+.as-gt{font-size:11.5px;font-weight:800;color:var(--ink-soft);letter-spacing:-.2px}
+.as-grp.p .as-gi{background:var(--present-soft);color:#3E8F60}
+.as-grp.a .as-gi{background:var(--absent-soft);color:#B25A60}
+.as-grp.u .as-gi{background:#F3EFEA;color:#8E8078}
+.as-row{padding:7px 10px;border-radius:11px;background:#fff;border:1px solid var(--line);margin-bottom:4px}
+.as-rl{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12.5px;letter-spacing:-.2px;min-width:0}
+.as-rl .as-nm{font-weight:800;word-break:keep-all}
+.as-rl .cake{font-size:12px}
+.as-note{margin-top:2px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+.as-grp.a .as-note{color:#B25A60}
+.as-empty{padding:20px 0;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.as-lock{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF8EC;border:1px dashed #EBD9B8;
+  color:#96703A;font-size:11.5px;font-weight:800;text-align:center;word-break:keep-all}
+.as-pr{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:#fff;
+  border:1px solid var(--line);margin-bottom:4px;font-size:12px;font-weight:800}
+.as-pd{flex:0 0 auto;width:7px;height:7px;border-radius:99px}
+.as-pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-pv{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 /* v2.6 — 반 카드 머리에 작은 '오늘 5/8' 배지 */
 .cc-att{flex:0 0 auto;margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:-.2px;color:#2F7A63;
   background:#EAF6EE;border-radius:999px;padding:1px 5px 0;line-height:14px}
@@ -1353,7 +1391,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v2.6';   // 화면에 보이는 시범용 버전
+  var APP_VERSION_LABEL = 'v2.7';   // 화면에 보이는 시범용 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -3207,14 +3245,15 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var chips = b.rows.filter(function (r) { return r.n.total > 0; }).map(function (r) {
       var full = !!r.n.total && r.n.p === r.n.total;
       return '<button type="button" class="ab-chip' + (full ? ' full' : '') + (r.n.p ? '' : ' zero') + '"' +
-          ' data-action="pin-open" data-kind="class" data-id="' + r.c.id + '"' +
-          ' aria-label="' + esc(r.c.name + ' ' + r.n.total + '명 중 ' + r.n.p + '명 출석 · 눌러서 입장') + '">' +
+          ' data-action="ab-summary" data-cls="' + r.c.id + '"' +
+          ' aria-label="' + esc(r.c.name + ' ' + r.n.total + '명 중 ' + r.n.p + '명 출석 · 눌러서 이번 주 출석·결석 명단 보기') + '">' +
           '<span class="ab-dot" style="background:' + r.meta.color + '"></span>' +
           '<span class="ab-nm">' + esc(abShortName(r.c.name)) + '</span> ' +
           '<span class="ab-n">' + r.n.p + '/' + r.n.total + '</span>' +
         '</button>';
     }).join('');
-    return '<section class="ab-card" aria-label="이번 주일 아이들 출석 현황">' +
+    return '<section class="ab-card" data-action="ab-summary" data-cls="all" tabindex="0" role="button"' +
+        ' aria-label="' + esc(fmtMD(b.dk) + ' 주일 출석 현황 · 눌러서 이번 주 출석·결석 명단 보기') + '">' +
         '<div class="ab-head">' +
           '<span class="ab-ico" aria-hidden="true">🍎</span>' +
           '<span class="ab-tx">' +
@@ -3225,8 +3264,128 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '</div>' +
         (b.total ? '<div class="ab-bar"><i style="width:' + b.rate + '%"></i></div>' : '') +
         (chips ? '<div class="ab-chips">' + chips + '</div>' : '') +
-        (chips ? '<div class="ab-foot">반 칩을 누르면 그 반으로 바로 들어가요 ›</div>' : '') +
+        (chips ? '<div class="ab-foot">눌러서 이번 주 출석·결석 명단 보기 ›</div>' : '') +
       '</section>';
+  }
+
+  /* ---------- v2.7 — 🍎 이번 주 출석·결석 세부 명단 (읽기 전용 시트) ---------- */
+  // 반 입장은 바로 아래 '반으로 입장' 카드에 있으니, 현황판은 '누가 출석·결석·미체크인지'만 읽는 창으로 쓴다.
+  var abSel = 'all';   // 창 안 반 필터 — 'all' 또는 반 id
+  function attSummaryData(classId) {
+    var dk = abSunday();
+    var cid = (classId && classId !== 'all' && classById(classId)) ? classId : null;
+    var rank = {};
+    data.classes.forEach(function (c, i) { rank[c.id] = i; });
+    var kids = kidsOf(cid, dk).slice().sort(function (x, y) {
+      var cx = rank[x.classId] == null ? 99 : rank[x.classId];
+      var cy = rank[y.classId] == null ? 99 : rank[y.classId];
+      if (cx !== cy) return cx - cy;
+      return x.name < y.name ? -1 : (x.name > y.name ? 1 : 0);
+    });
+    var rows = { p: [], a: [], u: [] };
+    kids.forEach(function (k) {
+      var s = statusOf(dk, k.id);
+      var item = { k: k, note: noteOf(dk, k.id) };
+      if (s === 'p') rows.p.push(item);
+      else if (s === 'a') rows.a.push(item);
+      else rows.u.push(item);
+    });
+    var per = data.classes.map(function (c) {
+      return { c: c, n: countsFor(dk, c.id), meta: classMeta(c.id) };
+    }).filter(function (r) { return r.n.total > 0 && (!cid || r.c.id === cid); });
+    // 필터 칩은 늘 모든 반을 보여 준다(한 반을 골라도 다른 반으로 바로 건너뛰기)
+    var all = data.classes.map(function (c) {
+      return { c: c, n: countsFor(dk, c.id) };
+    }).filter(function (r) { return r.n.total > 0; });
+    return {
+      dk: dk, cls: cid, rows: rows, per: per, all: all, total: kids.length,
+      p: rows.p.length, a: rows.a.length, u: rows.u.length,
+      rate: kids.length ? Math.round(rows.p.length / kids.length * 100) : 0
+    };
+  }
+  function asRowHtml(it, showBadge, dk) {
+    var k = it.k, meta = classMeta(k.classId);
+    var cake = (parseISO(k.birth).getMonth() + 1) === (parseISO(dk).getMonth() + 1)
+      ? ' <span class="cake" title="이달의 생일">🎂</span>' : '';
+    var isNew = isNewKid(k, dk) ? ' <span class="tag-new">새친구</span>' : '';
+    return '<div class="as-row">' +
+        '<div class="as-rl"><b class="as-nm">' + esc(k.name) + '</b>' + cake + isNew +
+          (showBadge ? ' <span class="pill" style="background:' + meta.soft + ';color:' + meta.color + '">' + esc(className(k.classId)) + '</span>' : '') +
+        '</div>' +
+        (it.note ? '<div class="as-note">📝 ' + esc(it.note) + '</div>' : '') +
+      '</div>';
+  }
+  function asGrpHtml(sign, label, cls, items, showBadge, dk) {
+    return '<div class="as-grp ' + cls + '">' +
+        '<div class="as-gh"><span class="as-gi" aria-hidden="true">' + sign + '</span>' +
+          '<span class="as-gt">' + label + ' (' + items.length + '명)</span></div>' +
+        (items.length ? items.map(function (it) { return asRowHtml(it, showBadge, dk); }).join('') : '') +
+      '</div>';
+  }
+  // 잠금이 켜져 있으면(로그인 전) 이름 대신 반별 숫자만 — 반 입장 후에 본다
+  function asLockHtml(d) {
+    return '<div class="as-lock">🔒 잠금 켜짐 · 반 입장 후 확인</div>' +
+      d.per.map(function (r) {
+        return '<div class="as-pr">' +
+            '<span class="as-pd" style="background:' + r.meta.color + '"></span>' +
+            '<span class="as-pn">' + esc(r.c.name) + '</span>' +
+            '<span class="as-pv">✓ ' + r.n.p + ' · ✕ ' + r.n.a + ' · ⏳ ' + r.n.u + '</span>' +
+          '</div>';
+      }).join('');
+  }
+  function attSummaryHtml() {
+    var d = attSummaryData(abSel);
+    var showBadge = !d.cls;
+    var locked = !!data.classPinEnabled;
+    var chipList = [{ id: 'all', name: '전체', n: countsFor(d.dk, null) }].concat(d.all.map(function (r) {
+      return { id: r.c.id, name: abShortName(r.c.name), n: r.n };
+    }));
+    var chips = chipList.map(function (c) {
+      var on = (c.id === (d.cls || 'all'));
+      return '<button type="button" class="as-chip' + (on ? ' on' : '') + '"' +
+          ' data-action="as-filter" data-cls="' + c.id + '"' +
+          ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          esc(c.name) + '<span class="as-cn">' + c.n.p + '/' + c.n.total + '</span></button>';
+    }).join('');
+    var body;
+    if (!d.total) {
+      body = '<div class="as-empty">이 주일엔 등록된 아이가 없어요</div>';
+    } else if (locked) {
+      body = asLockHtml(d);
+    } else {
+      body = asGrpHtml('✓', '출석', 'p', d.rows.p, showBadge, d.dk) +
+        asGrpHtml('✕', '결석', 'a', d.rows.a, showBadge, d.dk) +
+        asGrpHtml('⏳', '미체크', 'u', d.rows.u, showBadge, d.dk);
+    }
+    return '<div class="modal-head">' +
+        '<div><h3>' + esc(fmtMD(d.dk)) + ' 주일 출석 명단</h3>' +
+          '<p>' + (d.cls ? esc(className(d.cls)) + ' · ' : '') +
+            '총 <b>' + d.p + '</b>/' + d.total + '명 출석 · 결석 ' + d.a + ' · 미체크 ' + d.u + '</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="as-sum">' +
+        '<span class="as-rate">출석률 ' + d.rate + '%</span>' +
+        '<span class="ab-bar as-bar"><i style="width:' + d.rate + '%"></i></span>' +
+      '</div>' +
+      '<div class="as-chips">' + chips + '</div>' +
+      body +
+      '<div class="modal-actions">' +
+        (d.cls ? '<button type="button" class="btn ghost" data-action="as-enter" data-cls="' + d.cls + '">이 반으로 입장</button>' : '') +
+        '<button type="button" class="btn primary" data-action="modal-close">닫기</button>' +
+      '</div>';
+  }
+  function openAttSummary(classId) {
+    abSel = (classId && classId !== 'all' && classById(classId)) ? classId : 'all';
+    openModal(attSummaryHtml());
+  }
+  // 필터만 바꿀 때는 창을 새로 그리되 보던 위치를 지킨다
+  function asSetFilter(classId) {
+    abSel = (classId && classId !== 'all' && classById(classId)) ? classId : 'all';
+    var box = document.querySelector('#modalRoot .modal');
+    var top = box ? box.scrollTop : 0;
+    openModal(attSummaryHtml());
+    var box2 = document.querySelector('#modalRoot .modal');
+    if (box2) box2.scrollTop = top;
   }
 
   /* ---------- v2.0 — 순복이 인사 띄 ---------- */
@@ -3256,7 +3415,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         item('✅', '출석 체크',
           '위에서 주일 날짜를 고르고 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적어요.') +
         item('🍎', '이번 주 출석 현황',
-          '로그인 화면의 <span class="k">이번 주 출석 현황</span> 카드는 가장 최근 주일의 아이들 출석을 <b>이름 없이 숫자로만</b> 보여 줘요. <span class="k">총 30 / 37명 출석 · 결석 3 · 미체크 4</span>처럼 전체와 결석·미체크를 세고, 아래 반 칩(예: <span class="k">믿음 5/8</span>)으로 반별 출석을 한눈에 봐요. 칩을 누르면 그 반 입장 창이 바로 열려요.') +
+          '로그인 화면의 <span class="k">이번 주 출석 현황</span> 카드는 가장 최근 주일의 아이들 출석을 <b>이름 없이 숫자로만</b> 보여 줘요. <span class="k">총 30 / 37명 출석 · 결석 3 · 미체크 4</span>처럼 전체와 결석·미체크를 세고, 아래 반 칩(예: <span class="k">믿음 5/8</span>)으로 반별 출석을 한눈에 봐요. 카드를 누르면 <b>이번 주 출석·결석 세부 명단</b>이 열려 누가 출석·결석·미체크인지 이름으로 보여 주고, 반 칩을 누르면 그 반만 골라 볼 수 있어요(창 안의 <span class="k">전체 · 믿음 · 소망 …</span> 칩으로 바꿔요). 반으로 들어가는 것은 바로 아래 <span class="k">반으로 입장</span> 카드에서 해요.') +
         item('🌱', '새 친구 등록 · 사진 스캔',
           '출석 화면의 <span class="k">+ 새친구 등록</span>을 누르면 직접 입력할 수 있고, 등록카드를 사진으로 찍으면 AI가 이름·생년월일·보호자 연락처를 채워 줘요. 저장 전에 한 번만 확인하고 누르면 돼요.') +
         item('🎂', '생일 · 졸업',
@@ -6624,6 +6783,22 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         break;
       }
 
+      // v2.7 — 현황판 카드(전체) · 반 칩(그 반) → 이번 주 출석·결석 세부 명단
+      case 'ab-summary':
+        openAttSummary(el.getAttribute('data-cls'));
+        break;
+
+      case 'as-filter':
+        asSetFilter(el.getAttribute('data-cls'));
+        break;
+
+      case 'as-enter': {
+        var ecId = el.getAttribute('data-cls');
+        closeModal();
+        openClassLogin(ecId);
+        break;
+      }
+
       case 'pin-key':
         pinKey(el.getAttribute('data-key'));
         break;
@@ -7202,6 +7377,11 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var srow = (e.target && e.target.closest) ? e.target.closest('.sel-row') : null;
     if (srow && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
       e.preventDefault(); srow.click(); return;
+    }
+    // v2.7 — 현황판 카드도 Enter·Space 로 연다
+    var abCard = (e.target && e.target.closest) ? e.target.closest('.ab-card[data-action]') : null;
+    if (abCard && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
+      e.preventDefault(); abCard.click(); return;
     }
     if (pinState) {
       if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinKey(e.key); return; }

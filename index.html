@@ -926,6 +926,15 @@ body.dnd-on [data-drop-class].admin-class,body.dnd-on [data-drop-class].cls-bloc
 .tcal-card .tc-tx small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tcal-card .tc-n{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#FBECEE;color:#B25A60}
 .tcal-card .tc-n.none{background:var(--bg-soft);color:var(--muted)}
+/* v2.5 — 로그인 화면 맨 위 달력 카드 (순복이 카드와 나란히, 민트 톤) */
+.tcal-login{margin:0 0 16px;padding:12px 13px;border-radius:20px;border:1px solid #D6EBE3;background:linear-gradient(105deg,#F1FAF6,#FCFEFD 62%,#EAF7F2);box-shadow:0 8px 22px rgba(70,130,110,.10)}
+.tcal-login:active{transform:scale(.99)}
+.tcal-login .tc-ico{width:38px;height:38px;font-size:19px;background:#fff;box-shadow:0 2px 6px rgba(70,130,110,.10)}
+.tcal-login .tc-tx b{font-size:13px;color:#22584A}
+.tcal-login .tc-tx small{color:#5E8378;font-size:11px;font-weight:700}
+.tcal-login .tc-sub{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#9DB5AC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcal-login .tc-n{background:#E7F5EF;color:#2F7A63}
+.tcal-login .tc-n.none{background:#EFF5F2;color:#8FA69E}
 .tc-nav{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
 .tc-nav .mn-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#FFFDF9;font-size:15px;color:var(--ink-soft)}
 .tc-nav .tc-mid{flex:1;text-align:center;font-size:14px;font-weight:800;letter-spacing:-.2px}
@@ -1303,7 +1312,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v2.4';   // 화면에 보이는 시범용 버전
+  var APP_VERSION_LABEL = 'v2.5';   // 화면에 보이는 시범용 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -2692,14 +2701,20 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return out;
   }
   // 누가 적을 수 있나 — 관리자는 모두, 반 선생님은 자기 반 선생님만
+  // v2.5 — 로그인 전(게스트)에는 반별 PIN 잠금이 꺼져 있으면(기본값) 바로 적을 수 있고,
+  //   잠금이 켜져 있으면 반에 속한 선생님은 보기만, 미배정 선생님은 그대로 적을 수 있다.
+  function tAbsGuestLocked(tr) {
+    return !!data.classPinEnabled && !!(tr && (tr.classIds || []).length);
+  }
   function canMarkAbsence(t, tr) {
-    if (!t || !tr) return false;
+    if (!tr) return false;
+    if (!t) return !tAbsGuestLocked(tr);          // v2.5 — 로그인 화면(게스트)
     if (t.role === 'admin') return true;
     return !!t.classId && ((tr.classIds || []).indexOf(t.classId) >= 0 || tr.classId === t.classId);
   }
   function tAbsActorName() {
     var t = currentTeacher();
-    if (!t) return '';
+    if (!t) return '로그인 전(게스트)';            // v2.5 — by 는 actorKey() 가 'guest' 로 남긴다
     if (t.role === 'admin') return t.name || '관리자';
     return (t.className || className(t.classId)) + ' 교사';
   }
@@ -3096,6 +3111,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
           '<p>주일 출석체크 · 우리 반을 골라 주세요</p>' +
         '</div>' +
         sbTakeBannerHtml() +
+        tcalLoginCardHtml() +
         '<div class="login-sec classes">' +
           '<div class="sec-head"><span class="ico">🍎</span>반으로 입장<span>내 반만 수정</span></div>' +
           '<div class="class-grid primary">' + classCards + '</div>' +
@@ -3152,7 +3168,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         item('🔁', '기도제목 이어받기',
           '새 주일이 되어도 지난 기도제목이 지워지지 않아요. 그 주일에 적은 기도제목이 없으면 <b>가장 가까운 지난 주일 기도제목을 그대로 이어받아</b> 기도 탭·출석 카드에 보여 줘요. 고쳐서 저장하면 이번 주일 기도제목으로 새로 적히고, <span class="k">지우기</span>를 누른 주일부터는 이어받지 않아요.') +
         item('👩‍🏫', '선생님 출석·불참 달력',
-          '출석 화면의 <span class="k">선생님 출석·불참 달력</span>을 누르면 한 달 달력이 열려요. 날짜를 고르고 선생님을 눌러 <b>불참 사유</b>(출장 · 한국 방문 · 몸살 …)를 적으면, 그 날 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b> 배지로 보여요. 같은 것을 다시 눌러 취소할 수 있어요.') +
+          '출석 화면과 <b>로그인 화면 맨 위</b>의 <span class="k">선생님 출석·불참 달력</span>을 누르면 한 달 달력이 열려요. 날짜를 고르고 선생님을 눌러 <b>불참 사유</b>(출장 · 한국 방문 · 몸살 …)를 적으면, 그 날 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b> 배지로 보여요. 같은 것을 다시 눌러 취소할 수 있어요. <b>로그인 전에도</b> 바로 표시할 수 있고, 반별 PIN 잠금을 켜 두면 잠금이 켜진 반 선생님은 보기만 돼요.') +
       '</div>' +
       '<div class="help-foot">머리글의 <b>순복이 얼굴</b>이나 <b>?</b>를 누르면 언제든 이 안내를 다시 볼 수 있어요.</div>' +
       '<button type="button" class="btn primary help-close" data-action="modal-close">알겠어요</button>';
@@ -3936,6 +3952,28 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
 
   /* ---------- v2.4 — 👩‍🏫 선생님 출석·불참 달력 ---------- */
+  // v2.5 — 다가오는 주일(오늘이 주일이면 오늘) 키
+  function tAbsNextSunday() {
+    var k = iso(mostRecentSunday(new Date()));
+    return (k < todayISO()) ? iso(addDays(parseISO(k), 7)) : k;
+  }
+  // v2.5 — 로그인 화면 맨 위 달력 카드 (다가오는 주일 불참 요약 · 누르면 달력 창)
+  function tcalLoginCardHtml() {
+    var dk = tAbsNextSunday();
+    var list = tAbsList(dk);
+    var names = list.slice(0, 2).map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ') +
+      (list.length > 2 ? ' 외 ' + (list.length - 2) + '명' : '');
+    var lock = !!data.classPinEnabled;
+    return '<button type="button" class="tcal-card tcal-login" data-action="tcal-open" data-date="' + dk + '"' +
+        ' aria-label="선생님 출석·불참 달력 열기 · ' + esc(fmtMD(dk)) + ' ' + esc(fmtWk(dk)) + ' 불참 ' + list.length + '명">' +
+        '<span class="tc-ico">👩‍🏫</span>' +
+        '<span class="tc-tx"><b>선생님 출석·불참 달력</b>' +
+          '<small>' + esc(fmtMD(dk)) + ' ' + esc(fmtWk(dk)) + ' · ' +
+            (list.length ? esc(names) : '불참 선생님 없음') + '</small>' +
+          '<span class="tc-sub">' + (lock ? '🔒 잠금 켜짐 · 미배정만 표시 ›' : '눌러서 달력 열기 · 불참 표시 ›') + '</span></span>' +
+        '<span class="tc-n' + (list.length ? '' : ' none') + '">' + (list.length ? '❌ ' + list.length + '명' : '0명') + '</span>' +
+      '</button>';
+  }
   function tcalCardHtml(t) {
     var dateKey = ui.date;
     var list = tAbsList(dateKey);
@@ -3987,7 +4025,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var can = canMarkAbsence(t, tr);
     var btn = can
       ? '<button type="button" data-action="tcal-edit" data-teacher="' + tr.id + '">' + (e ? '고치기' : '❌ 불참 표시') + '</button>'
-      : '<span class="ta-ro">보기만</span>';
+      : '<span class="ta-ro">' + ((!t && tAbsGuestLocked(tr)) ? '🔒 보기만' : '보기만') + '</span>';
     return '<div class="ta-row' + (e ? ' absent' : '') + '">' +
       '<span class="ta-nm">' + esc(tr.name) + '</span>' +
       '<span class="ta-st">' + (e ? '❌ 불참 · ' + esc(e.reason) : '참석') + '</span>' + btn +
@@ -4045,7 +4083,12 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       tcalTeacherListHtml(t) +
       tcalUpcomingHtml() +
       '<div class="ab-hint">고른 날의 불참은 출석 화면과 담당 선생님 명단에 <b>❌ 불참(사유)</b>으로 보여요.' +
-        (t.role === 'admin' ? ' 관리자는 모든 선생님을 표시할 수 있어요.' : ' 반 선생님은 자기 반 선생님만 표시할 수 있어요.') + '</div>' +
+        (!t
+          ? (' 지금은 <b>로그인 전</b>이라 ' + (data.classPinEnabled
+              ? '반별 잠금이 켜진 반 선생님은 <b>보기만</b> 되고, 어느 반에도 없는 선생님은 바로 표시할 수 있어요.'
+              : '모든 선생님을 <b>바로 표시</b>할 수 있어요(기록은 게스트로 남아요).'))
+          : t.role === 'admin' ? ' 관리자는 모든 선생님을 표시할 수 있어요.'
+          : ' 반 선생님은 자기 반 선생님만 표시할 수 있어요.') + '</div>' +
       '<div class="modal-actions"><button type="button" class="btn ghost" data-action="modal-close">닫기</button></div>';
   }
   function tAbsFormHtml(t) {
@@ -4059,7 +4102,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<button class="x-btn" data-action="tcal-back" aria-label="달력으로">✕</button></div>' +
       '<div class="tf-who">👩‍🏫 ' + esc(tr.name) + ' <small>' +
         esc((tr.classIds || []).map(className).join(' · ') || '미배정') + '</small></div>' +
-      (can ? '' : '<div class="readonly-note"><span>🔒</span><span>다른 반 선생님은 그 반 선생님만 표시할 수 있어요.</span></div>') +
+      (can ? '' : '<div class="readonly-note"><span>🔒</span><span>' +
+        (!t ? '반별 잠금이 켜져 있어 로그인 전에는 보기만 돼요. 반으로 입장하면 표시할 수 있어요.'
+            : '다른 반 선생님은 그 반 선생님만 표시할 수 있어요.') + '</span></div>') +
       '<form id="absenceForm" novalidate>' +
         '<label class="field"><span>불참 사유 <em>예: 출장 · 한국 방문 · 몸살</em></span>' +
           '<input class="input" name="reason" type="text" maxlength="40" autocomplete="off" value="' +
@@ -4080,7 +4125,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     var tr = teacherById(tcal.edit);
     var t = currentTeacher();
     if (!tr) { closeModal(); return; }
-    if (!canMarkAbsence(t, tr)) { toast('그 반 선생님만 표시할 수 있어요.'); return; }
+    if (!canMarkAbsence(t, tr)) {
+      toast(!t ? '반별 잠금이 켜져 있어요 · 반으로 입장하면 표시할 수 있어요.' : '그 반 선생님만 표시할 수 있어요.');
+      return;
+    }
     var reason = String(new FormData(form).get('reason') || '').trim();
     var errEl = document.getElementById('taError');
     if (!reason) {
@@ -4097,7 +4145,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
   function tcalClearAbsence(teacherId) {
     var tr = teacherById(teacherId);
-    if (!tr || !canMarkAbsence(currentTeacher(), tr)) { toast('그 반 선생님만 바꿀 수 있어요.'); return; }
+    if (!tr || !canMarkAbsence(currentTeacher(), tr)) { toast('이 선생님 불참은 지금 바꿀 수 없어요.'); return; }
     tAbsClear(tcal.date, tr.id);
     save();
     tcal.edit = null;

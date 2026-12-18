@@ -343,7 +343,8 @@ b,strong{font-weight:800}
   display:flex;align-items:center;gap:11px;padding:12px 13px;margin:2px 0 12px;
   background:linear-gradient(180deg,#FFFFFF,#F9FBFF);border:0;border-radius:18px;box-shadow:var(--shsm),var(--ring);
 }
-.who-card .cc-emoji{width:44px;height:44px;border-radius:15px;font-size:22px}
+.who-card .cc-emoji{width:44px;height:44px;border-radius:15px;font-size:22px;overflow:hidden}
+.who-card .cc-emoji img{width:100%;height:100%;object-fit:contain}
 .who-txt{flex:1;min-width:0}
 .who-txt .wl{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px}
 .who-txt .wl .svgi{font-size:13px;color:var(--sky)}
@@ -1660,7 +1661,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v4.0';  // 화면에 보이는 버전
+  var APP_VERSION_LABEL = 'v4.1';  // 화면에 보이는 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -3583,7 +3584,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<button class="entry-card entry-staff admin-entry" data-action="admin-open">' +
             '<span class="ec-ico">' + svgIco('users') + '</span>' +
             '<span class="ec-tx"><b>임원 · 교역자 입장</b><small>전체 반 출석 · 기도 · 생일 · 명단 조회 및 수정</small></span>' +
-            '<span class="ec-go">바로 입장 ›</span>' +
+            '<span class="ec-go">입장 ›</span>' +
           '</button>' +
         '</div>' +
         '<div class="entry-stack entry-stack-sys">' +
@@ -3789,7 +3790,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>' +
       '<div class="help-list">' +
         item('home', '로비(첫 화면) 사용법',
-          '맨 위 <span class="k">주일 출석 현황</span> 요약 바는 가장 최근 주일 출석을 <b>이름 없이 숫자로만</b> 보여 주고, 누르면 출석·결석·미체크 세부 명단이 열려요. 바로 아래 <span class="k">이번 주 순복이</span>·<span class="k">선생님 출석·불참 달력</span> 위젯은 한눈에 보고 눌러서 관리해요. <span class="k">반으로 입장</span> 카드를 누르고 <b>[입장]</b>만 하면 선생님 <b>개인 로그인 없이 반으로</b> 들어가요(다른 반은 보기만 · 내 반만 수정). 그 아래 <span class="k">임원 · 교역자 입장</span>은 PIN 없이 바로, 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣으면 열려요.' + (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 반 카드를 누를 때 4자리를 물어봐요.' : '')) +
+          '맨 위 <span class="k">주일 출석 현황</span> 요약 바는 가장 최근 주일 출석을 <b>이름 없이 숫자로만</b> 보여 주고, 누르면 출석·결석·미체크 세부 명단이 열려요. 바로 아래 <span class="k">이번 주 순복이</span>·<span class="k">선생님 출석·불참 달력</span> 위젯은 한눈에 보고 눌러서 관리해요. <span class="k">반으로 입장</span> 카드를 누르고 <b>[입장]</b>만 하면 선생님 <b>개인 로그인 없이 반으로</b> 들어가요(다른 반은 보기만 · 내 반만 수정). 그 아래 <span class="k">임원 · 교역자 입장</span>은 확인 창에서 <b>[입장하기]</b>를 누르면 PIN 없이 들어가고, 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣으면 열려요.' + (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 반 카드를 누를 때 4자리를 물어봐요.' : '')) +
         item('check', '출석 체크',
           '위에서 주일 날짜를 고르고 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적어요.') +
         item('camera', '새 친구 등록 · 사진 스캔',
@@ -3797,7 +3798,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         item('cake', '생일 · 졸업',
           '<span class="k">생일</span> 탭에서 이번 달 아이와 선생님 생일을 모아 보고, 출석 화면의 <span class="k">올해 졸업 / 내년 졸업</span> 카드에서 졸업할 아이를 볼 수 있어요.') +
         item('settings', '임원 · 교역자 · 시스템 관리',
-          '로비에서 <span class="k">임원 · 교역자 입장</span>은 PIN 없이 바로 들어가요. 하단 탭은 홈 · 출석 · 기도 · 생일 · 통계 · <span class="k">명단</span>이고, 명단 탭에서 반 이동과 아이 이름 · 생일 · 기도제목 · 메모를 고쳐요. 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣어야 열려요. 그 안에서 원아 삭제 · 선생님 관리 · 반 설정 · 졸업 기준 · 백업 · 설정 PIN 변경을 해요. 한 번 넣은 기기는 기억하고, <span class="k">다시 잠그기</span>로 닫아요.') +
+          '로비에서 <span class="k">임원 · 교역자 입장</span>은 확인 창에서 <b>[입장하기]</b>를 누르면 PIN 없이 들어가요. 하단 탭은 홈 · 출석 · 기도 · 생일 · 통계 · <span class="k">명단</span>이고, 명단 탭에서 반 이동과 아이 이름 · 생일 · 기도제목 · 메모를 고쳐요. 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣어야 열려요. 그 안에서 원아 삭제 · 선생님 관리 · 반 설정 · 졸업 기준 · 백업 · 설정 PIN 변경을 해요. 한 번 넣은 기기는 기억하고, <span class="k">다시 잠그기</span>로 닫아요.') +
         item('sheep', '순복이 가져간 친구',
           '<b>한 주 동안 순복이와 함께 지내요.</b> 로비의 2열 위젯 <span class="k">이번 주 순복이</span>나 출석 화면의 순복이 카드를 누르면 이번 주와 <span class="k">지난 기록</span>을 볼 수 있어요. 로비에서도 [이번 주 고르기] 탭에서 누가 가져갔는지 한 번 눌러 고르고, 한 줄 메모도 남길 수 있어요.') +
         item('pray', '선생님 기도제목',
@@ -4189,6 +4190,28 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var a = ensureAdminAccount();
     pinState = null;
     loginAsAdmin(a.id);
+  }
+
+  // v4.1 — 임원 · 교역자 입장 확인 — 반 카드처럼 PIN 없이 [취소] / [입장하기] 한 번 확인하고 들어간다.
+  //  [입장하기]를 누를 때(openAdminLogin)에만 관리자 계정을 챙긴다 — 취소로 닫을 때는 자료를 건드리지 않는다.
+  function openAdminConfirm() {
+    pinState = null;
+    confirmCb = function () { openAdminLogin(); };
+    openModal(
+      '<div class="modal-head">' +
+        '<div><h3>임원 · 교역자 입장</h3></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button>' +
+      '</div>' +
+      '<div class="who-card">' +
+        '<span class="cc-emoji" style="background:var(--primary-soft)"><img src="assets/soonbok-wave.png" alt="순복이"></span>' +
+        '<div class="who-txt"><span class="wl">' + svgIco('users') + ' 전체 반 함께 보기 · 수정</span><b class="wn">임원 · 교역자</b></div>' +
+      '</div>' +
+      '<p class="confirm-body">전체 반의 출석 · 기도제목 · 생일 · 명단을 함께 보고 수정할 수 있어요. 임원 · 교역자로 입장할까요?</p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
+        '<button type="button" class="btn primary" data-action="confirm-ok">입장하기</button>' +
+      '</div>'
+    );
   }
 
   /* v3.1 — ⚙️ 시스템 관리 입장: PIN 모달 → 통과 시 시스템 관리 전용 화면 */
@@ -7456,7 +7479,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
     switch (a) {
       case 'admin-open':
-        openAdminLogin();
+        openAdminConfirm();
         break;
 
       case 'pin-open': {

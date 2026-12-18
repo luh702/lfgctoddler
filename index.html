@@ -8171,7 +8171,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
        · 기존 명단과 대조 → 신규 추가 / 기존 업데이트(바뀐 필드 표시) → [일괄 저장]
      시험 모드(?local=1)에서는 사진 인식만 하고 서버 스캔은 보내지 않는다.
      ========================================================= */
-  var BULK_MAX_FILE = 30 * 1024 * 1024;
+  var BULK_MAX_FILE = 200 * 1024 * 1024;
   var XLSX_CDN = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
   var PDFJS_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
   var PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
@@ -8552,7 +8552,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function bulkProcessFile(file, log) {
     var fname = file.name || '';
     var ext = (fname.split('.').pop() || '').toLowerCase();
-    if (file.size && file.size > BULK_MAX_FILE) { log.push(fname + ' · 30MB가 넘어 건너뜀'); return Promise.resolve(); }
+    if (file.size && file.size > BULK_MAX_FILE) { log.push(fname + ' · 200MB가 넘어 건너뜀'); return Promise.resolve(); }
     if (ext === 'csv' || ext === 'tsv') {
       return readFileText(file).then(function (txt) {
         var rows = parseCSVText(txt);

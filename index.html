@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* =========================================================
-   런던순복음교회 유아부 주일 출석체크 (정식 출시 v2.9)
+   런던순복음교회 유아부 주일 출석체크 (v2.10)
    single file / vanilla HTML+CSS+JS / localStorage
    v0.5 — 반별 로그인 + 임원(관리자) 로그인 · 유의사항 · 주간 기도제목
    v0.6 — PIN 깜빡임 제거 · 반은 확인 한 번으로 입장(잠금은 선택) · 새친구 등록 권한
@@ -72,6 +72,12 @@
    v2.9 — 정식 출시: 관리자(PIN) 없이 [관리자 입장]을 누르면 바로 관리 화면으로 · 관리 탭의 초기화 버튼과
           초기화 동작 제거 · 샘플(seedData) 자료가 서버 app_state를 덮어쓰지 못하게 차단(첫 pull 완료 전·
           샘플 상태에서는 push 금지) · 화면의 임시·데모 표기 제거 · 버전 v2.9
+   v2.10 — 2단계 권한 분리: 임원·교역자 입장은 PIN 없이 일상 수정(출석·생일·기도·메모·새친구·선생님 불참·
+          명단 조회·반 이동). 민감하고 되돌리기 어려운 기능(원아 삭제·일괄 삭제, 선생님 추가·수정·삭제,
+          반 추가·삭제·순서·반 PIN, 반별 잠금 토글, 부서 제목·공지·졸업 기준, 백업 가져오기(복원),
+          설정 PIN 변경)은 [관리] 탭 '⚙️ 설정 · 시스템 관리' 잠금 영역에 모아 4자리 설정 PIN(기본 1004)을
+          입력해야 열린다. 한 번 넣은 기기는 localStorage에 기억하고 [다시 잠그기]로 닫는다(기기별, 서버 동기화 없음).
+          [관리] 탭에 백업 내보내기·가져오기(JSON) 추가 · 버전 v2.10
    ========================================================= */
 :root{
   --bg:#FAF6EF;
@@ -684,6 +690,33 @@ h1,h2,h3,h4,p{margin:0}
 .mg-cnt b{font-size:14px;color:var(--primary-dark)}
 .mg-del{flex:0 0 auto;height:44px;padding:0 15px;border-radius:12px;background:#B25A60;color:#fff;font-size:12.5px;font-weight:800}
 .mg-del:disabled{opacity:.34}
+.mg-del[data-action="sys-unlock"]{background:#F6F0E7;color:#6E5B4E;border:1px solid #EBDBCD}
+
+/* ============ v2.10 — 설정 · 시스템 관리 PIN 잠금 ============ */
+.sys-lock-card{padding:13px 14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#FFFDF9,#FBF4EA 75%,#F8EFE2)}
+.sys-lock-card .sl-head{display:flex;align-items:center;gap:10px}
+.sys-lock-card .sl-ico{flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:#F6F0E7}
+.sys-lock-card .sl-tx{flex:1;min-width:0}
+.sys-lock-card .sl-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.2px}
+.sys-lock-card .sl-tx small{display:block;margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--muted);font-weight:700}
+.sys-lock-card .sl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.sys-lock-card .sl-list li{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:#FCF9F3;border:1px solid #F3EBDF;font-size:11.5px;color:var(--ink-soft);font-weight:700;line-height:1.45}
+.sys-lock-card .sl-list li b{font-weight:800}
+.sys-lock-card .sl-list li small{color:var(--muted);font-weight:600;font-size:10.5px}
+.sys-lock-card .sl-list li .lk{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:var(--muted);font-weight:800}
+.sys-lock-card .sl-open{width:100%}
+.sys-open-bar{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:15px;background:#EAF6EE;border:1px solid #CBE9D4;margin-bottom:2px}
+.sys-open-bar .so-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#fff;box-shadow:var(--shadow-sm)}
+.sys-open-bar .so-tx{flex:1;min-width:0}
+.sys-open-bar .so-tx b{display:block;font-size:12px;font-weight:800;color:#2F6B4B;letter-spacing:-.2px}
+.sys-open-bar .so-tx small{display:block;margin-top:2px;font-size:10px;line-height:1.45;color:#5E8378;font-weight:700}
+.sys-open-bar .mini-btn.del{color:#B25A60;background:#fff;border-color:#F0D8DA;white-space:nowrap}
+.cset-block{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;margin-top:9px}
+.cset-block:first-child{margin-top:0}
+body.dnd-on [data-drop-class].cset-block{border-color:#E3C9A9;box-shadow:0 0 0 2px #F6E7D2}
+.sys-sep{height:1px;background:var(--line);margin:3px 0}
+.sys-pin-chip{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;color:#7A6757;background:#F6F0E7;border-radius:999px;padding:3px 8px;letter-spacing:.5px}
+.pin-form .input{flex:1 1 0;min-width:0;padding:0 10px;font-size:13.5px}
 
 /* ---------------- v2.2 — 반 관리 · 선생님 관리 (한 카드에서 여러 명 옮기기·지우기) ---------------- */
 .mg-scroll.c-scroll{max-height:min(52vh,470px);overflow-x:hidden}
@@ -1387,7 +1420,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
   var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v2.9';   // 화면에 보이는 버전
+  var APP_VERSION_LABEL = 'v2.10';  // 화면에 보이는 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -1429,6 +1462,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   ];
   /* ---------- v0.8 — 관리자(임원 · 교역자)는 한 사람 · v2.9부터는 PIN 없이 바로 입장 ---------- */
   var DEFAULT_ADMIN_PIN = '1004';
+  /* v2.10 — 설정 · 시스템 관리 잠금 (4자리 설정 PIN, 기본 1004 · 관리자 계정의 pin 을 그대로 쓴다) */
+  var SYS_UNLOCK_KEY = LOCAL_ONLY ? 'lfgc_nursery_sysunlock_v1_local' : 'lfgc_nursery_sysunlock_v1';
   var ADMIN_SEEDS = [
     { id: 'adm1', name: '관리자', title: '임원 · 관리자', pin: DEFAULT_ADMIN_PIN }
   ];
@@ -2149,7 +2184,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       version: DATA_VERSION,
       className: className,
       // v1.6 — 관리자가 고치는 기본 설정 (제목 · 한 줄 공지 · 졸업 기준)
-      settings: normSettings(null),
+      // v2.10 — 불러올 때 저장된 설정을 그대로 살린다(예전에는 기본값으로 덮여 새로 고침 후 사라졌다)
+      settings: normSettings(src.settings),
       // v1.6 — 반 목록 순서는 저장된 순서 그대로 (관리 탭 ▲▼)
       classes: orderClasses((src.classes || []).map(function (c) {
         var x = {
@@ -3217,7 +3253,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '</button>' +
         '<div class="login-note">🍎 반 카드를 누르고 <b>[입장]</b>만 하면 바로 들어와요. 선생님 <b>개인 로그인 없이 반으로</b> 입장해요.' + (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 4자리를 물어봐요.' : '') +
           ' 다른 반은 <b>보기만</b> 되고, 내 반만 고칠 수 있어요.<br>' +
-          '⚙️ 관리자(임원 · 교역자)는 <b>[관리자 입장]</b>을 누르면 바로 관리 화면으로 들어가요.</div>' +
+          '⚙️ 관리자(임원 · 교역자)는 <b>[관리자 입장]</b>을 누르면 바로 관리 화면으로 들어가요. 출석·생일·기도·메모 수정은 PIN 없이, <b>삭제·설정 변경</b>은 관리 탭의 <b>설정 · 시스템 관리</b>에서 4자리 PIN을 넣어야 해요.</div>' +
         '<div class="login-ver">' + data.classes.length + '개 반 · 어린이 ' + kidsOf(null).length + '명 · 선생님 ' + data.teachers.length + '명 · ' + APP_VERSION_LABEL + '</div>' +
         '<button type="button" class="login-help" data-action="help-open">🐑 순복이의 사용법 안내 보기</button>' +
       '</div>';
@@ -3422,7 +3458,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         item('🎂', '생일 · 졸업',
           '<span class="k">생일</span> 탭에서 이번 달 아이와 선생님 생일을 모아 보고, 출석 화면의 <span class="k">올해 졸업 / 내년 졸업</span> 카드에서 졸업할 아이를 볼 수 있어요.') +
         item('⚙️', '관리 탭',
-          '관리 화면에서 <span class="k">선생님 관리</span>와 <span class="k">반 관리</span>에서 선생님·반·아이 명단을 직접 바꾸고, 왼쪽 칸을 눌러 여러 명을 체크한 뒤 <span class="k">↔ 반 이동</span>이나 <span class="k">🗑 삭제</span>로 한 번에 처리할 수 있어요. 다른 반은 보기만 돼요.') +
+          '관리 화면의 <span class="k">반 관리 · 아이 명단</span>은 PIN 없이 바로 써요 — 왼쪽 칸을 눌러 여러 명을 체크한 뒤 <span class="k">↔ 반 이동</span>으로 옮기고, 사진을 누르면 이름·생일·기도제목·메모를 고쳐요. <span class="k">삭제·반 설정·졸업 기준·선생님 관리·백업 가져오기·설정 PIN 변경</span>은 아래 <span class="k">⚙️ 설정 · 시스템 관리</span>에서 4자리 PIN을 넣으면 열려요. 한 번 넣은 기기는 기억하고, <span class="k">🔒 다시 잠그기</span>로 닫을 수 있어요.') +
         item('🐑', '순복이 가져간 친구',
           '<b>한 주 동안 순복이와 함께 지내요.</b> 로그인 화면 맨 위 <span class="k">이번 주 순복이</span> 카드나 출석 화면의 순복이 카드를 누르면 이번 주와 <span class="k">지난 기록</span>을 볼 수 있어요. 로그인 화면에서도 [🐑 이번 주 고르기] 탭에서 누가 가져갔는지 한 번 눌러 고르고, 한 줄 메모도 남길 수 있어요.') +
         item('🙏', '선생님 기도제목',
@@ -3809,7 +3845,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
 
   /* ---------- PIN 입력 시트 ---------- */
-  var pinState = null;   // { kind:'admin'|'class', id, digits:'' }
+  var pinState = null;   // { kind:'admin'|'class'|'sys', id, digits:'' }
 
   var PIN_ERR = 'PIN이 맞지 않아요. 다시 입력해 주세요.';
 
@@ -3826,6 +3862,13 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
 
   // 반 카드 → (잠금 OFF) 확인 한 번 / (잠금 ON) 4자리 PIN
+  // v2.10 — 설정 · 시스템 관리 잠금 열기 (4자리 설정 PIN)
+  //  pending: PIN을 맞춘 뒤 이어서 할 일(예: 원아 삭제 확인 창) — 없으면 관리 탭을 다시 그린다
+  function openSysPin(pending) {
+    if (!adminOnly()) return;
+    pinState = { kind: 'sys', id: null, digits: '', err: false, pending: (typeof pending === 'function') ? pending : null };
+    renderPin();
+  }
   function openClassLogin(classId) {
     var c = classById(classId);
     if (!c) return;
@@ -3865,23 +3908,27 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   // "○○반으로 입장하실까요?" · "관리자(임원)로 입장하실까요?"
   function pinPrompt() {
     if (!pinState) return 'PIN 번호';
+    if (pinState.kind === 'sys') return '설정 · 시스템 관리';
     if (pinState.kind === 'admin') return '관리자(임원)로 입장하실까요?';
     var c = classById(pinState.id);
     return c ? (c.name + '으로 입장하실까요?') : '입장하실까요?';
   }
   function pinTargetName() {
     if (!pinState) return '';
+    if (pinState.kind === 'sys') return '설정 잠금';
     if (pinState.kind === 'admin') return '관리자';
     var c = classById(pinState.id);
     return c ? c.name : '';
   }
   function pinTargetSub() {
     if (!pinState) return '';
+    if (pinState.kind === 'sys') return '삭제 · 반 설정 · 백업 · 설정 PIN';
     if (pinState.kind === 'admin') return '임원 · 교역자 · 모든 반 관리';
     return '담당 선생님 · ' + teacherNamesText(pinState.id, ' · ');
   }
   function pinDemo() {
     if (!pinState) return DEFAULT_ADMIN_PIN;
+    if (pinState.kind === 'sys') return sysPin();
     if (pinState.kind === 'admin') {
       var a = adminById(pinState.id);
       return a ? a.pin : DEFAULT_ADMIN_PIN;
@@ -3985,6 +4032,15 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       return;
     }
     pinState = null;
+    if (st.kind === 'sys') {
+      // v2.10 — 설정 PIN 통과: 이 기기에 기억하고, 이어서 할 일이 있으면 실행한다
+      sysUnlockStore();
+      closeModal();
+      render();
+      toast('설정 잠금을 풀었어요');
+      if (typeof st.pending === 'function') st.pending();
+      return;
+    }
     if (st.kind === 'admin') loginAsAdmin(st.id);
     else loginAsClass(st.id);
   }
@@ -4476,7 +4532,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       '</div>' +
       '<div class="mg-acts">' +
         '<button type="button" class="mg-mv" data-action="sel-move-open"' + (has ? '' : ' disabled') + '>↔ 반 이동</button>' +
-        '<button type="button" class="mg-del" data-action="sel-del"' + (has ? '' : ' disabled') + '>🗑 삭제</button>' +
+        (sysUnlocked()
+          ? '<button type="button" class="mg-del" data-action="sel-del"' + (has ? '' : ' disabled') + '>🗑 삭제</button>'
+          : '<button type="button" class="mg-del" data-action="sys-unlock" data-why="sel-del"' + (has ? '' : ' disabled') + '>🔒 삭제</button>') +
       '</div>';
   }
   function tsBarHtml() {
@@ -4519,6 +4577,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     for (var m = 0; m < mvs.length; m++) mvs[m].disabled = !n;
     var dels = document.querySelectorAll('[data-action="sel-del"]');
     for (var j = 0; j < dels.length; j++) dels[j].disabled = !n;
+    // v2.10 — 잠긴 상태의 '🔒 삭제' 버튼도 체크한 명수에 따라 켜고 끈다
+    var ldels = document.querySelectorAll('.mg-del[data-action="sys-unlock"]');
+    for (var lj = 0; lj < ldels.length; lj++) ldels[lj].disabled = !n;
     var alls = document.querySelectorAll('.mg-all');
     var label = selAllOn() ? '전체 해제' : '전체 선택';
     for (var k = 0; k < alls.length; k++) alls[k].textContent = label;
@@ -4893,11 +4954,142 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return out;
   }
 
-  /* ---------- 관리 탭 (관리자 전용 · v0.9 전체 수정 권한) ---------- */
+  /* ---------- 관리 탭 (v2.10 — 일상 수정은 PIN 없이 · 삭제·설정만 PIN 잠금) ---------- */
+  function sysLockedCardHtml() {
+    var items = [
+      ['⚙️', '부서 제목 · 공지 · 졸업 기준', '앱 이름 · 한 줄 공지 · 학기 기준'],
+      ['👩‍🏫', '선생님 관리', '추가 · 수정 · 삭제'],
+      ['📚', '반 설정', '반 추가 · 삭제 · 순서 · 반 PIN 변경'],
+      ['🔀', '반별 잠금', '반별 비밀번호 잠금 켜고 끄기'],
+      ['🗑', '원아 삭제 · 일괄 삭제', '되돌릴 수 없어요'],
+      ['💾', '백업 가져오기(복원)', '백업 파일로 되돌리기'],
+      ['🔑', '설정 PIN 변경', '4자리 설정 PIN 바꾸기']
+    ];
+    return '<div class="section-title">⚙️ 설정 · 시스템 관리 <small>PIN 잠금</small></div>' +
+      '<div class="card sys-lock-card">' +
+        '<div class="sl-head">' +
+          '<span class="sl-ico">🔒</span>' +
+          '<div class="sl-tx"><b>잠긴 영역이에요</b>' +
+            '<small>삭제·설정처럼 되돌리기 어려운 기능은 4자리 PIN을 입력해야 열려요.</small></div>' +
+        '</div>' +
+        '<ul class="sl-list">' + items.map(function (it) {
+          return '<li><span>' + it[0] + '</span><span><b>' + it[1] + '</b><small> · ' + it[2] + '</small></span><span class="lk">🔒</span></li>';
+        }).join('') + '</ul>' +
+        '<button type="button" class="btn primary sl-open" data-action="sys-unlock">🔒 PIN 입력하고 열기</button>' +
+        '<div class="field-hint" style="margin:0">한 번 PIN을 넣으면 <b>이 기기에서 기억</b>해요. 다른 기기에서는 다시 물어보고, 공용 기기에서는 <b>다시 잠그기</b>로 닫아 주세요.</div>' +
+      '</div>';
+  }
+  function sysUnlockedBarHtml() {
+    return '<div class="sys-open-bar">' +
+      '<span class="so-ico">🔓</span>' +
+      '<div class="so-tx"><b>설정 잠금이 열려 있어요</b><small>이 기기에서만 기억돼요 · 다른 기기는 PIN이 필요해요</small></div>' +
+      '<button type="button" class="mini-btn del" data-action="sys-relock">🔒 다시 잠그기</button>' +
+    '</div>';
+  }
+
+  /* v2.10 — 일상 영역: 반별 아이 명단(체크·반 이동·정보 수정) — PIN 없이 */
+  function adminRosterBlock() {
+    var unlocked = sysUnlocked();
+    var classBlocks = data.classes.map(function (c, ci) {
+      var meta = classMeta(c.id);
+      var ts = teachersOfClass(c.id);
+      var kids = kidsOf(c.id);
+      var kidIds = kids.map(function (k) { return k.id; });
+      var allOn = kidIds.length > 0;
+      for (var ki = 0; ki < kidIds.length; ki++) { if (!ui.selIds[kidIds[ki]]) { allOn = false; break; } }
+      var kidRows = kids.length
+        ? kids.map(mvKidRowHtml).join('')
+        : '<div class="mg-empty">이 반에는 아직 아이가 없어요.</div>';
+      return '<div class="cls-block" data-drop-class="' + c.id + '">' +
+        '<div class="cls-head">' +
+          '<span class="cn"><i style="background:' + meta.color + '"></i>' + esc(c.name) + '</span>' +
+          '<span class="n">' + (c.desc ? esc(c.desc) + ' · ' : '') + kids.length + '명</span>' +
+          (kids.length ? '<button type="button" class="cls-all" data-action="sel-class" data-class="' + c.id + '">' +
+            (allOn ? '전체 해제' : '이 반 전체') + '</button>' : '') +
+        '</div>' +
+        '<div class="cls-teachers">담당 선생님 · ' + esc(ts.length ? ts.map(function (x) { return x.name; }).join(' · ') : '미배정') + '</div>' +
+        '<div class="cls-kids">' + kidRows + '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="section-title">반 관리 · 아이 명단 <small>일상 수정은 PIN 없이</small></div>' +
+      '<div class="card mg-card">' +
+        '<div class="mg-scroll c-scroll">' + classBlocks + '</div>' +
+        '<div class="mv-holder" data-mv="child"></div>' +
+        mgBarHtml() +
+      '</div>' +
+      '<div class="data-note" style="padding:0 4px">아이 줄을 눌러 체크한 뒤 <b>↔ 반 이동</b>으로 여러 명을 한 번에 옮길 수 있어요. 이름·생일·기도제목·사진은 아이 사진을 눌러 연 정보 창에서 고쳐요. ' +
+        (unlocked ? '<b>🗑 삭제</b>는 이름이 담긴 확인 창 뒤에 지워지고 되돌릴 수 없어요.' : '<b>🗑 삭제</b>는 아래 <b>설정 · 시스템 관리</b>에서 PIN을 넣으면 열려요.') +
+        ' ⠿ 손잡이를 끌어 다른 반에 놓아도 옮겨져요 (PC·안드로이드·아이폰 공통).</div>' +
+      '<div class="data-note" style="padding:0 4px">🐣 <b>새친구반</b>은 새로 온 친구가 적응하는 반이에요. 적응이 끝나면 그 아이를 체크해 <b>↔ 반 이동</b>으로 정규 반에 보내 주세요.</div>';
+  }
+
+  /* v2.10 — 잠금 영역: 반 설정(반별 잠금 토글 · 반 추가/순서/이름/PIN/삭제) */
+  function classSettingsBlock() {
+    return '<div class="section-title">반 설정 <small>추가 · 삭제 · 순서 · 반 PIN 변경</small></div>' +
+      '<div class="switch-row">' +
+        '<div class="sw-txt"><b>반별 비밀번호 잠금</b><small>' +
+          (data.classPinEnabled
+            ? '켜짐 · 반 카드를 누르면 4자리 PIN을 물어봐요'
+            : '꺼짐 · 반 카드를 누르고 [입장]만 하면 바로 들어와요') +
+        '</small></div>' +
+        '<button type="button" class="switch" role="switch" aria-checked="' + (data.classPinEnabled ? 'true' : 'false') + '"' +
+          ' aria-label="반별 비밀번호 잠금" data-action="toggle-classpin"></button>' +
+      '</div>' +
+      '<div class="card mg-card">' +
+        '<div class="class-add-row"><button class="add-btn" data-action="class-add">+ 반 추가</button></div>' +
+        '<div class="cset-list">' + data.classes.map(function (c, ci) {
+          var meta = classMeta(c.id);
+          var ts = teachersOfClass(c.id);
+          var kids = kidsOf(c.id);
+          return '<div class="cset-block" data-drop-class="' + c.id + '">' +
+            '<div class="cls-head">' +
+              '<span class="cn"><i style="background:' + meta.color + '"></i>' + esc(c.name) + '</span>' +
+              '<span class="n">' + (c.desc ? esc(c.desc) + ' · ' : '') + kids.length + '명</span>' +
+            '</div>' +
+            '<div class="cls-tools">' +
+              '<button class="mini-btn icon" data-action="class-up" data-class="' + c.id + '"' + (ci === 0 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 위로" title="위로">▲</button>' +
+              '<button class="mini-btn icon" data-action="class-down" data-class="' + c.id + '"' + (ci === data.classes.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 아래로" title="아래로">▼</button>' +
+              '<button class="mini-btn" data-action="class-rename" data-class="' + c.id + '">✏️ 반 정보</button>' +
+              '<button class="mini-btn" data-action="class-pin" data-class="' + c.id + '">🔑 PIN ' + esc(c.pin) + '</button>' +
+              '<button class="mini-btn del" data-action="class-del" data-class="' + c.id + '"' + (data.classes.length <= 1 ? ' disabled' : '') + '>🗑 삭제</button>' +
+            '</div>' +
+            '<div class="cls-teachers">담당 선생님 · ' + esc(ts.length ? ts.map(function (x) { return x.name; }).join(' · ') : '미배정') + '</div>' +
+          '</div>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="data-note" style="padding:0 4px">▲▼는 반 순서 — 로그인 카드·반 칩·출석·통계가 모두 그 순서를 따라요. 반을 지울 때 안에 아이나 선생님이 있으면 <b>옮길 반을 골라 옮긴 뒤</b> 지울 수 있어요.</div>' +
+      '<div class="data-note" style="padding:0 4px">🔑 <b>PIN</b>은 그 반 선생님이 로그인할 때 쓰는 4자리예요. 위 <b>반별 비밀번호 잠금</b>을 켜면 반 카드를 누를 때 그 반 PIN을 물어봐요.</div>';
+  }
+
+  /* v2.10 — 잠금 영역: 백업 내보내기 · 백업 가져오기(복원) · 설정 PIN 변경 */
+  function adminBackupBlock() {
+    return '<div class="section-title">백업 · 설정 PIN <small>내보내기 · 가져오기(복원) · PIN 변경</small></div>' +
+      '<div class="card admin-class">' +
+        '<div class="ac-head"><span class="dot" style="background:var(--present)"></span><span>백업 내보내기</span><span class="age">JSON 파일</span></div>' +
+        '<button type="button" class="btn ghost" data-action="backup-export" style="width:100%">⬇️ 백업 파일 내려받기</button>' +
+        '<div class="field-hint" style="margin:0">출석·원아·기도제목·선생님·반 설정 전체를 파일 하나(JSON)로 내려받아요.</div>' +
+        '<div class="sys-sep"></div>' +
+        '<div class="ac-head"><span class="dot" style="background:var(--absent)"></span><span>백업 가져오기(복원)</span><span class="age">되돌리기</span></div>' +
+        '<label class="photo-btn" for="backupInput" style="align-self:flex-start">📂 백업 파일 고르기</label>' +
+        '<input type="file" id="backupInput" class="photo-input" accept="application/json,.json" aria-label="백업 파일 선택">' +
+        '<div class="field-hint" style="margin:0">내려받은 백업 파일을 고르면 지금 자료를 그 백업으로 되돌려요. 되돌리기 전에 한 번 더 확인해요.</div>' +
+        '<div class="sys-sep"></div>' +
+        '<div class="ac-head"><span class="dot" style="background:var(--primary)"></span><span>설정 PIN 변경</span><span class="sys-pin-chip">4자리</span></div>' +
+        '<form id="sysPinForm" class="form-inline pin-form" novalidate>' +
+          '<input class="input" name="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="새 PIN 4자리" aria-label="새 설정 PIN 4자리">' +
+          '<input class="input" name="pin2" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="한 번 더" aria-label="새 설정 PIN 확인">' +
+          '<button type="submit" class="btn primary">변경</button>' +
+        '</form>' +
+        '<div class="form-error" id="spError" hidden></div>' +
+        '<div class="field-hint" style="margin:0">4자리 숫자로 바꾸면 바로 저장돼요. 바꾸면 다른 기기에서는 새 PIN을 넣어야 설정 잠금이 열려요.</div>' +
+      '</div>';
+  }
+
   function adminHtml(t) {
     if (t.role !== 'admin') return '';
 
-    /* 0) v1.6 — 앱 기본 설정 · 졸업 기준 (관리자가 직접) */
+    /* 0) v1.6 — 앱 기본 설정 · 졸업 기준 (v2.10부터 잠금 영역 안) */
     var st = settingsOf();
     var monthOpts = '';
     for (var mm = 1; mm <= 12; mm++) {
@@ -4932,7 +5124,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         '<div class="field-hint" style="margin:0">제목은 머리글과 로그인 화면에, 공지는 <b>출석 화면 맨 위 한 줄 배너</b>로 보여요. 졸업 기준을 바꾸면 모든 아이의 졸업 시기가 바로 다시 계산돼요(직접 지정한 아이는 그대로).</div>' +
       '</div>';
 
-    /* 1) 선생님 명단 — 추가 · 수정 · 삭제 */
+    /* 1) 선생님 명단 — 추가 · 수정 · 삭제 (v2.10부터 잠금 영역 안) */
     var sorted = data.teachers.slice().sort(function (a, b) {
       function rank(x) {
         var ids = x.classIds || [];
@@ -4987,63 +5179,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         tsBarHtml() +
       '</div>' +
       '<div class="data-note" style="padding:0 4px">이름과 담당 반을 골라 <b>추가</b>하면 바로 명단에 들어가요. 한 사람만 고치려면 <b>✏️ 수정</b>, 한꺼번에 옮기거나 빼려면 왼쪽 칸을 눌러 체크한 뒤 아래 <b>↔ 반 이동 · 🗑 삭제</b>를 쓰면 돼요.</div>' +
-      '<div class="data-note" style="padding:0 4px">⠿ 손잡이를 끌어 <b>반 관리의 반 카드</b>나 끌 때 화면 아래 뜨는 <b>반 이름 칩</b>에 놓아도 그 반 담당으로 바뀌어요 (PC 마우스·핸드폰·아이폰 공통). 여러 반을 맡는 선생님은 삭제하지 말고 <b>✏️ 수정</b>에서 반을 여러 개 체크해 주세요.</div>' +
+      '<div class="data-note" style="padding:0 4px">⠿ 손잡이를 끌어 <b>반 이름 칩</b>이나 <b>아이 명단의 반 줄</b>에 놓아도 그 반 담당으로 바뀌어요 (PC 마우스·핸드폰·아이폰 공통). 여러 반을 맡는 선생님은 삭제하지 말고 <b>✏️ 수정</b>에서 반을 여러 개 체크해 주세요.</div>' +
       '<div class="data-note" style="padding:0 4px">선생님이 15명이어도 로그인 화면에는 반 카드만 보입니다 (지금 ' + data.classes.length + '개 반). 선생님은 이름 대신 <b>반으로 입장</b>하고, 명단은 출석 화면의 <b>담당 선생님 명단</b>에서 모두 볼 수 있어요.</div>';
 
-    /* 2) 반 관리 — 이름 · PIN · 잠금 */
-    var classBlock =
-      '<div class="section-title">반 관리 <small>반과 아이 명단을 한곳에서</small></div>' +
-      '<div class="switch-row">' +
-        '<div class="sw-txt"><b>반별 비밀번호 잠금</b><small>' +
-          (data.classPinEnabled
-            ? '켜짐 · 반 카드를 누르면 4자리 PIN을 물어봐요'
-            : '꺼짐 · 반 카드를 누르고 [입장]만 하면 바로 들어와요') +
-        '</small></div>' +
-        '<button type="button" class="switch" role="switch" aria-checked="' + (data.classPinEnabled ? 'true' : 'false') + '"' +
-          ' aria-label="반별 비밀번호 잠금" data-action="toggle-classpin"></button>' +
-      '</div>' +
-      '<div class="card mg-card">' +
-        '<div class="class-add-row"><button class="add-btn" data-action="class-add">+ 반 추가</button></div>' +
-        '<div class="mg-scroll c-scroll">' + data.classes.map(function (c, ci) {
-          var meta = classMeta(c.id);
-          var ts = teachersOfClass(c.id);
-          var kids = kidsOf(c.id);
-          var kidIds = kids.map(function (k) { return k.id; });
-          var allOn = kidIds.length > 0;
-          for (var ki = 0; ki < kidIds.length; ki++) { if (!ui.selIds[kidIds[ki]]) { allOn = false; break; } }
-          var kidRows = kids.length
-            ? kids.map(mvKidRowHtml).join('')
-            : '<div class="mg-empty">이 반에는 아직 아이가 없어요.</div>';
-          return '<div class="cls-block" data-drop-class="' + c.id + '">' +
-            '<div class="cls-head">' +
-              '<span class="cn"><i style="background:' + meta.color + '"></i>' + esc(c.name) + '</span>' +
-              '<span class="n">' + (c.desc ? esc(c.desc) + ' · ' : '') + kids.length + '명</span>' +
-              (kids.length ? '<button type="button" class="cls-all" data-action="sel-class" data-class="' + c.id + '">' +
-                (allOn ? '전체 해제' : '이 반 전체') + '</button>' : '') +
-            '</div>' +
-            '<div class="cls-tools">' +
-              '<button class="mini-btn icon" data-action="class-up" data-class="' + c.id + '"' + (ci === 0 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 위로" title="위로">▲</button>' +
-              '<button class="mini-btn icon" data-action="class-down" data-class="' + c.id + '"' + (ci === data.classes.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 아래로" title="아래로">▼</button>' +
-              '<button class="mini-btn" data-action="class-rename" data-class="' + c.id + '">✏️ 반 정보</button>' +
-              '<button class="mini-btn" data-action="class-pin" data-class="' + c.id + '">🔑 PIN ' + esc(c.pin) + '</button>' +
-              '<button class="mini-btn del" data-action="class-del" data-class="' + c.id + '"' + (data.classes.length <= 1 ? ' disabled' : '') + '>🗑 삭제</button>' +
-            '</div>' +
-            '<div class="cls-teachers">담당 선생님 · ' + esc(ts.length ? ts.map(function (x) { return x.name; }).join(' · ') : '미배정') + '</div>' +
-            '<div class="cls-kids">' + kidRows + '</div>' +
-          '</div>';
-        }).join('') + '</div>' +
-        '<div class="mv-holder" data-mv="child"></div>' +
-        mgBarHtml() +
-      '</div>' +
-      '<div class="data-note" style="padding:0 4px">🗑 아이를 눌러 체크하고 <b>↔ 반 이동</b>을 누르면 반 이름 칩이 떠요. 이름이 담긴 확인 창 뒤에 삭제하고, 삭제하면 그 아이의 출석·메모·기도제목 기록도 함께 지워져 되돌릴 수 없어요. 아이 한 명만 고치려면 사진을 눌러 정보 창을 열면 돼요.</div>' +
-      '<div class="data-note" style="padding:0 4px">⠿ 손잡이를 끌어 다른 반에 놓아도 그 반으로 옮겨져요 (PC 마우스·안드로이드·아이폰 공통). ▲▼는 반 순서 — 로그인 카드·반 칩·출석·통계가 모두 그 순서를 따라요. 반을 지울 때 안에 아이나 선생님이 있으면 <b>옮길 반을 골라 옮긴 뒤</b> 지울 수 있어요.</div>' +
-      '<div class="data-note" style="padding:0 4px">🐣 <b>새친구반</b>은 새로 온 친구가 적응하는 반이에요. 적응이 끝나면 그 아이를 체크해 <b>↔ 반 이동</b>으로 정규 반에 보내 주세요.</div>';
-
-    /* 3) v2.9 — 관리자 PIN 변경 카드 제거(관리자는 PIN 없이 바로 입장) */
-
-    /* 4) v2.2 — (반 관리 카드로 통합) 아이 반 이동·명단 정리는 위 classBlock 안에서 */
-
-    /* 6) v2.1 — 순복이 가져간 친구 · 선생님 기도제목 바로가기 */
+    /* 6) v2.1 — 순복이 가져간 친구 · 선생님 기도제목 바로가기 (일상 · PIN 없음) */
     var sbNow = sbOf(sbThisWeek());
     var sbWhere = sbNow
       ? (sbChildName(sbNow) + (sbClassOf(sbNow) ? ' · ' + className(sbClassOf(sbNow)) : ''))
@@ -5064,11 +5203,16 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       '</div>' +
       '<div class="data-note" style="padding:0 4px 2px">🐑 그 주에 누가 순복이를 가져갔는지 고르면 모든 기기에 바로 보여요. 🙏 선생님 기도제목은 기도 탭에서도 쓸 수 있어요(관리자 권한 필요 없음).</div>';
 
-    return sbHeroHtml('sit', '관리자 설정은 여기서', '선생님 · 반과 아이 명단 · 앱 설정을 직접 바꿔요', 'sb-admin') +
-      settingsBlock + teachersBlock +
-      classBlock +
+    var rosterBlock = adminRosterBlock();
+    var sysBlock = sysUnlocked()
+      ? sysUnlockedBarHtml() + settingsBlock + teachersBlock + classSettingsBlock() + adminBackupBlock()
+      : sysLockedCardHtml();
+
+    return sbHeroHtml('sit', '관리자 설정은 여기서', '일상 수정은 PIN 없이 · 삭제·설정은 PIN 잠금', 'sb-admin') +
+      rosterBlock +
+      sysBlock +
       sbAdminBlock +
-      '<div class="data-note">출석·원아·선생님·기도제목은 <b>함께 쓰는 서버(Supabase)</b>에 저장돼 선생님들 폰에서 바로 같이 보여요. 서버에 못 올린 내용은 이 기기에 남아 있다가 연결되면 자동으로 다시 올라갑니다. 관리자는 모든 반의 출석·메모·유의사항·기도제목을 고치고, 아이와 선생님을 등록·수정·삭제할 수 있어요.</div>' +
+      '<div class="data-note">출석·원아·선생님·기도제목은 <b>함께 쓰는 서버(Supabase)</b>에 저장돼 선생님들 폰에서 바로 같이 보여요. 서버에 못 올린 내용은 이 기기에 남아 있다가 연결되면 자동으로 다시 올라갑니다. 관리자는 모든 반의 출석·메모·유의사항·기도제목을 고치고, 아이·선생님·반 정보를 등록·수정할 수 있어요. <b>삭제·설정 변경</b>은 <b>설정 · 시스템 관리</b>에서 PIN을 넣은 뒤에 할 수 있어요.</div>' +
       '<div class="data-note">선생님 ' + data.teachers.length + '명 · ' +
         data.classes.map(function (c) {
           return esc(c.name) + ' ' + teachersOfClass(c.id).length + '명';
@@ -5697,7 +5841,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
         recentStatHtml(c) +
         '<div class="form-error" id="ciError" hidden></div>' +
         '<div class="modal-actions">' +
-          (isAdmin ? '<button type="button" class="btn ghost" data-action="child-del" data-child="' + c.id + '" style="color:#B25A60">아이 삭제</button>' : '') +
+          (isAdmin ? '<button type="button" class="btn ghost" data-action="child-del" data-child="' + c.id + '" style="color:#B25A60">' + (sysUnlocked() ? '아이 삭제' : '🔒 아이 삭제') + '</button>' : '') +
           '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
           '<button type="submit" class="btn primary">저장</button>' +
         '</div>' +
@@ -5783,6 +5927,8 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   // v0.9 — 관리자는 아이를 명단에서 지울 수 있다 (그 아이의 출석·메모·기도제목 기록도 함께 정리)
   function removeChild(childId) {
     if (!adminOnly()) return;
+    // v2.10 — 원아 삭제는 잠금 영역 기능: 아직 잠겨 있으면 설정 PIN을 먼저 받는다
+    if (!sysUnlocked()) { openSysPin(function () { removeChild(childId); }); return; }
     var c = childById(childId);
     if (!c) return;
     openConfirm('아이를 명단에서 지울까요?',
@@ -5817,7 +5963,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     });
   }
   function bulkDeleteChildren() {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var ids = Object.keys(ui.selIds || {}).filter(function (id) { return !!ui.selIds[id] && childById(id); });
     if (!ids.length) { toast('지울 아이를 먼저 체크해 주세요.'); return; }
     var names = ids.map(function (id) { var k = childById(id); return k ? k.name : ''; });
@@ -5864,7 +6010,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- v2.2 — 선생님 관리: 여러 명을 한 번에 ---------- */
   function bulkMoveTeachers(classId) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var target = classId ? classById(classId) : null;
     if (classId && !target) { toast('옮길 반을 먼저 골라 주세요.'); return; }
     var ids = selectedTeacherIds();
@@ -5890,7 +6036,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     }
   }
   function bulkDeleteTeachers() {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var ids = selectedTeacherIds();
     if (!ids.length) { toast('지울 선생님을 먼저 체크해 주세요.'); return; }
     var names = ids.map(function (id) { var t = teacherById(id); return t ? t.name : ''; }).filter(function (n) { return !!n; });
@@ -5919,8 +6065,32 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     return true;
   }
 
+  /* ---------- v2.10 — 설정 · 시스템 관리 잠금 (4자리 설정 PIN · 기기별 기억) ---------- */
+  function sysPin() {
+    var a = data && data.admins && data.admins[0];
+    return normPin(a ? a.pin : DEFAULT_ADMIN_PIN, DEFAULT_ADMIN_PIN);
+  }
+  function sysTokenFor(pin) {
+    var str = 'lfgc-settings-pin:' + pin, h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return 'v1-' + h.toString(16);
+  }
+  // 이 기기에서 설정 잠금을 푼 상태인가 — 저장된 표식이 지금 PIN과 맞을 때만 연다(PIN을 바꾸면 다른 기기는 자동으로 다시 잠김)
+  function sysUnlocked() {
+    var v = safeGet(SYS_UNLOCK_KEY);
+    return !!v && v === sysTokenFor(sysPin());
+  }
+  function sysUnlockStore() { safeSet(SYS_UNLOCK_KEY, sysTokenFor(sysPin())); }
+  function sysRelockStore() { try { window.localStorage.removeItem(SYS_UNLOCK_KEY); } catch (e) {} }
+  // 잠금 영역 기능의 공통 가드: 관리자이고 설정 잠금이 풀려 있을 때만 통과
+  function sysOnly() {
+    if (!adminOnly()) return false;
+    if (!sysUnlocked()) { toast('🔒 설정 · 시스템 관리는 PIN을 입력해야 해요.'); return false; }
+    return true;
+  }
+
   function removeTeacher(teacherId) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var tr = teacherById(teacherId);
     if (!tr) return;
     openConfirm('선생님을 목록에서 지울까요?',
@@ -5936,6 +6106,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
 
   function openTeacherForm(classId, teacherId) {
+    if (!sysOnly()) return;
     var tr = teacherId ? teacherById(teacherId) : null;
     editState = { kind: 'teacher', id: teacherId || null, classId: classId || null };
     var classLabel = classId ? className(classId) : '미배정';
@@ -5987,7 +6158,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     }, 120);
   }
   function submitTeacherForm(form) {
-    if (!adminOnly()) { closeModal(); return; }
+    if (!sysOnly()) { closeModal(); return; }
     var fd = new FormData(form);
     var name = String(fd.get('name') || '').trim();
     var errEl = document.getElementById('tfError');
@@ -6027,7 +6198,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   // v0.9 — 관리 탭의 '새 선생님 추가' (이름 + 담당 반 + 추가)
   function submitTeacherAdd(form) {
-    if (!adminOnly()) { closeModal(); return; }
+    if (!sysOnly()) { closeModal(); return; }
     var fd = new FormData(form);
     var name = String(fd.get('name') || '').trim();
     var errEl = document.getElementById('taError');
@@ -6047,6 +6218,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   /* ---------- v2.9 — 관리자 PIN 변경(submitAdminPin) 제거: 관리자는 PIN 없이 입장 ---------- */
 
   function openClassPin(classId) {
+    if (!sysOnly()) return;
     var c = classById(classId);
     if (!c) return;
     editState = { kind: 'cpin', id: classId };
@@ -6067,7 +6239,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     );
   }
   function submitClassPin(form) {
-    if (!adminOnly()) { closeModal(); return; }
+    if (!sysOnly()) { closeModal(); return; }
     var fd = new FormData(form);
     var pin = String(fd.get('pin') || '').replace(/\D/g, '');
     var errEl = document.getElementById('cpError');
@@ -6083,6 +6255,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- 반 이름 · 소개 수정 (v0.9 · v1.1 — 관리자) ---------- */
   function openClassForm(classId) {
+    if (!sysOnly()) return;
     var c = classById(classId);
     if (!c) return;
     editState = { kind: 'classmeta', id: classId };
@@ -6105,7 +6278,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     );
   }
   function submitClassForm(form) {
-    if (!adminOnly()) { closeModal(); return; }
+    if (!sysOnly()) { closeModal(); return; }
     var c = editState && editState.kind === 'classmeta' ? classById(editState.id) : null;
     if (!c) { closeModal(); return; }
     var fd = new FormData(form);
@@ -6128,7 +6301,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- v1.6 — 반 추가 · 순서 · 삭제 (관리자) ---------- */
   function openClassAddForm() {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     editState = { kind: 'classadd' };
     openModal(
       '<div class="modal-head"><div><h3>반 추가</h3>' +
@@ -6153,7 +6326,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     }, 120);
   }
   function submitClassAddForm(form) {
-    if (!adminOnly()) { closeModal(); return; }
+    if (!sysOnly()) { closeModal(); return; }
     var fd = new FormData(form);
     var name = String(fd.get('name') || '').trim();
     var errEl = document.getElementById('caError');
@@ -6178,7 +6351,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     toast(fresh.name + '을(를) 추가했어요 · 순서는 ▲▼로 바꿔요');
   }
   function moveClass(classId, dir) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var i = classRank(classId);
     if (i < 0) return;
     var j = i + dir;
@@ -6191,7 +6364,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   }
   // 반을 지울 때 — 아이·선생님이 있으면 '옮길 반'을 골라 옮긴 뒤 지운다
   function deleteClassFlow(classId) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var c = classById(classId);
     if (!c) return;
     if (data.classes.length <= 1) { toast('반이 하나뿐일 때는 지울 수 없어요.'); return; }
@@ -6223,7 +6396,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     );
   }
   function submitClassDelForm(form) {
-    if (!adminOnly() || !editState || editState.kind !== 'classdel') { closeModal(); return; }
+    if (!sysOnly() || !editState || editState.kind !== 'classdel') { closeModal(); return; }
     var id = editState.id;
     var c = classById(id);
     var to = String(new FormData(form).get('toClass') || '');
@@ -6261,7 +6434,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- v1.6 — 앱 기본 설정 저장 ---------- */
   function submitAppSettings(form) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var fd = new FormData(form);
     var errEl = document.getElementById('asError');
     function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
@@ -6278,6 +6451,98 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     save();
     render();
     toast('앱 기본 설정을 저장했어요');
+  }
+
+  /* ---------- v2.10 — 백업 내보내기 · 가져오기(복원) · 설정 PIN 변경 (잠금 영역) ---------- */
+  function backupPayload() {
+    return {
+      app: 'lfgc-toddler',
+      label: '런던순복음교회 유아부 출석부 백업',
+      version: APP_VERSION_LABEL,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+  }
+  function exportBackup() {
+    if (!sysOnly()) return;
+    try {
+      var blob = new Blob([JSON.stringify(backupPayload(), null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'lfgc-toddler-backup-' + todayISO() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast('백업 파일을 내려받았어요');
+    } catch (e) {
+      toast('백업 파일을 만들지 못했어요.');
+    }
+  }
+  // 내보낸 백업 파일({ app, exportedAt, data })과 자료만 들어 있는 JSON 둘 다 받아 준다
+  function parseBackupText(txt) {
+    var obj = null;
+    try { obj = JSON.parse(String(txt || '')); } catch (e) { return null; }
+    if (!obj || typeof obj !== 'object') return null;
+    var d = (obj.data && typeof obj.data === 'object') ? obj.data : obj;
+    if (!d || !Array.isArray(d.classes) || !Array.isArray(d.children) || !Array.isArray(d.teachers) || !d.attendance || typeof d.attendance !== 'object') return null;
+    return { data: d, exportedAt: obj.exportedAt || obj.savedAt || '' };
+  }
+  function handleBackupFile(input) {
+    if (!sysOnly()) { try { input.value = ''; } catch (e) {} return; }
+    var f = input.files && input.files[0];
+    try { input.value = ''; } catch (e) {}
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed = parseBackupText(reader.result);
+      if (!parsed) { toast('백업 파일을 읽지 못했어요. 이 앱에서 내려받은 JSON 파일을 골라 주세요.'); return; }
+      var d = parsed.data;
+      var when = '날짜 없음';
+      if (parsed.exportedAt) {
+        var dt = new Date(parsed.exportedAt);
+        if (!isNaN(dt.getTime())) when = fmtLong(iso(dt));
+      }
+      openConfirm('백업으로 되돌릴까요?',
+        f.name + ' · ' + when + ' · 반 ' + d.classes.length + '개 · 원아 ' + d.children.length + '명 · 선생님 ' + d.teachers.length + '명 — 지금 자료(출석·기도제목·명단·설정)가 이 백업 내용으로 바뀌어요. 되돌릴 수 없어요.',
+        function () {
+          data = normalizeData(d);
+          if (!data.admins || !data.admins.length) {
+            data.admins = [{ id: ADMIN_SEEDS[0].id, name: ADMIN_SEEDS[0].name, title: ADMIN_SEEDS[0].title, pin: DEFAULT_ADMIN_PIN }];
+          }
+          session = { kind: 'admin', adminId: data.admins[0].id };
+          saveSession();
+          ui.selIds = {}; ui.tselIds = {}; ui.mgMoveOpen = false; ui.tMoveOpen = false;
+          save();
+          closeModal();
+          render();
+          toast('백업으로 되돌렸어요 · 원아 ' + data.children.length + '명');
+        }, '되돌리기');
+    };
+    reader.onerror = function () { toast('백업 파일을 읽지 못했어요.'); };
+    reader.readAsText(f);
+  }
+  function submitSysPin(form) {
+    if (!sysOnly()) return;
+    var fd = new FormData(form);
+    var pin = String(fd.get('pin') || '').replace(/\D/g, '');
+    var pin2 = String(fd.get('pin2') || '').replace(/\D/g, '');
+    var errEl = document.getElementById('spError');
+    function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
+    if (!/^\d{4}$/.test(pin)) { fail('PIN은 숫자 4자리로 정해 주세요.'); return; }
+    if (pin === sysPin()) { fail('지금 쓰는 PIN과 같아요. 다른 4자리로 정해 주세요.'); return; }
+    if (!/^\d{4}$/.test(pin2)) { fail('새 PIN을 한 번 더 입력해 주세요.'); return; }
+    if (pin !== pin2) { fail('새 PIN이 서로 달라요. 두 칸에 같은 번호를 넣어 주세요.'); return; }
+    if (!data.admins || !data.admins[0]) {
+      data.admins = [{ id: ADMIN_SEEDS[0].id, name: ADMIN_SEEDS[0].name, title: ADMIN_SEEDS[0].title, pin: pin }];
+    } else {
+      data.admins[0].pin = pin;
+    }
+    sysUnlockStore();      // 이 기기는 새 PIN으로 계속 열린 상태로
+    save();
+    render();
+    toast('설정 PIN을 바꿨어요 · 다음부터 새 PIN 4자리로 열려요');
   }
 
   /* ---------- 기도제목 ---------- */
@@ -6407,7 +6672,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
   function dndAllowed(el) {
     if (!el || !el.getAttribute || !el.getAttribute('data-drop-class')) return false;
     if (el.classList.contains('dt-chip')) return true;
-    if (dnd.kind === 'teacher') return el.classList.contains('admin-class') || el.classList.contains('cls-block');
+    if (dnd.kind === 'teacher') return el.classList.contains('admin-class') || el.classList.contains('cls-block') || el.classList.contains('cset-block');
     return true;
   }
 
@@ -6612,7 +6877,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
 
   // 선생님을 반 카드에 놓으면 그 반 담당으로 (여러 반은 [수정]에서 체크)
   function moveTeacher(teacherId, classId) {
-    if (!adminOnly()) return;
+    if (!sysOnly()) return;
     var tr = teacherById(teacherId), c = classById(classId);
     if (!tr || !c) return;
     var cur = (tr.classIds || []).slice();
@@ -6767,6 +7032,27 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       case 'pin-close':
         pinState = null;
         closeModal();
+        break;
+
+      /* ---- v2.10 — 설정 · 시스템 관리 잠금 ---- */
+      case 'sys-unlock': {
+        if (!adminOnly()) break;
+        if (sysUnlocked()) { render(); break; }
+        openSysPin(el.getAttribute('data-why') === 'sel-del' ? function () { bulkDeleteChildren(); } : null);
+        break;
+      }
+
+      case 'sys-relock': {
+        if (!adminOnly()) break;
+        sysRelockStore();
+        resetSel();
+        render();
+        toast('설정 잠금을 다시 걸었어요');
+        break;
+      }
+
+      case 'backup-export':
+        exportBackup();
         break;
 
       case 'help-open':
@@ -7139,6 +7425,7 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       case 'toggle-classpin': {
         var tNow = currentTeacher();
         if (!tNow || tNow.role !== 'admin') { toast('관리자(임원)만 바꿀 수 있어요.'); break; }
+        if (!sysUnlocked()) { openSysPin(null); break; }
         data.classPinEnabled = !data.classPinEnabled;
         save();
         render();
@@ -7235,6 +7522,10 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
       handleCardScan(el);
       return;
     }
+    if (el.id === 'backupInput') {
+      handleBackupFile(el);
+      return;
+    }
     if (el.name === 'birth' || el.name === 'graduation') {
       refreshGradField();
       return;
@@ -7290,6 +7581,9 @@ textarea.input{height:auto;min-height:62px;padding:11px 12px;resize:vertical;lin
     } else if (e.target.id === 'appSettingsForm') {
       e.preventDefault();
       submitAppSettings(e.target);
+    } else if (e.target.id === 'sysPinForm') {
+      e.preventDefault();
+      submitSysPin(e.target);
     } else if (e.target.id === 'childForm') {
       e.preventDefault();
       submitChildInfo(e.target);

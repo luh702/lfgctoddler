@@ -2129,6 +2129,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var n = Math.floor(hash01(name + '#uk') * 1000);
     return '+44 7700 900' + (n < 10 ? '00' : n < 100 ? '0' : '') + n;
   }
+  // v5.0 보강 — 영국 휴대폰 번호를 '07xxx xxxxxx' 형식으로 맞춘다 (영국 휴대폰이 아니면 원형 유지)
+  //  07361423336 · 07361-423336 · +44 7361 423336 · 447361423336 → '07361 423336'
+  //  빈 값 · '연락처 미입력' · '00' · 한국 번호(+82…) 등은 건드리지 않는다
+  function formatUkPhone(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return s;
+    var d = s.replace(/\D/g, '');
+    if (/^4407\d{9}$/.test(d)) d = '0' + d.slice(3);      // +44 (0)7xxx xxxxxx
+    if (/^07\d{9}$/.test(d)) return d.slice(0, 5) + ' ' + d.slice(5);
+    var m = d.match(/^(?:00)?44(7\d{9})$/);               // +44 7xxx xxxxxx · 447xxx xxxxxx · 0044 …
+    if (m) return '0' + m[1].slice(0, 4) + ' ' + m[1].slice(4);
+    return s;
+  }
   var GUARDIAN_SEED_NAMES = ['김지영','이수민','박정은','최현우','정미경','한소라','오지훈','배은영','신동혁','윤서현','문지연','강태호','조수빈','임세라','황보라','송민재','홍지혜','유재현','남지수','서민아','권도윤','안세영','구하나','류지원'];
   function guardianSeedName(name) {
     return GUARDIAN_SEED_NAMES[Math.floor(hash01(name + '#gname') * GUARDIAN_SEED_NAMES.length)];
@@ -2811,7 +2824,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       var out = {
         id: t.id || ('t' + (i + 1)),
         name: t.name,
-        phone: t.phone || phoneFor(t.name),
+        phone: formatUkPhone(t.phone || phoneFor(t.name)),
         classIds: list
       };
       if (storedRoles.length) {
@@ -2879,6 +2892,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (['long', 'returned'].indexOf(copy.status) < 0) delete copy.status;
         if (typeof copy.statusNote !== 'string') copy.statusNote = '';
         if (typeof copy.guardian !== 'string') copy.guardian = '';
+        copy.guardian = formatUkPhone(copy.guardian);
         return copy;
       }),
       attendance: src.attendance || {},
@@ -5431,7 +5445,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<input type="hidden" name="tid" value="' + esc(tr.id) + '">' +
         '<input type="hidden" name="avail" value="' + mode + '">' +
         '<label class="field"><span>이름 <em>필수</em></span><input class="input" name="name" type="text" maxlength="20" autocomplete="off" value="' + esc(tr.name) + '"></label>' +
-        '<label class="field"><span>연락처 <em>영국 번호</em></span><input class="input" name="phone" type="tel" inputmode="tel" maxlength="20" value="' + esc(tr.phone || '') + '" placeholder="+44 7700 900000"></label>' +
+        '<label class="field"><span>연락처 <em>영국 번호</em></span><input class="input" name="phone" type="tel" inputmode="tel" maxlength="20" value="' + esc(tr.phone || '') + '" placeholder="예: 07361 423336"></label>' +
         '<label class="field"><span>생일 <em>선택 · 월/일</em></span><div class="md-row">' +
           '<select class="select" name="bmonth" aria-label="생일 월">' + moOpts + '</select>' +
           '<select class="select" name="bday" aria-label="생일 일">' + dyOpts + '</select></div></label>' +
@@ -5470,7 +5484,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var name = String(fd.get('name') || '').trim();
     if (!name) { if (errEl) { errEl.textContent = '이름을 입력해 주세요.'; errEl.hidden = false; } return; }
     tr.name = name.slice(0, 20);
-    tr.phone = String(fd.get('phone') || '').trim() || tr.phone || phoneFor(name);
+    tr.phone = formatUkPhone(String(fd.get('phone') || '').trim() || tr.phone || phoneFor(name));
     var bmo = String(fd.get('bmonth') || '').replace(/\D/g, '');
     var bda = String(fd.get('bday') || '').replace(/\D/g, '');
     var bmd = (bmo && bda) ? normBirthMD(bmo + '-' + bda) : '';
@@ -6672,7 +6686,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<label class="field"><span>관계</span><select class="input" name="guardianRel">' + relOptionsHtml('엄마') + '</select></label>' +
         '</div>' +
         '<label class="field"><span>보호자 연락처 <em>영국 번호</em></span>' +
-          '<input class="input" name="guardian" type="tel" inputmode="tel" placeholder="+44 7700 900000 또는 07..." maxlength="24"></label>' +
+          '<input class="input" name="guardian" type="tel" inputmode="tel" placeholder="예: 07361 423336" maxlength="24"></label>' +
         '<label class="field"><span>유의사항 / 특징 <em>알레르기 · 성향</em></span>' +
           '<textarea class="input" name="traits" maxlength="160" placeholder="예: 계란·우유 알레르기 주의 / 낯가림 있음"></textarea></label>' +
         '<label class="field"><span>처음 출석한 날 <em>선택 · 모르면 비워두세요</em></span>' +
@@ -6716,7 +6730,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       classId: classId,
       guardianName: String(fd.get('guardianName') || '').trim().slice(0, 20),
       guardianRel: String(fd.get('guardianRel') || '').trim(),
-      guardian: String(fd.get('guardian') || '').trim().slice(0, 24) || '연락처 미입력',
+      guardian: formatUkPhone(String(fd.get('guardian') || '').trim()).slice(0, 24) || '연락처 미입력',
       note: String(fd.get('note') || '').trim(),
       traits: String(fd.get('traits') || '').trim().slice(0, 160),
       status: 'normal',
@@ -6942,7 +6956,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
     set('name', d.name);
     set('birth', d.birthDate);
-    set('guardian', d.parentPhone);
+    set('guardian', formatUkPhone(d.parentPhone));
     set('firstVisit', d.firstVisitDate && d.firstVisitDate <= todayISO() ? d.firstVisitDate : '');
     set('note', d.notes);
     set('traits', cardWarningPart(d.notes));
@@ -7152,7 +7166,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '</div>' +
         '<label class="field"><span>보호자 연락처 <em>영국 번호</em></span>' +
           '<input class="input" name="guardian" type="tel" inputmode="tel" maxlength="24" value="' +
-            esc(c.guardian === '연락처 미입력' ? '' : (c.guardian || '')) + '" placeholder="+44 7700 900000 또는 07..."></label>' +
+            esc(c.guardian === '연락처 미입력' ? '' : (c.guardian || '')) + '" placeholder="예: 07361 423336"></label>' +
         '<label class="field"><span>아이 메모 <em>선택</em></span>' +
           '<textarea class="input" name="note" maxlength="200" placeholder="예: 12시 픽업 / 할머니께서 데려감">' + esc(c.note || '') + '</textarea></label>' +
         '<label class="field"><span>기도제목 <em>' + esc(fmtMD(sundayOf(ui.date))) + ' 주일 · 함께 기도</em></span>' +
@@ -7205,7 +7219,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     c.birth = birthIn;
     c.guardianName = String(fd.get('guardianName') || '').trim().slice(0, 20);
     c.guardianRel = String(fd.get('guardianRel') || '').trim();
-    c.guardian = String(fd.get('guardian') || '').trim().slice(0, 24) || '연락처 미입력';
+    c.guardian = formatUkPhone(String(fd.get('guardian') || '').trim()).slice(0, 24) || '연락처 미입력';
     c.note = String(fd.get('note') || '').trim().slice(0, 200);
     c.traits = String(fd.get('traits') || '').trim().slice(0, 160);
     if (next) c.photo = next; else delete c.photo;
@@ -7499,7 +7513,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<label class="field"><span>이름 <em>필수</em></span>' +
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" value="' + esc(tr ? tr.name : '') + '" placeholder="예: 김은혜"></label>' +
         '<label class="field"><span>연락처 <em>영국 번호</em></span>' +
-          '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="24" value="' + esc(tr ? tr.phone : '') + '" placeholder="+44 7700 900000"></label>' +
+          '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="24" value="' + esc(tr ? tr.phone : '') + '" placeholder="예: 07361 423336"></label>' +
         '<div class="field"><span>역할 <em>여러 개 선택 가능 · 교사 / 임원</em></span>' +
           '<div class="role-chips" id="teacherRoleChips">' + roleChips + '</div>' +
           '<input type="hidden" name="role" value="' + compatInit + '"></div>' +
@@ -7541,7 +7555,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var errEl = document.getElementById('tfError');
     function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
     if (!name) { fail('이름을 입력해 주세요.'); return; }
-    var phone = String(fd.get('phone') || '').trim() || phoneFor(name);
+    var phone = formatUkPhone(String(fd.get('phone') || '').trim() || phoneFor(name));
     var classId = editState ? editState.classId : null;
     // v5.0 보강 — 역할 중복 선택: 체크된 roles 배열로 저장하고 호환용 role 을 함께 맞춘다
     var roleEls = form.querySelectorAll('input[name="roles"]:checked');
@@ -7613,7 +7627,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (classId && !classById(classId)) classId = '';
     var id = 't' + Date.now().toString(36);
     while (teacherById(id)) id += 'x';
-    data.teachers.push({ id: id, name: name.slice(0, 20), phone: phoneFor(name), classIds: classId ? [classId] : [], roles: ['교사'], role: 'teacher' });
+    data.teachers.push({ id: id, name: name.slice(0, 20), phone: formatUkPhone(phoneFor(name)), classIds: classId ? [classId] : [], roles: ['교사'], role: 'teacher' });
     save();
     try { form.reset(); } catch (e) {}
     render();
@@ -8522,7 +8536,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       name: name, birth: birth,
       guardianName: String(raw.guardianName == null ? '' : raw.guardianName).trim().slice(0, 20),
       guardianRel: bulkNormRel(raw.guardianRel),
-      guardian: String(raw.guardian == null ? '' : raw.guardian).trim().slice(0, 24),
+      guardian: formatUkPhone(String(raw.guardian == null ? '' : raw.guardian).trim()).slice(0, 24),
       note: String(raw.note == null ? '' : raw.note).trim().slice(0, 200),
       traits: String(raw.traits == null ? '' : raw.traits).trim().slice(0, 160),
       enrolled: bulkDateISO(raw.enrolled),
@@ -8821,7 +8835,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (classId && ex.classId !== classId) ex.classId = classId;
         if (it.guardianName) ex.guardianName = it.guardianName;
         if (it.guardianRel) ex.guardianRel = it.guardianRel;
-        if (it.guardian && it.guardian !== '연락처 미입력') ex.guardian = it.guardian;
+        if (it.guardian && it.guardian !== '연락처 미입력') ex.guardian = formatUkPhone(it.guardian).slice(0, 24);
         if (it.note) ex.note = it.note;
         if (it.traits) ex.traits = it.traits;
         if (it.enrolled) ex.enrolled = it.enrolled;
@@ -8835,7 +8849,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           classId: classId,
           guardianName: it.guardianName || '',
           guardianRel: it.guardianRel || '',
-          guardian: it.guardian || '연락처 미입력',
+          guardian: formatUkPhone(it.guardian || '').slice(0, 24) || '연락처 미입력',
           note: it.note || '',
           traits: it.traits || '',
           status: 'normal',

@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* =========================================================
-   런던순복음교회 유아부 주일 출석체크 (v4.0)
+   런던순복음교회 유아부 주일 출석체크 (v5.0)
    Soft 3D / Tactile UI — glassmorphism tab bar · 3D pill buttons ·
    inline SVG icon badges · crisp off-white + pastel accent palette
    single file / vanilla HTML+CSS+JS / localStorage + Supabase
@@ -453,6 +453,8 @@ b,strong{font-weight:800}
 }
 .add-btn .svgi{font-size:16px;vertical-align:-.2em;margin-right:3px}
 .add-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px rgba(255,154,120,.32);background:#FFF0E6}
+.add-btn[data-action="bulk-open"]{color:#fff;background:linear-gradient(180deg,#A79CFF 0%,#7B6BF2 100%)}
+.add-btn[data-action="bulk-open"] .svgi{color:#fff}
 .mini-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:7px 12px;
   font-size:11.5px;font-weight:800;color:var(--ink-soft);border:0;border-radius:999px;
@@ -1635,6 +1637,129 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .pa-hero .pa-tx{flex:1;min-width:0}
 .pa-hero .pa-tx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.25px;color:var(--ink)}
 .pa-hero .pa-tx small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#7C7BA8}
+
+/* =========================================================
+   v5.0 — Soft 3D 로고 · 연간계획표 · 장기결석 · 일괄등록 · 컴팩트 시스템
+   ========================================================= */
+.class-logo{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;line-height:0;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(30,42,92,.14))}
+.class-logo svg{display:block;width:100%;height:100%}
+.login-top{border:0;text-align:left;width:100%;font-family:inherit;color:inherit;cursor:pointer}
+.login-top:active{transform:scale(.99)}
+.plan-chip{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.88);box-shadow:var(--shsm);font-size:11px;font-weight:800;color:#C2622F;letter-spacing:-.2px}
+.plan-chip .svgi{font-size:12px}
+.login-top .login-chip-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.att-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:var(--bg-soft);border-radius:18px;box-shadow:inset 0 1px 3px rgba(30,42,92,.06)}
+.att-tab{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;border-radius:14px;font-size:12.5px;font-weight:800;color:var(--ink-soft);background:transparent;transition:all .15s}
+.att-tab .svgi{font-size:15px}
+.att-tab.on{background:var(--card);color:var(--ink);box-shadow:var(--shsm)}
+.att-tab .n{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;padding:0 4px;border-radius:99px;background:var(--rose-soft);color:var(--rose-ink);font-size:10px;font-weight:800}
+.att-tab.on .n{background:var(--primary-soft);color:var(--primary-dark)}
+.long-card{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:18px;background:var(--card);box-shadow:var(--shsm);margin-bottom:8px}
+.long-card .avatar{width:40px;height:40px;font-size:16px}
+.long-card .lc-main{flex:1;min-width:0}
+.long-card .lc-name{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.long-card .lc-meta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.long-card .lc-note{font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-top:3px;line-height:1.45;word-break:break-word}
+.status-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:800;line-height:1.4}
+.status-pill.long{background:var(--sun-soft);color:var(--sun-ink)}
+.status-pill.returned{background:var(--lav-soft);color:var(--lav-ink)}
+.status-pill.normal{background:var(--present-soft);color:var(--present-ink)}
+.ev-chips{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:none}
+.ev-chips::-webkit-scrollbar{display:none}
+.ev-chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:6px 10px;border-radius:99px;background:var(--card);box-shadow:var(--shsm);font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+.ev-chip .svgi{font-size:13px;color:var(--lav)}
+.ev-chip.on{background:var(--lav);color:#fff;box-shadow:0 5px 12px -6px rgba(92,76,217,.5)}
+.ev-chip.on .svgi{color:#fff}
+.ev-chip small{font-weight:700;opacity:.75;font-size:10.5px}
+.ev-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;background:var(--lav-soft);color:var(--lav-ink);font-size:10.5px;font-weight:800;vertical-align:middle}
+.date-bar .date-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.self-teacher-btn{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--shsm);font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-bottom:8px}
+.self-teacher-btn .svgi{font-size:17px;color:var(--primary)}
+.self-teacher-btn .go{margin-left:auto;color:var(--muted)}
+.bday-strip .bday-face{width:34px;height:34px;object-fit:contain;flex:0 0 auto;border-radius:12px;background:#fff;box-shadow:var(--shsm)}
+.bday-card .bday-face{width:46px;height:46px;object-fit:contain;flex:0 0 auto;border-radius:14px;background:var(--sun-soft);box-shadow:var(--shsm)}
+.lobby-sec{margin-top:2px}
+.plan-modal h3{font-size:18px}
+.plan-hero{padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#FFF3E4,#FFEAF3 55%,#E8F1FF);box-shadow:var(--shsm);margin-bottom:10px}
+.plan-hero b{display:block;font-size:17px;letter-spacing:-.4px}
+.plan-hero small{display:block;font-size:11.5px;color:#8A6A52;font-weight:700;margin-top:3px;line-height:1.5}
+.plan-verse{margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shsm);font-size:12px;line-height:1.55;font-weight:700;color:var(--ink-soft)}
+.plan-verse b{color:var(--primary-dark)}
+.plan-months{display:flex;flex-direction:column;gap:6px}
+.plan-month{border-radius:14px;background:var(--card);box-shadow:var(--shsm);overflow:hidden}
+.plan-month summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:13px;font-weight:800}
+.plan-month summary::-webkit-details-marker{display:none}
+.plan-month summary .pm-n{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:9px;background:var(--primary-soft);color:var(--primary-dark);font-size:11px;font-weight:800;flex:0 0 auto}
+.plan-month summary .pm-t{flex:1;min-width:0}
+.plan-month summary .pm-chev{color:var(--muted);font-size:12px}
+.plan-month[open] summary .pm-chev{transform:rotate(90deg)}
+.plan-week{display:flex;gap:7px;padding:7px 12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.45}
+.plan-week .pw-d{flex:0 0 46px;font-weight:800;color:var(--primary-dark)}
+.plan-week .pw-b{flex:1;min-width:0}
+.plan-week .pw-b b{display:block;font-size:11.5px;font-weight:800;color:var(--ink)}
+.plan-week .pw-b small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px}
+.plan-week .pw-note{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--lav-ink);background:var(--lav-soft);border-radius:99px;padding:1px 6px;height:fit-content;white-space:nowrap}
+.plan-list{margin:0;padding-left:17px;font-size:11.5px;line-height:1.6;color:var(--ink-soft);font-weight:600}
+.plan-sec-t{font-size:12.5px;font-weight:800;margin:12px 2px 6px;color:var(--ink)}
+.fest-row{display:flex;gap:7px;padding:8px 11px;border-radius:13px;background:var(--card);box-shadow:var(--shsm);margin-bottom:5px;font-size:11.5px;line-height:1.45}
+.fest-row .fd{flex:0 0 92px;font-weight:800;color:var(--lav-ink)}
+.fest-row b{display:block;font-size:12px}
+.fest-row small{color:var(--muted);font-weight:600;display:block;margin-top:1px}
+/* 일괄 업로드 */
+.bulk-box{border-radius:16px;border:1.5px dashed var(--line-2);background:var(--bg-soft);padding:12px;text-align:center;margin-bottom:10px}
+.bulk-box .bb-ic{font-size:26px;color:var(--primary);margin-bottom:4px}
+.bulk-box p{font-size:11.5px;color:var(--ink-soft);font-weight:700;line-height:1.55}
+.bulk-status{font-size:12px;font-weight:700;color:var(--ink-soft);margin:6px 2px;line-height:1.5}
+.bulk-status.err{color:var(--absent-ink)}
+.bulk-status.ok{color:var(--present-ink)}
+.bulk-list{display:flex;flex-direction:column;gap:7px;margin:4px 0 8px}
+.bulk-item{border-radius:15px;background:var(--card);box-shadow:var(--shsm);padding:9px 10px}
+.bulk-item .bi-top{display:flex;align-items:center;gap:7px}
+.bulk-item .bi-top input{width:17px;height:17px;accent-color:var(--primary)}
+.bulk-item .bi-nm{font-weight:800;font-size:13.5px;flex:1;min-width:0}
+.bulk-item .bi-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px}
+.bulk-item .bi-tag.add{background:var(--present-soft);color:var(--present-ink)}
+.bulk-item .bi-tag.upd{background:var(--sun-soft);color:var(--sun-ink)}
+.bulk-item .bi-tag.same{background:var(--bg-soft);color:var(--muted)}
+.bulk-item .bi-sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+.bulk-item .bi-diff{font-size:11px;color:var(--ink-soft);font-weight:700;margin-top:4px;line-height:1.55;word-break:break-word}
+.bulk-item .bi-diff b{color:var(--primary-dark)}
+.bulk-item .bi-photo{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.bulk-item .bi-class{margin-top:6px;display:flex;gap:6px;align-items:center}
+.bulk-item .bi-class select{flex:1;padding:6px 8px;border-radius:11px;font-size:12px;background:var(--bg-soft)}
+.bulk-empty{font-size:12px;color:var(--muted);font-weight:700;text-align:center;padding:12px}
+/* 시스템 관리 컴팩트 */
+.sys-menu-grid{gap:6px}
+.sys-menu-card{padding:9px 8px 8px;border-radius:16px;min-height:0}
+.sys-menu-card .sm-ico{width:30px;height:30px;font-size:15px;border-radius:10px;margin-bottom:3px}
+.sys-menu-card b{font-size:12px}
+.sys-menu-card small{font-size:9.8px;line-height:1.35}
+.sys-menu-card .sm-go{width:18px;height:18px;font-size:10px}
+.sys-hero{padding:10px 12px;border-radius:18px;margin-bottom:8px}
+.sys-hero .sh-ico{width:34px;height:34px;font-size:17px}
+.sys-hero .sh-tx b{font-size:14px}
+.sys-hero .sh-desc{display:none}
+.sys-hero .sh-top{gap:8px}
+.sys-hero .sh-lock{padding:6px 9px;font-size:11px}
+.sys-sub-head{padding:0 2px 8px}
+.sys-sub-head h2{font-size:17px}
+.sys-sub-head p{font-size:11.5px}
+.sys-back{padding:4px 9px;font-size:11px;margin-bottom:5px}
+/* 설정 · 가능일 */
+.seg-row{display:flex;gap:5px;flex-wrap:wrap}
+.seg-pill{flex:1;min-width:68px;padding:8px 6px;border-radius:13px;background:var(--bg-soft);font-size:12px;font-weight:800;color:var(--ink-soft);text-align:center}
+.seg-pill.on{background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.day-chips{display:flex;gap:4px;flex-wrap:wrap}
+.day-chip{padding:7px 0;flex:1;min-width:38px;border-radius:12px;background:var(--bg-soft);font-size:12px;font-weight:800;color:var(--ink-soft);text-align:center}
+.day-chip.on{background:var(--lav);color:#fff}
+.avail-badge{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:99px;font-size:9.5px;font-weight:800;background:var(--lav-soft);color:var(--lav-ink);margin-left:3px;vertical-align:middle}
+.avail-badge.bi{background:var(--sky-soft);color:var(--sky-ink)}
+.avail-badge.on{background:var(--present-soft);color:var(--present-ink)}
+.ta-row .ta-info{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px}
+.ta-row .ta-av{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.ta-row .ta-av button{font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px;background:var(--bg-soft);color:var(--ink-soft)}
+.staff-head{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-soft);padding:5px 2px 3px}
+
 </style>
 </head>
 <body>
@@ -1660,8 +1785,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
   var DATA_KEY = LOCAL_ONLY ? 'lfgc_nursery_v1_local' : 'lfgc_nursery_v1';
   var SESSION_KEY = LOCAL_ONLY ? 'lfgc_nursery_session_v1_local' : 'lfgc_nursery_session_v1';
 
-  var DATA_VERSION = 9;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
-  var APP_VERSION_LABEL = 'v4.1';  // 화면에 보이는 버전
+  var DATA_VERSION = 10;             // v1.6 — 관리자가 앱 설정·반 목록을 직접 바꾼다 (자료 초기화 없음)
+  var APP_VERSION_LABEL = 'v5.0';  // 화면에 보이는 버전
 
   // v1.6 — 앱 기본 설정 (관리 탭에서 바꾸고, meta 행으로 모든 기기에 함께 간다)
   var DEFAULT_TITLE = '런던순복음교회 유아부';
@@ -1693,11 +1818,25 @@ body.dnd-on .drag-handle{cursor:grabbing}
   };
   var FALLBACK_META = { color: '#7C84AA', soft: '#EEF1FB', emoji: '🕊️', ico: 'dove' };
 
+  /* v5.0 — 반 로고 5종 (Soft 3D 감성 커스텀 SVG) · 새 반은 logo/ico 로 고른다 */
+  var CLASS_LOGOS = {
+    faith: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-fa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD79A"/><stop offset="1" stop-color="#F2912A"/></linearGradient><linearGradient id="lg-fa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CE7B8"/><stop offset="1" stop-color="#2FAF72"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#FFF4E2"/><path d="M12.5 30c2.2-6.4 7.6-9.6 11.8-9.8 4.4.2 9.8 3.4 11.8 9.8-4.2 4.4-8 6.4-11.8 6.4s-7.6-2-11.8-6.4Z" fill="#E8A34E" opacity=".28"/><rect x="20.6" y="7" width="6.8" height="30" rx="3.4" fill="url(#lg-fa1)"/><rect x="14" y="14" width="20" height="6.8" rx="3.4" fill="url(#lg-fa1)"/><path d="M20.6 7h2.4v30h-2.4Z" fill="#fff" opacity=".32"/><path d="M24 39c0-4.4 2.8-7.4 6.6-7.6 0 4.4-2.6 7.4-6.6 7.6Z" fill="url(#lg-fa2)"/><path d="M24 39c0-3.8-2.4-6.4-5.8-6.6 0 3.8 2.3 6.4 5.8 6.6Z" fill="#58CE96"/></svg>',
+    hope: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-ho1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#3E93F5"/></linearGradient><linearGradient id="lg-ho2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#EAF5FF"/><path d="M8.5 33.5a15.5 15.5 0 0 1 31 0" fill="none" stroke="#FF8FA8" stroke-width="4.2" stroke-linecap="round"/><path d="M13.6 33.5a10.4 10.4 0 0 1 20.8 0" fill="none" stroke="#FFC65C" stroke-width="4.2" stroke-linecap="round"/><path d="M18.7 33.5a5.3 5.3 0 0 1 10.6 0" fill="none" stroke="#58CE96" stroke-width="4.2" stroke-linecap="round"/><path d="M24 6.2l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6Z" fill="url(#lg-ho2)" stroke="#FFF6D8" stroke-width="1.2" stroke-linejoin="round"/><circle cx="24" cy="11" r="1.3" fill="#fff" opacity=".8"/></svg>',
+    love: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-lo1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3C4"/><stop offset="1" stop-color="#F05A7A"/></linearGradient><linearGradient id="lg-lo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CE7B8"/><stop offset="1" stop-color="#2FAF72"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#FFEEF2"/><path d="M24 40.5S9 31.8 9 20.6A8.6 8.6 0 0 1 24 15a8.6 8.6 0 0 1 15 5.6C39 31.8 24 40.5 24 40.5Z" fill="url(#lg-lo1)"/><path d="M13.5 21.5c.2-3.6 2.6-6 5.6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M24 18c0-4.8 3-8 7.2-8.2 0 4.8-2.8 8-7.2 8.2Z" fill="url(#lg-lo2)"/><path d="M24 18c0-3.6-2.2-6.2-5.4-6.4 0 3.6 2.1 6.2 5.4 6.4Z" fill="#58CE96"/></svg>',
+    grace: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-gr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9AEFF"/><stop offset="1" stop-color="#7462F0"/></linearGradient><linearGradient id="lg-gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFA51F"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#F1EEFF"/><circle cx="33" cy="15" r="6.2" fill="url(#lg-gr2)" opacity=".9"/><path d="M33 6.5v2.2M33 21.3v2.2M24.5 15h2.2M39.3 15h2.2M27 9l1.6 1.6M37.4 19.4 39 21M39 9l-1.6 1.6M28.6 19.4 27 21" stroke="#FFB93C" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 9.5c5.8 6.8 9.2 11.4 9.2 16a9.2 9.2 0 0 1-18.4 0c0-4.6 3.4-9.2 9.2-16Z" fill="url(#lg-gr1)"/><path d="M13.8 26.2a4.6 4.6 0 0 0 4 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><circle cx="13" cy="19" r="2" fill="#fff" opacity=".55"/></svg>',
+    newkids: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg-nk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A6"/><stop offset="1" stop-color="#FFC53D"/></linearGradient><linearGradient id="lg-nk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE7CC"/><stop offset="1" stop-color="#1FB9A6"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#E4FAF4"/><path d="M36.5 27c4 .8 6.4 3.8 6 7.2-3.6.4-6.8-1.8-7.6-5.4.4-.7.9-1.3 1.6-1.8Z" fill="url(#lg-nk2)"/><path d="M36.5 27c.4 2.8 1.7 5 3.8 6.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".65"/><ellipse cx="21" cy="26.5" rx="13" ry="12" fill="url(#lg-nk1)"/><path d="M18.5 15.2c-1.4-2.6-.2-5.2 2-5.6 1.2 1.6 1.2 3.8-.2 5.6Z" fill="#FFD25E"/><path d="M23.5 15.2c1.4-2.6.2-5.2-2-5.6-1.2 1.6-1.2 3.8.2 5.6Z" fill="#FFD25E"/><circle cx="16.4" cy="25" r="1.7" fill="#4A3B2A"/><circle cx="25.6" cy="25" r="1.7" fill="#4A3B2A"/><circle cx="16.9" cy="24.4" r=".55" fill="#fff"/><circle cx="26.1" cy="24.4" r=".55" fill="#fff"/><path d="M17.2 29.2c1.4 1.5 2.6 2.2 3.8 2.2s2.4-.7 3.8-2.2" fill="none" stroke="#D98A2B" stroke-width="1.9" stroke-linecap="round"/><path d="M14.2 32.3c-4 .2-6.9 2.5-7.4 5.7 3.7.5 6.9-1.2 8.3-4.5-.2-.5-.5-.9-.9-1.2Z" fill="url(#lg-nk2)" opacity=".9"/></svg>'
+  };
+  function classLogoKeys() { return ['faith', 'hope', 'love', 'grace', 'newkids', 'star', 'heart', 'sun', 'leaf', 'flower', 'drop', 'cross', 'rainbow', 'chick', 'sprout', 'dove']; }
+  function classLogoOk(k) { return !!k && (!!CLASS_LOGOS[k] || !!SVG_PATHS[k]); }
+
+
   /* v4.0 — 깔끔한 인라인 SVG 아이콘 (OS 이모지 대신 사용) */
   var SVG_PATHS = {
     home: '<path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.6"/><path d="M9.6 21v-5.6h4.8V21"/>',
     check: '<circle cx="12" cy="12" r="8.6"/><path d="m8.3 12.2 2.5 2.5 4.9-5.1"/>',
-    pray: '<path d="M12 3.2c-1.5 2-2.7 3.6-2.7 5.9 0 1.9 1.1 3.2 2.7 4.9 1.6-1.7 2.7-3 2.7-4.9 0-2.3-1.2-3.9-2.7-5.9Z"/><path d="M9.1 9.4 5.8 12.4c-1 .9-1.1 2.2-.3 3.2l3.6 4.4c.8 1 1.9 1.6 2.9 1.6s2.1-.6 2.9-1.6l3.6-4.4c.8-1 .7-2.3-.3-3.2l-3.3-3"/><path d="M12 14.6V21"/>',
+    pray: '<path d="M11.2 2.8c-.5.5-1 1.3-1.5 2.3L7.2 8.7c-.6.6-1 1.4-1.2 2.3l-.8 3.2c-.2.7.1 1.4.7 1.7l1.1.6c.4.2.9.1 1.2-.2l1.8-1.9V5.5c0-.9 0-1.8.4-2.7.2-.4.6-.4.8 0Z"/>' +
+          '<path d="M12.8 2.8c.5.5 1 1.3 1.5 2.3l2.5 3.6c.6.6 1 1.4 1.2 2.3l.8 3.2c.2.7-.1 1.4-.7 1.7l-1.1.6c-.4.2-.9.1-1.2-.2l-1.8-1.9V5.5c0-.9 0-1.8-.4-2.7-.2-.4-.6-.4-.8 0Z"/>' +
+          '<path d="M8.2 16.1v4.2c0 .5.4.9.9.9h1.6M15.8 16.1v4.2c0 .5-.4.9-.9.9h-1.6"/>',
     cake: '<path d="M4 20.5h16"/><path d="M5.5 20.5V13a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7.5"/><path d="M5.5 16.2c1 .9 2.2.9 3.2 0s2.2-.9 3.3 0 2.2.9 3.2 0 2.2-.9 3.3 0"/><path d="M9 11V8M12 11V7.5M15 11V8"/><path d="M9 6.6c.4-.5.4-1 0-1.5M12 6c.4-.5.4-1 0-1.5M15 6.6c.4-.5.4-1 0-1.5"/>',
     chart: '<path d="M4.5 20V10.5"/><path d="M10 20V4.5"/><path d="M15.5 20v-6.5"/><path d="M21 20H3"/>',
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -1745,13 +1884,27 @@ body.dnd-on .drag-handle{cursor:grabbing}
     moon: '<path d="M19.5 14.8A8.2 8.2 0 0 1 9.2 4.5a8.5 8.5 0 1 0 10.3 10.3Z"/>',
     help: '<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r=".8" fill="currentColor" stroke="none"/>',
     grip: '<circle cx="9" cy="6" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.35" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.35" fill="currentColor" stroke="none"/>',
-    baby: '<circle cx="12" cy="12" r="8.8"/><path d="M8.8 14c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2"/><circle cx="9.2" cy="10.2" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.2" r=".8" fill="currentColor" stroke="none"/>'
+
+    baby: '<circle cx="12" cy="12" r="8.8"/><path d="M8.8 14c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2"/><circle cx="9.2" cy="10.2" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.2" r=".8" fill="currentColor" stroke="none"/>',
+    upload: '<path d="M12 15V4"/><path d="m7.5 8.2 4.5-4.5 4.5 4.5"/><path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>',
+    file: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>',
+    event: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/>',
+    rainbow: '<path d="M4 18a8 8 0 0 1 16 0"/><path d="M7.2 18a4.8 4.8 0 0 1 9.6 0"/><path d="M10.4 18a1.6 1.6 0 0 1 3.2 0"/>',
+    drop: '<path d="M12 3.5c3.5 4 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.1-5.6 5.6-9.6Z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.4 2.5"/>',
+    cross: '<path d="M12 3v18M6.5 9h11"/>',
+    save: '<path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7" rx="1"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.8-5.8 7.5-5.8s6.7 2.2 7.5 5.8"/>'
   };
   function svgIco(name, cls) {
     var p = SVG_PATHS[name] || SVG_PATHS.sparkle;
     return '<span class="svgi' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></span>';
   }
   function classIcoHtml(id) {
+    var c = null;
+    try { c = (data && data.classes) ? classById(id) : null; } catch (e) { c = null; }
+    var key = (c && c.logo) ? c.logo : id;
+    if (CLASS_LOGOS[key]) return '<span class="svgi class-logo" aria-hidden="true">' + CLASS_LOGOS[key] + '</span>';
+    if (key && SVG_PATHS[key] && c && c.logo) return svgIco(key);
     var m = classMeta(id);
     return svgIco((m && m.ico) ? m.ico : 'dove');
   }
@@ -1773,22 +1926,32 @@ body.dnd-on .drag-handle{cursor:grabbing}
     { id: 'adm1', name: '관리자', title: '임원 · 관리자', pin: DEFAULT_ADMIN_PIN }
   ];
   var CLASS_PINS = { newkids: '1111', faith: '2222', hope: '3333', love: '4444', grace: '5555' };
+
+  /* v5.0 — 2027년 유아부 연간계획표 (documents/2027-연간계획표-v4/content.py 확정본) */
+  var PLAN_2027 = {"title": "2027년 유아부 연간 계획표", "subtitle": "2027년 유아부 말씀 · 하나님이 기뻐하시는 아이", "theme": "하나님이 기뻐하시는 아이", "motto": "하나님 나라의 빛의 자녀로서, 주님이 기뻐하시는 아이로 자라나요", "yearVerse": "주를 기쁘시게 할 것이 무엇인가 시험하여 보라", "yearVerseRef": "에베소서 5:10", "operation": ["매월 1주 — 예배 전 순복이 애니메이션(월 1회) 상영 · 암송 말씀 시작", "매월 4주 — 예배 후 공과: 참여형 활동", "매월 마지막 주 — 생일 축하 (5주가 있는 1·5·8·10월은 5주 차: 1/31·5/30·8/29·10/31)", "겨울 성경학교 (신년성회) 1/8(금)~1/10(주일)", "종려주일 3/21 · 부활주일 3/28", "봄 성경학교 (독일 부활성회) 3/29(월)~4/2(금)", "여름 성경학교 7/3(토)~7/4(주일)", "가을 성경학교 (가을성회) 일정 미정"], "goals": ["하나님 나라의 빛의 자녀로서 주님이 기뻐하시는 아이로 자라납니다.", "예배·기도·순종·말씀의 습관을 삶에서 익히고, 그 고백이 가정과 이웃에 기쁨으로 전해집니다(전도·초청으로 연결)."], "months": [{"m": 1, "theme": "하나님을 예배해요", "sub": "", "weeks": [{"date": "1월 3일", "title": "하나님이 기뻐하신 아벨의 예배", "passage": "창세기 4:1-5", "verse": "창 4:4", "note": ""}, {"date": "1월 10일", "title": "성전에서 기쁨으로 예배한 어린 사무엘", "passage": "사무엘상 1:28", "verse": "삼상 1:28", "note": "겨울 성경학교\n(신년성회) 1/8~10"}, {"date": "1월 17일", "title": "하나님 집에서 예배하는 게 가장 좋아요", "passage": "시편 122:1", "verse": "시 122:1", "note": ""}, {"date": "1월 24일", "title": "신령과 진정으로 하나님께 예배드려요", "passage": "요한복음 4:23-24", "verse": "요 4:24", "note": "활동"}, {"date": "1월 31일", "title": "온 세상 만물이 하나님을 찬양해요", "passage": "시편 148편", "verse": "시 148:1", "note": "생일축하"}]}, {"m": 2, "theme": "하나님께 기도해요", "sub": "", "weeks": [{"date": "2월 7일", "title": "하나님께 눈물로 기도한 엄마 한나", "passage": "사무엘상 1:9-20", "verse": "삼상 1:27", "note": ""}, {"date": "2월 14일", "title": "사자 굴 앞에서도 하루 세 번 기도한 다니엘", "passage": "다니엘 6:10", "verse": "단 6:10", "note": ""}, {"date": "2월 21일", "title": "예수님이 가르쳐 주신 멋진 기도", "passage": "마태복음 6:9-13", "verse": "마 6:9", "note": ""}, {"date": "2월 28일", "title": "언제 어디서나 두 손 모아 기도해요", "passage": "데살로니가전서 5:17", "verse": "살전 5:17", "note": "활동 · 생일축하"}]}, {"m": 3, "theme": "예수님을 만나요", "sub": "", "weeks": [{"date": "3월 7일", "title": "나무 위에서 내려온 삭개오", "passage": "누가복음 19:1-10", "verse": "눅 19:10", "note": ""}, {"date": "3월 14일", "title": "큰 바람과 파도를 멈추신 예수님", "passage": "마가복음 4:35-41", "verse": "막 4:39", "note": ""}, {"date": "3월 21일", "title": "호산나! 나귀 타고 오신 예수님", "passage": "마태복음 21:1-11", "verse": "마 21:9", "note": "종려주일"}, {"date": "3월 28일", "title": "사망을 이기고 다시 살아나신 예수님!", "passage": "누가복음 24:1-8", "verse": "눅 24:6", "note": "활동 · 생일축하"}]}, {"m": 4, "theme": "말씀에 순종해요", "sub": "", "weeks": [{"date": "4월 4일", "title": "하나님 말씀대로 배를 지은 노아", "passage": "창세기 6:13-22", "verse": "창 6:22", "note": "봄 성경학교\n(부활성회) 3/29~4/2"}, {"date": "4월 11일", "title": "하나님 말씀 따라 길을 떠난 아브라함", "passage": "창세기 12:1-4", "verse": "창 12:4", "note": ""}, {"date": "4월 18일", "title": "아버지 말씀에 조용히 순종한 이삭", "passage": "창세기 22:1-12", "verse": "창 22:8", "note": ""}, {"date": "4월 25일", "title": "부활하신 예수님 말씀대로 전해요", "passage": "마태복음 28:18-20", "verse": "마 28:19", "note": "활동 · 생일축하"}]}, {"m": 5, "theme": "사랑을 나누어요", "sub": "가정의 달", "weeks": [{"date": "5월 2일", "title": "부모님 말씀에 순종하며 자란 어린 예수님", "passage": "누가복음 2:51-52", "verse": "눅 2:51", "note": "어린이주일"}, {"date": "5월 9일", "title": "어머니 나오미를 끝까지 사랑한 룻", "passage": "룻기 1:16-18", "verse": "룻 1:16", "note": "어버이주일"}, {"date": "5월 16일", "title": "미워하던 형들을 꼭 안아준 요셉", "passage": "창세기 45:1-8", "verse": "창 45:5", "note": "스승의주일"}, {"date": "5월 23일", "title": "우리 가족을 사랑하고 서로 도와요", "passage": "에베소서 6:1-3", "verse": "엡 6:1", "note": "활동"}, {"date": "5월 30일", "title": "믿음의 가정을 세운 디모데와 외할머니", "passage": "디모데후서 1:5", "verse": "딤후 1:5", "note": "생일축하"}]}, {"m": 6, "theme": "하나님을 믿어요", "sub": "", "weeks": [{"date": "6월 6일", "title": "하나님이 함께하시면 할 수 있어요", "passage": "민수기 13:30", "verse": "민 13:30", "note": ""}, {"date": "6월 13일", "title": "예수님을 믿고 물 위를 걸은 베드로", "passage": "마태복음 14:28-31", "verse": "마 14:29", "note": ""}, {"date": "6월 20일", "title": "거인 골리앗 앞에서도 하나님을 믿은 다윗", "passage": "사무엘상 17:45", "verse": "삼상 17:45", "note": "6/26(토)\n성경학교 전도"}, {"date": "6월 27일", "title": "말씀만 하셔도 나을 줄 믿은 백부장", "passage": "마태복음 8:8-10", "verse": "마 8:8", "note": "활동 · 생일축하"}]}, {"m": 7, "theme": "나는 특별해요", "sub": "여름 성경학교", "weeks": [{"date": "7월 4일", "title": "나는 하나님 나라의 왕자, 공주에요", "passage": "베드로전서 2:9", "verse": "벧전 2:9", "note": "여름 성경학교\n(7/3~4)"}, {"date": "7월 11일", "title": "하나님이 직접 빚으신 특별한 나", "passage": "창세기 1:27", "verse": "창 1:27", "note": "학부모 초청예배"}, {"date": "7월 18일", "title": "어린아이를 안아주시고 축복하신 예수님", "passage": "마가복음 10:13-16", "verse": "막 10:14", "note": ""}, {"date": "7월 25일", "title": "빛의 자녀답게 착하고 바르게 살아요", "passage": "에베소서 5:8-9", "verse": "엡 5:8", "note": "활동 · 생일축하"}]}, {"m": 8, "theme": "하나님을 찬양해요", "sub": "", "weeks": [{"date": "8월 1일", "title": "홍해를 건너 소고 치며 춤춘 미리암", "passage": "출애굽기 15:20-21", "verse": "출 15:21", "note": ""}, {"date": "8월 8일", "title": "수금을 타며 하나님을 찬양한 목동 다윗", "passage": "사무엘상 16:23", "verse": "삼상 16:23", "note": ""}, {"date": "8월 15일", "title": "어두운 감옥에서도 기쁘게 찬양한 바울과 실라", "passage": "사도행전 16:25-26", "verse": "행 16:25", "note": ""}, {"date": "8월 22일", "title": "온몸과 목소리로 하나님을 높여 찬양해요", "passage": "시편 150:1-6", "verse": "시 150:6", "note": "야외예배\n활동"}, {"date": "8월 29일", "title": "천사들과 함께 하늘의 노래를 불러요", "passage": "요한계시록 5:11-12", "verse": "계 5:12", "note": "생일축하"}]}, {"m": 9, "theme": "이웃을 도와주어요", "sub": "", "weeks": [{"date": "9월 5일", "title": "다윗을 지켜준 가장 좋은 친구 요나단", "passage": "사무엘상 18:1-4", "verse": "삼상 18:1", "note": ""}, {"date": "9월 12일", "title": "지붕을 뚫고 아픈 친구를 데려온 네 친구", "passage": "마가복음 2:1-5", "verse": "막 2:5", "note": ""}, {"date": "9월 19일", "title": "다친 사람을 정성껏 도와준 선한 사마리아인", "passage": "누가복음 10:30-37", "verse": "눅 10:33", "note": ""}, {"date": "9월 26일", "title": "예수님 마음으로 서로 양보하고 안아줘요", "passage": "요한복음 15:12", "verse": "요 15:12", "note": "활동 · 생일축하"}]}, {"m": 10, "theme": "기쁜 소식을 전해요", "sub": "", "weeks": [{"date": "10월 3일", "title": "형 베드로에게 예수님을 소개한 안드레", "passage": "요한복음 1:40-42", "verse": "요 1:41", "note": ""}, {"date": "10월 10일", "title": "아픈 장군님께 하나님을 전한 어린 여종", "passage": "열왕기하 5:1-4", "verse": "왕하 5:3", "note": ""}, {"date": "10월 17일", "title": "예수님을 만나 변화된 키 작은 삭개오", "passage": "누가복음 19:1-10", "verse": "눅 19:10", "note": ""}, {"date": "10월 24일", "title": "예수님을 전한 빌립", "passage": "사도행전 8:26-39", "verse": "행 8:35", "note": "활동"}, {"date": "10월 31일", "title": "땅끝까지 복음을 전한 바울 아저씨", "passage": "사도행전 1:8", "verse": "행 1:8", "note": "생일축하"}]}, {"m": 11, "theme": "하나님께 감사해요", "sub": "추수감사절", "weeks": [{"date": "11월 7일", "title": "작은 도시락을 기쁘게 드린 오병이어 소년", "passage": "요한복음 6:8-11", "verse": "요 6:9", "note": ""}, {"date": "11월 14일", "title": "병이 나은 뒤 돌아와 엎드려 감사한 사마리아인", "passage": "누가복음 17:15-19", "verse": "눅 17:15", "note": ""}, {"date": "11월 21일", "title": "감사의 찬양으로 여리고성을 무너뜨렸어요", "passage": "여호수아 6:15-20", "verse": "수 6:20", "note": "추수감사주일"}, {"date": "11월 28일", "title": "1년 동안 지켜주신 은혜에 감사해요", "passage": "시편 136:1", "verse": "시 136:1", "note": "활동 · 생일축하"}]}, {"m": 12, "theme": "예수님이 오셨어요", "sub": "성탄절", "weeks": [{"date": "12월 5일", "title": "우리를 구원할 평화의 왕을 약속하셨어요", "passage": "이사야 9:6", "verse": "사 9:6", "note": ""}, {"date": "12월 12일", "title": "천사의 말을 믿고 순종한 마리아와 요셉", "passage": "누가복음 1:26-38", "verse": "눅 1:38", "note": ""}, {"date": "12월 19일", "title": "천사 찬양을 듣고 구유로 달려간 목자들", "passage": "누가복음 2:8-20", "verse": "눅 2:11", "note": "성탄절 전 주일"}, {"date": "12월 26일", "title": "별을 따라와 가장 귀한 예물을 드려요", "passage": "마태복음 2:1-11", "verse": "마 2:11", "note": "성탄절\n활동 · 생일축하"}]}], "festivals": [{"when": "1/8(금)~1/10(주일)", "title": "겨울 성경학교 (신년성회)", "desc": "주제 「하나님의 기쁨이 되어요!」(엡 5:10) 4편 — 주일 낮 4편이 유아부 예배(1/10), 삼상 1:28"}, {"when": "3/21(주일)", "title": "종려주일", "desc": "나귀 타고 오신 예수님(마 21:1-11) — 3월 3주"}, {"when": "3/28(주일)", "title": "부활주일", "desc": "사망을 이기고 다시 살아나신 예수님(눅 24:1-8) — 3월 4주(마지막 주), 활동·생일축하"}, {"when": "3/29(월)~4/2(금)", "title": "봄 성경학교 (독일 유럽 연합 부활성회)", "desc": "주제 「예수님과 나」(요 11:25) 6편(3/31 수·4/1 목) — 담당자 참석. 유아부는 3/28 부활주일 예배로 먼저, 4/4부터 ‘말씀에 순종해요’"}, {"when": "5/9(주일)", "title": "어버이주일", "desc": "어머니 나오미를 끝까지 사랑한 룻(룻 1:16-18) — 5월 2주"}, {"when": "7/3(토)~7/4(주일)", "title": "여름 성경학교", "desc": "3편(토 아침·점심·주일 낮) — 3편이 7월 1주 ‘나는 하나님 나라의 왕자, 공주에요’(벧전 2:9)"}, {"when": "11/21(주일)", "title": "추수감사주일", "desc": "감사의 찬양으로 무너진 여리고성(수 6:15-20) — 11월 3주"}, {"when": "12/25(토)·12/26(주일)", "title": "성탄절 · 성탄주일", "desc": "별을 따라와 예물을 드린 동방 박사(마 2:1-11) — 12월 4주"}], "flow": [{"period": "상반기 (1~6월)", "head": "하나님이 기뻐하시는 습관", "keys": "예배 · 기도 · 순종 · 십자가 · 가정 · 말씀", "line": "하나님을 예배해요 → 하나님께 기도해요 → 예수님을 만나요 → 말씀에 순종해요 → 사랑을 나누어요 → 하나님을 믿어요"}, {"period": "하반기 (7~12월)", "head": "세상 속 하나님 나라 왕자·공주", "keys": "정체성 · 찬양 · 친구 · 전도 · 감사 · 기다림", "line": "나는 특별해요 → 하나님을 찬양해요 → 이웃을 도와주어요 → 기쁜 소식을 전해요 → 하나님께 감사해요 → 예수님이 오셨어요"}], "monthPoints": [{"month": "1월", "theme": "하나님을 예배해요", "point": "아벨 · 사무엘 · 시편 — 기쁨으로, 신령과 진정으로 드리는 예배", "event": "겨울 성경학교 (신년성회) 1/8~10"}, {"month": "2월", "theme": "하나님께 기도해요", "point": "한나 · 다니엘 · 주기도문 — 언제 어디서나 두 손 모아 기도", "event": "—"}, {"month": "3월", "theme": "예수님을 만나요", "point": "삭개오 · 파도를 잠잠케 하심 · 호산나 · 부활 — 예수님의 고난과 부활", "event": "종려주일 3/21"}, {"month": "4월", "theme": "말씀에 순종해요", "point": "노아 · 아브라함 · 이삭 — “네!” 하고 따르는 순종, 그리고 말씀대로 전하기", "event": "봄 성경학교 (부활성회) 3/29~4/2"}, {"month": "5월", "theme": "사랑을 나누어요", "point": "어린 예수 · 룻 · 요셉 — 가족을 사랑하고 서로 돕는 아이", "event": "어린이 · 어버이 · 스승의 주일"}, {"month": "6월", "theme": "하나님을 믿어요", "point": "갈렙 · 베드로 · 다윗 · 백부장 — 하나님이 함께하시면 할 수 있다고 믿는 아이", "event": "—"}, {"month": "7월", "theme": "나는 특별해요", "point": "왕자·공주 · 창조 · 축복 — 특별하게 지으시고 축복하시는 하나님", "event": "여름 성경학교 7/3~4"}, {"month": "8월", "theme": "하나님을 찬양해요", "point": "미리암 · 다윗 · 바울과 실라 — 어려움 속에서도 하나님을 높이며 찬양하는 아이", "event": "—"}, {"month": "9월", "theme": "이웃을 도와주어요", "point": "요나단 · 네 친구 · 선한 사마리아인 — 예수님 마음으로 양보하고 도와주기", "event": "—"}, {"month": "10월", "theme": "기쁜 소식을 전해요", "point": "안드레 · 어린 여종 · 삭개오 · 빌립 · 바울 — 예수님을 만나 기쁜 소식(복음)을 전하는 아이", "event": "—"}, {"month": "11월", "theme": "하나님께 감사해요", "point": "오병이어 소년 · 사마리아인 · 여리고성 — 작은 것도 기쁘게 드리는 감사", "event": "추수감사주일 11/21"}, {"month": "12월", "theme": "예수님이 오셨어요", "point": "약속 · 마리아와 요셉 · 목자 · 동방 박사 — 가장 귀한 예물로 기다리는 마음", "event": "성탄절 12/25 · 성탄주일 12/26"}], "closing": "※ 2027년 유아부 연간 계획표는 연간 주제 「하나님이 기뻐하시는 아이」와 연간 말씀 에베소서 5:10으로 확정된 계획입니다. 주별 제목·본문은 확정된 주일부터 설교 PPT와 공과 자료로 제작하며, 절기 성회의 세부 일정과 설교는 교회 일정에 맞추어 조정할 수 있습니다."};
+  /* v5.0 — 영국 연락처(+44) 기본 · 반이 없는 임원 · 교역자는 role:'admin' 으로 구분한다 */
   var TEACHER_SEEDS = [
-    { id: 't5',  name: '한지민', phone: '010-3371-9042', classIds: ['newkids'] },
-    { id: 't6',  name: '오세라', phone: '010-2846-1173', classIds: ['newkids'] },
-    { id: 't7',  name: '배수현', phone: '010-7730-5521', classIds: ['newkids'] },
-    { id: 't1',  name: '김은혜', phone: '010-2314-7788', classIds: ['faith'] },
-    { id: 't8',  name: '박소영', phone: '010-5518-6620', classIds: ['faith'] },
-    { id: 't9',  name: '이하나', phone: '010-9024-3187', classIds: ['faith'] },
-    { id: 't2',  name: '박지훈', phone: '010-4451-2039', classIds: ['hope'] },
-    { id: 't10', name: '정유진', phone: '010-3392-7014', classIds: ['hope'] },
-    { id: 't11', name: '강민서', phone: '010-6617-8290', classIds: ['hope'] },
-    { id: 't3',  name: '이수진', phone: '010-9187-3364', classIds: ['love'] },
-    { id: 't12', name: '김다솔', phone: '010-2745-9938', classIds: ['love'] },
-    { id: 't13', name: '최민아', phone: '010-8860-4427', classIds: ['love'] },
-    { id: 't4',  name: '정다은', phone: '010-6620-4815', classIds: ['grace'] },
-    { id: 't14', name: '윤가영', phone: '010-4208-7756', classIds: ['grace'] },
-    { id: 't15', name: '장혜림', phone: '010-3374-1182', classIds: ['grace'] }
+    { id: 't5',  name: '한지민', phone: '+44 7700 900115', classIds: ['newkids'] },
+    { id: 't6',  name: '오세라', phone: '+44 7700 900216', classIds: ['newkids'] },
+    { id: 't7',  name: '배수현', phone: '+44 7700 900317', classIds: ['newkids'] },
+    { id: 't1',  name: '김은혜', phone: '+44 7700 900418', classIds: ['faith'] },
+    { id: 't8',  name: '박소영', phone: '+44 7700 900519', classIds: ['faith'] },
+    { id: 't9',  name: '이하나', phone: '+44 7700 900620', classIds: ['faith'] },
+    { id: 't2',  name: '박지훈', phone: '+44 7700 900721', classIds: ['hope'] },
+    { id: 't10', name: '정유진', phone: '+44 7700 900822', classIds: ['hope'] },
+    { id: 't11', name: '강민서', phone: '+44 7700 900923', classIds: ['hope'] },
+    { id: 't3',  name: '이수진', phone: '+44 7700 901024', classIds: ['love'] },
+    { id: 't12', name: '김다솔', phone: '+44 7700 901125', classIds: ['love'] },
+    { id: 't13', name: '최민아', phone: '+44 7700 901226', classIds: ['love'] },
+    { id: 't4',  name: '정다은', phone: '+44 7700 901327', classIds: ['grace'] },
+    { id: 't14', name: '윤가영', phone: '+44 7700 901428', classIds: ['grace'] },
+    { id: 't15', name: '장혜림', phone: '+44 7700 901529', classIds: ['grace'] }
+  ];
+  var STAFF_SEEDS = [
+    { id: 'st1', name: '조용주', title: '교역자', phone: '+44 7700 902001', role: 'admin', classIds: [] },
+    { id: 'st2', name: '김경미', title: '임원',   phone: '+44 7700 902002', role: 'admin', classIds: [] },
+    { id: 'st3', name: '이의현', title: '전도사', phone: '+44 7700 902003', role: 'admin', classIds: [] },
+    { id: 'st4', name: '김은정', title: '임원',   phone: '+44 7700 902004', role: 'admin', classIds: [] }
   ];
   /* 아이별 유의사항 / 특징 샘플 — 이름으로 이어 붙인다 */
   var TRAIT_SEEDS = {
@@ -1866,13 +2029,15 @@ body.dnd-on .drag-handle{cursor:grabbing}
     pWeek: null,               // 기도 탭 기준 주일
     memoOpen: null,            // childId
     rosterOpen: false,         // 담당 선생님 명단 펼침
-    gradOpen: true,            // v1.5 — 졸업 예정자 모아보기 펼침
+    gradOpen: false,           // v5.0 — 졸업 예정자 모아보기 (기본 접힘)
     gradPastOpen: false,       // v1.5 — 지난 졸업 대상까지 보기
     bMonth: null,              // { y, m }
     selIds: {},                // v1.8 — 관리 탭에서 지울 아이로 체크한 id
     tselIds: {},               // v2.2 — 선생님 관리에서 체크한 선생님 id
     mgMoveOpen: false,         // v2.2 — 아이 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
-    tMoveOpen: false           // v2.2 — 선생님 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
+    tMoveOpen: false,          // v2.2 — 선생님 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
+    mgStatusOpen: false,       // v5.0 — 아이 명단에서 [상태 변경] 칩을 펼침
+    attTab: 'list'             // v5.0 — 반 화면 탭: list(출석 명단) | long(장기결석 · 귀국)
   };
 
   // v2.4 — 선생님 출석·불참 달력 창의 상태 (달력에서 고른 날짜 · 사유 입력 중인 선생님)
@@ -1922,12 +2087,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (r.getDate() < b.getDate()) m--;
     return Math.max(0, m);
   }
-  // v1.9 — 나이는 몇 개월인지 없이 'N세'로만 (생일·아이 정보·명단 공통)
+  // v5.0 — 생년월일로 계산한 만 나이만 표시한다
   function ageText(months) {
     if (months == null || isNaN(months)) return '';
     var y = Math.floor(months / 12);
-    return y < 1 ? '돌 전' : y + '세';
+    return y < 1 ? '돌 전' : '만 ' + y + '세';
   }
+  function ageOf(c, refKey) { return ageText(monthsBetween(c.birth, refKey || todayISO())); }
   function daysBetween(aKey, bKey) {
     return Math.round((startOfDay(parseISO(bKey)) - startOfDay(parseISO(aKey))) / 86400000);
   }
@@ -1943,10 +2109,18 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var maxDay = new Date(y, m + 1, 0).getDate();
     return iso(new Date(y, m, Math.min(bDay, maxDay)));
   }
+  // v5.0 — 영국 번호 기본 형식 (+44 7700 900xxx · Ofcom 예시용 대역)
   function phoneFor(name) {
-    var a = 1000 + Math.floor(hash01(name + '#a') * 9000);
-    var b = 1000 + Math.floor(hash01(name + '#b') * 9000);
-    return '010-' + a + '-' + b;
+    var n = Math.floor(hash01(name + '#uk') * 1000);
+    return '+44 7700 900' + (n < 10 ? '00' : n < 100 ? '0' : '') + n;
+  }
+  var GUARDIAN_SEED_NAMES = ['김지영','이수민','박정은','최현우','정미경','한소라','오지훈','배은영','신동혁','윤서현','문지연','강태호','조수빈','임세라','황보라','송민재','홍지혜','유재현','남지수','서민아','권도윤','안세영','구하나','류지원'];
+  function guardianSeedName(name) {
+    return GUARDIAN_SEED_NAMES[Math.floor(hash01(name + '#gname') * GUARDIAN_SEED_NAMES.length)];
+  }
+  function guardianSeedRel(name) {
+    var r = hash01(name + '#grel');
+    return r < 0.55 ? '엄마' : r < 0.95 ? '아빠' : '기타';
   }
 
   /* ---------- v1.7 — 선생님 생일 (출생연도 없이 월·일만) ---------- */
@@ -2041,9 +2215,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   /* ---------- v1.8 — 명단 정리 (관리 탭 · 일괄 선택 삭제) · v2.2 선생님까지 ---------- */
-  function resetSel() { ui.selIds = {}; ui.tselIds = {}; ui.mgMoveOpen = false; ui.tMoveOpen = false; }
+  function resetSel() { ui.selIds = {}; ui.tselIds = {}; ui.mgMoveOpen = false; ui.tMoveOpen = false; ui.mgStatusOpen = false; }
   // v2.2 — 아이 쪽과 선생님 쪽 체크를 따로 지운다(한쪽을 옮겨도 다른 쪽 체크는 그대로)
-  function resetChildSel() { ui.selIds = {}; ui.mgMoveOpen = false; }
+  function resetChildSel() { ui.selIds = {}; ui.mgMoveOpen = false; ui.mgStatusOpen = false; }
   function resetTeacherSel() { ui.tselIds = {}; ui.tMoveOpen = false; }
   function selCount() {
     var n = 0;
@@ -2089,6 +2263,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     // v4.0 — 이모지 대신 같은 순서의 SVG 아이콘 이름(ico)을 함께 돌려준다
     if (c && c.color && c.soft && c.emoji) {
       var piIc = 'star';
+      if (c.logo && SVG_PATHS[c.logo]) piIc = c.logo;
       for (var pi = 0; pi < CLASS_PALETTE.length; pi++) {
         if (CLASS_PALETTE[pi].emoji === c.emoji) { piIc = CLASS_PALETTE[pi].ico || piIc; break; }
       }
@@ -2121,6 +2296,74 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return false;
   }
   function className(id) { var c = classById(id); return c ? c.name : '미배정'; }
+  // v5.0 — 임원 · 교역자(role:'admin') · 장기결석/귀국 상태 · 보호자 표시 도우미
+  function isStaff(t) { return !!(t && (t.role === 'admin' || t.role === 'staff' || t.role === 'exec')); }
+  function childStatus(c) { return (c && (c.status === 'long' || c.status === 'returned')) ? c.status : 'normal'; }
+  function statusLabel(s) { return s === 'long' ? '장기결석' : s === 'returned' ? '귀국' : '정상'; }
+  function statusPillHtml(c) {
+    var s = childStatus(c);
+    if (s === 'normal') return '';
+    return '<span class="status-pill ' + s + '">' + statusLabel(s) + '</span>';
+  }
+  function guardianRelOf(c) { return (c && c.guardianRel) ? c.guardianRel : ''; }
+  function guardianNameOf(c) { return (c && c.guardianName) ? c.guardianName : ''; }
+  function guardianText(c) {
+    if (!c) return '';
+    var nm = guardianNameOf(c), rel = guardianRelOf(c), ph = c.guardian && c.guardian !== '연락처 미입력' ? c.guardian : '';
+    var head = nm ? (nm + (rel ? ' ' + rel : '')) : rel;
+    if (head && ph) return head + ' · ' + ph;
+    return head || ph || '연락처 미입력';
+  }
+  function relOptionsHtml(sel) {
+    return ['엄마', '아빠', '기타'].map(function (r) {
+      return '<option value="' + r + '"' + (r === sel ? ' selected' : '') + '>' + r + '</option>';
+    }).join('');
+  }
+  // 선생님 출석 가능일 · 근무 형태
+  function teacherAvailMode(t) { return (t && (t.avail === 'biweekly' || t.avail === 'online')) ? t.avail : 'all'; }
+  function teacherAvailText(t) {
+    var m = teacherAvailMode(t);
+    if (m === 'online') return '온라인 관리';
+    var days = (t && t.availDays && t.availDays.length) ? t.availDays : [];
+    var dtxt = days.length ? days.map(function (d) { return WD[d]; }).join('·') : '';
+    if (m === 'biweekly') return '격주' + (dtxt ? ' · ' + dtxt : '');
+    return dtxt ? dtxt + ' 가능' : '출석 가능일 제한 없음';
+  }
+  function teacherAvailBadge(t) {
+    var m = teacherAvailMode(t);
+    if (m === 'online') return '<span class="avail-badge bi">온라인 관리</span>';
+    if (m === 'biweekly') return '<span class="avail-badge">격주 출석</span>';
+    var days = (t && t.availDays && t.availDays.length) ? t.availDays : [];
+    if (days.length) return '<span class="avail-badge on">' + days.map(function (d) { return WD[d]; }).join('·') + '</span>';
+    return '';
+  }
+  // v5.0 — 성경학교 · 특별행사 출석일
+  function normEvents(src) {
+    var out = [];
+    if (!Array.isArray(src)) return out;
+    var seen = {};
+    src.forEach(function (e, i) {
+      if (!e || typeof e !== 'object') return;
+      var d = String(e.date || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      var title = String(e.title || '특별행사').trim().slice(0, 30) || '특별행사';
+      var id = String(e.id || ('ev' + (i + 1))).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 20) || ('ev' + (i + 1));
+      while (seen[id]) id += 'x';
+      seen[id] = true;
+      out.push({ id: id, date: d, title: title });
+    });
+    out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return out;
+  }
+  function eventsOf() { return (data && Array.isArray(data.events)) ? data.events : []; }
+  function eventsOn(dateKey) { return eventsOf().filter(function (e) { return e.date === dateKey; }); }
+  function eventTitleOn(dateKey) { var a = eventsOn(dateKey); return a.length ? a[0].title : ''; }
+  function upcomingEvents(limit) {
+    var today = todayISO();
+    var list = eventsOf().filter(function (e) { return e.date >= today; });
+    if (!list.length) list = eventsOf().slice();
+    return list.slice(0, limit || 8);
+  }
   function childById(id) {
     for (var i = 0; i < data.children.length; i++) if (data.children[i].id === id) return data.children[i];
     return null;
@@ -2222,15 +2465,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
       return { id: a.id, name: a.name, title: a.title, pin: a.pin };
     });
 
-    // 한 반에 선생님 3명씩 — 15명이어도 로그인 화면에는 반 카드 5개만 보인다
+    // 한 반에 선생님 3명씩 + 반이 없는 임원 · 교역자 4명 (role:'admin')
     var teachers = TEACHER_SEEDS.map(function (t) {
       return { id: t.id, name: t.name, phone: t.phone, classIds: t.classIds.slice() };
-    });
+    }).concat(STAFF_SEEDS.map(function (t) {
+      return { id: t.id, name: t.name, title: t.title, role: 'admin', phone: t.phone, classIds: [] };
+    }));
 
-    // m: 대략 개월수, bm: 생일 월('cur' = 이번 달), bd: 생일 일
+    // m: 샘플 나이(개월 환산), bm: 생일 월('cur' = 이번 달), bd: 생일 일
     // 명단 순서는 예전 버전(3개 반) 그대로 두었습니다 — 저장된 출석 기록이 같은 아이에게 그대로 이어지도록.
     var roster = [
-      // 믿음반 · 30~40개월 (9명)
+      // 믿음반 (9명)
       { name: '서준우', m: 36, bm: 'cur', bd: 8,  cls: 'faith' },
       { name: '김하린', m: 33, bm: 2,  bd: 14, cls: 'faith' },
       { name: '이도윤', m: 40, bm: 9,  bd: 26, cls: 'faith' },
@@ -2292,6 +2537,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
         birth: birthFromAge(r.m, bm, r.bd),
         classId: r.cls,
         guardian: phoneFor(r.name),
+        guardianName: guardianSeedName(r.name),
+        guardianRel: guardianSeedRel(r.name),
+        status: 'normal',
         note: r.note || '',
         traits: TRAIT_SEEDS[r.name] || '',
         enrolled: enrolled
@@ -2358,7 +2606,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
       // v2.4 — 선생님 출석·불참 달력 (날짜별). 처음엔 비어 있고, 표시한 사람부터 채워진다
       teacherAbsence: {},
       // v0.6 — 반 선생님은 확인 한 번으로 입장. 이 잠금을 켜야 반별 4자리 PIN을 물어본다
-      classPinEnabled: false
+      classPinEnabled: false,
+      // v5.0 — 성경학교 · 특별행사 출석일 (2027 연간계획표 기준)
+      events: [
+        { id: 'ev1', date: '2027-01-08', title: '겨울 성경학교' },
+        { id: 'ev2', date: '2027-01-09', title: '겨울 성경학교' },
+        { id: 'ev3', date: '2027-01-10', title: '겨울 성경학교' },
+        { id: 'ev4', date: '2027-03-31', title: '봄 성경학교' },
+        { id: 'ev5', date: '2027-04-01', title: '봄 성경학교' },
+        { id: 'ev6', date: '2027-07-03', title: '여름 성경학교' },
+        { id: 'ev7', date: '2027-07-04', title: '여름 성경학교' }
+      ]
     };
   }
 
@@ -2475,20 +2733,35 @@ body.dnd-on .drag-handle{cursor:grabbing}
       pin: adminPinFrom(src)
     }];
 
-    var teachers = (src.teachers || []).filter(function (t) { return t && t.name && t.role !== 'admin'; }).map(function (t, i) {
+    // v5.0 — 반이 없는 임원 · 교역자(role:'admin')도 선생님 명단에 남기고 역할로 구분한다
+    var teachers = (src.teachers || []).filter(function (t) { return t && t.name; }).map(function (t, i) {
+      var staff = (t.role === 'admin' || t.role === 'staff' || t.role === 'exec');
       var list = [];
-      if (t.classIds && t.classIds.length) list = t.classIds.slice();
-      else if (t.classId) list = [t.classId];
-      list = list.filter(function (id) { return classIds.indexOf(id) >= 0; });
+      if (!staff) {
+        if (t.classIds && t.classIds.length) list = t.classIds.slice();
+        else if (t.classId) list = [t.classId];
+        list = list.filter(function (id) { return classIds.indexOf(id) >= 0; });
+      }
       var out = {
         id: t.id || ('t' + (i + 1)),
         name: t.name,
         phone: t.phone || phoneFor(t.name),
         classIds: list
       };
+      if (staff) { out.role = 'admin'; if (t.title) out.title = String(t.title).slice(0, 20); }
       // v1.7 — 생일(월·일)이 있으면 그대로 살린다. 없으면 예전 저장값 모양을 건드리지 않는다.
       var md = normBirthMD(t.birthday);
       if (md) out.birthday = md;
+      // v5.0 — 출석 가능일 · 격주 · 온라인 관리
+      if (t.avail === 'biweekly' || t.avail === 'online' || t.avail === 'all') {
+        if (t.avail !== 'all') out.avail = t.avail;
+      }
+      if (Array.isArray(t.availDays)) {
+        var days = [];
+        t.availDays.forEach(function (d) { d = Number(d); if (d >= 0 && d <= 6 && days.indexOf(d) < 0) days.push(d); });
+        if (days.length) out.availDays = days.sort();
+      }
+      if (typeof t.availMemo === 'string' && t.availMemo.trim()) out.availMemo = t.availMemo.trim().slice(0, 100);
       return out;
     });
     // 예전 관리자 계정(id:'admin')은 teachers에서 빠지고, 위의 관리자 하나로 합쳐진다.
@@ -2510,6 +2783,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (typeof c.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(c.color)) x.color = c.color;
         if (typeof c.soft === 'string' && /^#[0-9A-Fa-f]{6}$/.test(c.soft)) x.soft = c.soft;
         if (typeof c.emoji === 'string' && c.emoji) x.emoji = c.emoji.slice(0, 4);
+        if (typeof c.logo === 'string' && c.logo) x.logo = c.logo.slice(0, 20);
         return x;
       })),
       admins: admins,
@@ -2519,9 +2793,18 @@ body.dnd-on .drag-handle{cursor:grabbing}
         Object.keys(k).forEach(function (f) { copy[f] = k[f]; });
         if (copy.photo && !isDataImage(copy.photo)) delete copy.photo;
         // 예전 저장값의 첫 방문일 이름(firstVisitDate · joinedDate)도 받아 준다
-        if (!copy.enrolled) copy.enrolled = copy.firstVisitDate || copy.joinedDate || iso(mostRecentSunday(new Date()));
+        // v5.0 — 새로 등록하며 첫 출석일을 비워 둔 아이(enrolled:'')는 그대로 둔다
+        if (copy.enrolled === undefined || copy.enrolled === null) {
+          copy.enrolled = copy.firstVisitDate || copy.joinedDate || '';
+        }
         if (copy.graduation && !/^\d{4}-\d{2}-\d{2}$/.test(copy.graduation)) delete copy.graduation;
         if (typeof copy.traits !== 'string') copy.traits = '';
+        // v5.0 — 보호자 이름 · 관계 · 아이 상태(정상/장기결석/귀국)
+        if (typeof copy.guardianName !== 'string') copy.guardianName = '';
+        if (['엄마', '아빠', '기타'].indexOf(copy.guardianRel) < 0) copy.guardianRel = '';
+        if (['long', 'returned'].indexOf(copy.status) < 0) delete copy.status;
+        if (typeof copy.statusNote !== 'string') copy.statusNote = '';
+        if (typeof copy.guardian !== 'string') copy.guardian = '';
         return copy;
       }),
       attendance: src.attendance || {},
@@ -2532,7 +2815,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
       // v2.4 — 선생님 출석·불참 달력 기록 (없으면 빈 객체, 예전 저장값은 그대로)
       teacherAbsence: normTeacherAbsence(src.teacherAbsence),
       // v0.6 — 반별 PIN 잠금 스위치 (기본 OFF, 켜면 반 카드에서 4자리 PIN을 물어본다)
-      classPinEnabled: (typeof src.classPinEnabled === 'boolean') ? src.classPinEnabled : false
+      classPinEnabled: (typeof src.classPinEnabled === 'boolean') ? src.classPinEnabled : false,
+      // v5.0 — 성경학교 · 특별행사 출석일
+      events: normEvents(src.events)
     };
   }
 
@@ -2778,7 +3063,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       } else {
         var n = 5, tid = 't5';
         while (src.teachers.some(function (x) { return x.id === tid; })) { n++; tid = 't' + n; }
-        src.teachers.push({ id: tid, name: '한지민', role: 'teacher', phone: '010-3371-9042', classId: NEW_FRIEND_CLASS, classIds: [NEW_FRIEND_CLASS] });
+        src.teachers.push({ id: tid, name: '한지민', role: 'teacher', phone: '+44 7700 900115', classId: NEW_FRIEND_CLASS, classIds: [NEW_FRIEND_CLASS] });
       }
     }
 
@@ -3190,11 +3475,22 @@ body.dnd-on .drag-handle{cursor:grabbing}
     });
   }
 
+  // 반 명단 — 장기결석 · 귀국 아이는 따로 관리하므로 기본 출석 명단에서 뺀다
   function kidsOf(classId, dateKey) {
     return data.children.filter(function (c) {
       if (classId && c.classId !== classId) return false;
-      if (dateKey && c.enrolled > dateKey) return false;
+      if (childStatus(c) !== 'normal') return false;
+      if (dateKey && c.enrolled && c.enrolled > dateKey) return false;
       return true;
+    });
+  }
+  function allKidsOf(classId) {
+    return data.children.filter(function (c) { return !classId || c.classId === classId; });
+  }
+  function longKidsOf(classId) {
+    return data.children.filter(function (c) {
+      if (classId && c.classId !== classId) return false;
+      return childStatus(c) !== 'normal';
     });
   }
   function countsFor(dateKey, classId) {
@@ -3212,7 +3508,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return data.children.filter(function (c) { return parseISO(c.birth).getMonth() + 1 === month; })
       .sort(function (x, y) { return parseISO(x.birth).getDate() - parseISO(y.birth).getDate(); });
   }
+  // v5.0 — '새친구' 배지는 새친구반 소속 아이에게만 (다른 반 아이에게 중복 배지가 뜨지 않게)
   function isNewKid(c, refKey) {
+    if (!c || c.classId !== NEW_FRIEND_CLASS || !c.enrolled) return false;
     var d = daysBetween(c.enrolled, refKey);
     return d >= 0 && d <= 30;
   }
@@ -3275,7 +3573,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var g = graduationOf(c);
     return g ? daysBetween(todayISO(), g) : null;
   }
-  // v1.9 — 졸업 표기는 날짜 대신 연도로만: 올해 졸업 · 내년 졸업 (몇 개월·며칠 남았는지는 쓰지 않는다)
+  // v1.9 — 졸업 표기는 날짜 대신 연도로만: 올해 졸업 · 내년 졸업 (며칠 남았는지는 쓰지 않는다)
   function gradLabelFor(g) {
     if (!g) return '';
     if (daysBetween(todayISO(), g) < 0) return '지난 졸업';
@@ -3331,7 +3629,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var thisKs = ks.filter(function (k) { return gradScope(k) === 'this'; });
     var nextKs = ks.filter(function (k) { return gradScope(k) === 'next'; });
     var pastKs = ks.filter(function (k) { return gradScope(k) === 'past'; });
-    var open = ui.gradOpen !== false;
+    var open = ui.gradOpen === true;   // v5.0 — 로비에서는 접힌 요약으로 시작
     function rowHtml(k) {
       var sc = gradScope(k);
       var meta = classMeta(k.classId);
@@ -3360,7 +3658,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<button type="button" class="grad-head" data-action="grad-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span class="gh-ico">' + svgIco('grad') + '</span>' +
         '<span class="gh-txt"><b>' + title + '</b><small>' + esc(sub) + '</small></span>' +
-        '<img class="gh-lamb sb-img" src="assets/soonbok-sit.png" alt="순복이">' +
+        '<img class="gh-lamb sb-img" src="assets/soonbok-grad.png" alt="졸업 순복이">' +
         '<span class="chev">›</span>' +
       '</button>' +
       (open ? '<div class="grad-body">' + rows + '</div>' : '') +
@@ -3490,7 +3788,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
      ========================================================= */
   function isSysView(v) {
     return v === 'syshub' || v === 'syschildren' || v === 'systeachers' || v === 'sysclasses' ||
-      v === 'syssettings' || v === 'sysbackup' || v === 'syspin';
+      v === 'sysevents' || v === 'syssettings' || v === 'sysbackup' || v === 'syspin';
   }
   function normalizeUi(t) {
     var valid = ui.cls === 'all' || data.classes.some(function (c) { return c.id === ui.cls; });
@@ -3562,18 +3860,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</button>';
     }).join('');
 
-    /* v4.0 — 로비 순서: ① 히어로 + 주일 출석 현황 요약 바 → ② 2열 위젯(이번 주 순복이 · 선생님 달력)
-       → ③ 반으로 입장 + 바로 아래 임원 · 교역자 입장 → ④ 맨 아래 시스템 관리(PIN) */
+    /* v5.0 — 로비: 히어로(→2027 연간계획표) + 주일 출석 현황 → 2열 위젯(순복이 · 선생님 달력)
+       → 반으로 입장 + 임원 · 교역자 → 담당 선생님 명단 · 졸업 예정 → 시스템 관리(PIN) */
     return '' +
       '<div class="login">' +
-        '<div class="login-top">' +
+        '<button type="button" class="login-top" data-action="plan-open" aria-label="2027년 유아부 연간계획표 열기">' +
           '<div class="login-hero-tx">' +
             '<span class="login-eyebrow">' + svgIco('sparkle') + ' LFGC TODDLER</span>' +
             '<h1>' + titleHtml() + '</h1>' +
             '<p>주일 출석체크 · 우리 반을 골라 주세요</p>' +
+            '<span class="login-chip-row"><span class="plan-chip">' + svgIco('calendar') + ' 2027 연간계획표 보기</span></span>' +
           '</div>' +
           '<div class="login-mark"><img src="assets/soonbok-wave.png" alt="순복이" width="96" height="96"></div>' +
-        '</div>' +
+        '</button>' +
         attBoardHtml() +
         '<div class="share-grid">' + sbTakeBannerHtml() + tcalLoginCardHtml() + '</div>' +
         '<div class="login-sec classes">' +
@@ -3587,10 +3886,12 @@ body.dnd-on .drag-handle{cursor:grabbing}
             '<span class="ec-go">입장 ›</span>' +
           '</button>' +
         '</div>' +
+        '<div class="lobby-sec">' + rosterHtml(null, 'all') + '</div>' +
+        '<div class="lobby-sec">' + gradStripHtml() + '</div>' +
         '<div class="entry-stack entry-stack-sys">' +
           '<button class="entry-card entry-sys" data-action="sys-open">' +
             '<span class="ec-ico">' + svgIco('settings') + '</span>' +
-            '<span class="ec-tx"><b>시스템 관리 (설정 · 삭제)</b><small>원아 삭제 · 선생님 · 반 설정 · 졸업 기준 · 백업 · PIN</small></span>' +
+            '<span class="ec-tx"><b>시스템 관리 (설정 · 삭제)</b><small>원아 · 선생님 · 반 · 행사일 · 일괄등록 · 백업 · PIN</small></span>' +
             '<span class="ec-go">' + (sysUnlocked() ? svgIco('unlock') + ' 기억됨' : svgIco('lock') + ' PIN') + ' ›</span>' +
           '</button>' +
         '</div>' +
@@ -3773,7 +4074,42 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>';
   }
 
-  /* ---------- v2.0 — 순복이의 사용법 안내 ---------- */
+  /* ---------- v5.0 — 2027년 유아부 연간계획표 팝업 ---------- */
+  function planMonthHtml(m) {
+    var weeks = (m.weeks || []).map(function (w) {
+      return '<div class="plan-week"><span class="pw-d">' + esc(w.date) + '</span>' +
+        '<div class="pw-b"><b>' + esc(w.title) + '</b><small>' + esc(w.passage) + (w.verse ? ' · 요절 ' + esc(w.verse) : '') + '</small></div>' +
+        (w.note ? '<span class="pw-note">' + esc(String(w.note).replace(/\n/g, ' ')) + '</span>' : '') +
+      '</div>';
+    }).join('');
+    return '<details class="plan-month"' + (m.m === 1 ? ' open' : '') + '>' +
+      '<summary><span class="pm-n">' + m.m + '월</span>' +
+        '<span class="pm-t">' + esc(m.theme) + (m.sub ? ' <small style="font-weight:700;color:var(--muted)">· ' + esc(m.sub) + '</small>' : '') + '</span>' +
+        '<span class="pm-chev">›</span></summary>' + weeks + '</details>';
+  }
+  function planModalHtml() {
+    var p = PLAN_2027;
+    var fest = p.festivals.map(function (f) {
+      return '<div class="fest-row"><span class="fd">' + esc(f.when) + '</span><div><b>' + esc(f.title) + '</b><small>' + esc(f.desc) + '</small></div></div>';
+    }).join('');
+    var ops = p.operation.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    var goals = p.goals.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    var months = p.months.map(planMonthHtml).join('');
+    return '<div class="modal-head"><div><h3 class="plan-modal-h">' + svgIco('calendar') + ' 2027년 유아부 연간계획표</h3>' +
+        '<p>' + esc(p.subtitle) + '</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      '<div class="plan-hero"><b>' + esc(p.theme) + '</b><small>' + esc(p.motto) + '</small></div>' +
+      '<div class="plan-verse">연간 말씀 <b>“' + esc(p.yearVerse) + '”</b> ' + esc(p.yearVerseRef) + '</div>' +
+      '<div class="plan-sec-t">' + svgIco('event') + ' 절기 · 성경학교</div>' + fest +
+      '<div class="plan-sec-t">' + svgIco('book') + ' 12개월 말씀 여정 <small style="font-weight:700;color:var(--muted)">월을 누르면 주별 설교가 펼쳐져요</small></div>' +
+      '<div class="plan-months">' + months + '</div>' +
+      '<div class="plan-sec-t">' + svgIco('check') + ' 주일 운영</div><ul class="plan-list">' + ops + '</ul>' +
+      '<div class="plan-sec-t">' + svgIco('sparkle') + ' 교육 목표</div><ul class="plan-list">' + goals + '</ul>' +
+      '<div class="modal-actions"><button type="button" class="btn primary" data-action="modal-close">닫기</button></div>';
+  }
+  function openPlan() { openModal(planModalHtml()); }
+
+  /* ---------- v5.0 — 순복이의 사용법 안내 (v5.0 최신) ---------- */
   function helpHtml() {
     function item(ic, title, body) {
       return '<div class="help-item"><span class="hi-ico">' + svgIco(ic) + '</span>' +
@@ -3786,27 +4122,32 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>' +
       '<div class="help-hero">' +
         '<img src="assets/soonbok-wave.png" alt="순복이">' +
-        '<div class="help-bubble">안녕하세요, 선생님!<br>처음이어도 괜찮아요. 순복이가 하나씩 알려 드릴게요.</div>' +
+        '<div class="help-bubble">안녕하세요, 선생님!<br>v5.0에서 더 쉬워졌어요. 순복이가 하나씩 알려 드릴게요.</div>' +
       '</div>' +
       '<div class="help-list">' +
-        item('home', '로비(첫 화면) 사용법',
-          '맨 위 <span class="k">주일 출석 현황</span> 요약 바는 가장 최근 주일 출석을 <b>이름 없이 숫자로만</b> 보여 주고, 누르면 출석·결석·미체크 세부 명단이 열려요. 바로 아래 <span class="k">이번 주 순복이</span>·<span class="k">선생님 출석·불참 달력</span> 위젯은 한눈에 보고 눌러서 관리해요. <span class="k">반으로 입장</span> 카드를 누르고 <b>[입장]</b>만 하면 선생님 <b>개인 로그인 없이 반으로</b> 들어가요(다른 반은 보기만 · 내 반만 수정). 그 아래 <span class="k">임원 · 교역자 입장</span>은 확인 창에서 <b>[입장하기]</b>를 누르면 PIN 없이 들어가고, 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣으면 열려요.' + (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 반 카드를 누를 때 4자리를 물어봐요.' : '')) +
-        item('check', '출석 체크',
-          '위에서 주일 날짜를 고르고 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적어요.') +
-        item('camera', '새 친구 등록 · 사진 스캔',
-          '출석 화면의 <span class="k">+ 새친구 등록</span>을 누르면 직접 입력할 수 있고, 등록카드를 사진으로 찍으면 AI가 이름·생년월일·보호자 연락처를 채워 줘요. 저장 전에 한 번만 확인하고 누르면 돼요.') +
-        item('cake', '생일 · 졸업',
-          '<span class="k">생일</span> 탭에서 이번 달 아이와 선생님 생일을 모아 보고, 출석 화면의 <span class="k">올해 졸업 / 내년 졸업</span> 카드에서 졸업할 아이를 볼 수 있어요.') +
-        item('settings', '임원 · 교역자 · 시스템 관리',
-          '로비에서 <span class="k">임원 · 교역자 입장</span>은 확인 창에서 <b>[입장하기]</b>를 누르면 PIN 없이 들어가요. 하단 탭은 홈 · 출석 · 기도 · 생일 · 통계 · <span class="k">명단</span>이고, 명단 탭에서 반 이동과 아이 이름 · 생일 · 기도제목 · 메모를 고쳐요. 맨 아래 <span class="k">시스템 관리 (설정 · 삭제)</span>는 4자리 PIN을 넣어야 열려요. 그 안에서 원아 삭제 · 선생님 관리 · 반 설정 · 졸업 기준 · 백업 · 설정 PIN 변경을 해요. 한 번 넣은 기기는 기억하고, <span class="k">다시 잠그기</span>로 닫아요.') +
-        item('sheep', '순복이 가져간 친구',
-          '<b>한 주 동안 순복이와 함께 지내요.</b> 로비의 2열 위젯 <span class="k">이번 주 순복이</span>나 출석 화면의 순복이 카드를 누르면 이번 주와 <span class="k">지난 기록</span>을 볼 수 있어요. 로비에서도 [이번 주 고르기] 탭에서 누가 가져갔는지 한 번 눌러 고르고, 한 줄 메모도 남길 수 있어요.') +
-        item('pray', '선생님 기도제목',
-          '<span class="k">기도</span> 탭에 선생님 기도제목이 <b>바로 보여요</b>. 내 이름을 누르면 내 기도제목을 적고 고칠 수 있어요(관리자 권한 필요 없음). 다른 반은 보기만 돼요.') +
-        item('refresh', '기도제목 이어받기',
-          '새 주일이 되어도 지난 기도제목이 지워지지 않아요. 그 주일에 적은 기도제목이 없으면 <b>가장 가까운 지난 주일 기도제목을 그대로 이어받아</b> 기도 탭·출석 카드에 보여 줘요. 고쳐서 저장하면 이번 주일 기도제목으로 새로 적히고, <span class="k">지우기</span>를 누른 주일부터는 이어받지 않아요.') +
-        item('calendar', '선생님 출석·불참 달력',
-          '로비 2열 위젯과 출석 화면의 <span class="k">선생님 출석·불참 달력</span>을 누르면 한 달 달력이 열려요. 날짜를 고르고 선생님을 눌러 <b>불참 사유</b>(출장 · 한국 방문 · 몸살 …)를 적으면, 그 날 출석 화면과 담당 선생님 명단에 <b>불참(사유)</b> 배지로 보여요. 같은 것을 다시 눌러 취소할 수 있어요. <b>로그인 전에도</b> 바로 표시할 수 있고, 반별 PIN 잠금을 켜 두면 잠금이 켜진 반 선생님은 보기만 돼요.') +
+        item('home', '홈(로비) — 한눈에 보기',
+          '맨 위 <span class="k">런던순복음교회 유아부</span> 카드를 누르면 <b>2027 연간계획표</b>(월별 설교·성경학교·절기)가 열려요. 이어서 <span class="k">주일 출석 현황</span>(숫자로만 · 누르면 세부 명단), <span class="k">이번 주 순복이</span>·<span class="k">선생님 출석·불참 달력</span> 위젯, <span class="k">반으로 입장</span>, <span class="k">임원 · 교역자 입장</span>, <span class="k">담당 선생님 명단</span>(반별 + 임원·교역자), <span class="k">졸업 예정</span>, 맨 아래 <span class="k">시스템 관리</span>(4자리 PIN)가 있어요.' +
+          (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 반 카드를 누를 때 4자리를 물어봐요.' : '')) +
+        item('check', '반 출석 화면 — 출석 체크에만 집중',
+          '반에 들어가면 <b>아이들 출석 체크</b>만 보여요. 위에서 주일 또는 <b>성경학교 · 특별행사 날짜</b>(달력·행사 칩)를 고르고, 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적고, 이달 생일 아이는 카드에 케이크 배지로 표시돼요. 출석·메모는 누르면 바로 저장돼요.') +
+        item('users', '장기결석 · 귀국 탭',
+          '반 화면 위쪽 <span class="k">출석 명단 | 장기결석 · 귀국</span> 탭에서 오랫동안 못 나오는 아이와 귀국한 아이를 따로 관리해요. <b>상태 변경</b>을 눌러 <span class="k">정상 / 장기결석 / 귀국</span>과 메모를 저장하면 출석 명단과 통계에서 빠지고 이 탭에 모여요.') +
+        item('camera', '아이 정보 · 사진 (반 선생님도 가능)',
+          '아이 사진을 누르면 <b>이름 · 생년월일(만 나이 자동 계산) · 보호자 이름/관계(엄마·아빠·기타)/연락처 · 유의사항 · 메모 · 기도제목</b>을 고칠 수 있어요. 반 선생님은 <b>관리 탭 없이</b> 우리 반 아이 정보와 <b>우리 반 선생님 정보</b>(전화·생일·가능일)를 바로 고쳐요.') +
+        item('save', '저장을 눌러야 반영돼요',
+          '정보·설정·반 배정을 고치는 창에서는 값을 바꿔도 <b>[저장]을 누르기 전까지 실제 자료에 반영되지 않아요</b>. <b>[취소]·[닫기]</b>로 닫으면 원래대로 남고, 창 바깥을 실수로 눌러도 닫히지 않아요. (주일 현장의 원탭 출석·메모만 바로 저장)') +
+        item('users', '임원 · 교역자 입장',
+          'PIN 없이 확인 창에서 <b>[입장하기]</b>를 누르면 전체 반의 출석·기도·생일·통계·명단을 보고 고쳐요. <span class="k">명단</span> 탭에서 아이를 체크해 <b>일괄 반 이동 · 일괄 상태 변경</b>을 하고, <b>+ 신규 등록</b>과 <b>파일 일괄 등록 · 업데이트</b>도 여기서 해요.') +
+        item('upload', '파일/사진 일괄 등록 · 업데이트',
+          '엑셀(.xlsx/.xls/.csv)의 이름·생년월일·반·보호자(이름/관계/연락처)·메모 열을 자동으로 읽어요. PDF는 페이지를 그림으로 바꿔 등록카드 AI 스캔으로 여러 명을 한 번에 읽고, 페이지 속 <b>아이 사진</b>도 찾아 함께 넣어요. 사진 파일도 스캔해요. 읽은 결과는 기존 명단과 대조해 <b>신규 추가 / 기존 정보 업데이트(바뀐 항목 표시)</b>를 확인한 뒤 <b>[일괄 저장]</b>으로 반영해요.') +
+        item('calendar', '선생님 출석·불참 달력 · 가능일',
+          '홈의 <span class="k">선생님 출석·불참 달력</span>에서 날짜를 골라 못 나오는 선생님을 <b>불참(사유)</b>으로 표시해요. 선생님 옆 <b>가능일</b>을 누르면 <span class="k">출석 가능일</span>(요일) · <span class="k">격주</span> · <span class="k">온라인 관리</span>와 메모를 저장할 수 있어요. 임원 · 교역자는 반별 명단과 따로 <span class="k">임원 · 교역자</span>로 보여요.') +
+        item('sheep', '순복이 · 졸업',
+          '<b>한 주 동안 순복이와 함께 지내요.</b> <span class="k">이번 주 순복이</span> 위젯이나 <span class="k">생일</span> 탭에서 이번 달 생일을 축하하고, 홈의 <span class="k">졸업 예정</span> 카드에서 올해·내년 졸업할 아이를 확인해요.') +
+        item('pray', '기도제목 · 함께 기도',
+          '<span class="k">기도</span> 탭에 이번 주 아이 기도제목과 선생님 기도제목이 보여요. 새 주일이 되어도 지난주 기도제목을 이어받고, <b>함께 기도했어요</b>를 눌러 함께 기도해요.') +
+        item('settings', '시스템 관리 (PIN)',
+          '맨 아래 <span class="k">시스템 관리</span>는 4자리 PIN(기본 1004)을 넣어야 열려요. 원아 등록·수정·삭제, 선생님·임원 추가와 역할 변경, 반 추가·순서·이름·<b>로고</b> 변경, <b>행사 출석일 관리</b>, 졸업 기준·앱 설정, 백업 내보내기·복원, 설정 PIN 변경을 모두 여기서 해요. 공용 기기에서는 <span class="k">다시 잠그기</span>를 눌러 주세요.') +
       '</div>' +
       '<div class="help-foot">머리글의 <b>순복이 얼굴</b>이나 <b>?</b>를 누르면 언제든 이 안내를 다시 볼 수 있어요.</div>' +
       '<button type="button" class="btn primary help-close" data-action="modal-close">알겠어요</button>';
@@ -3836,7 +4177,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
             '<span class="sbt-main">' + main + '</span>' +
             '<span class="sbt-sub">' + sub + '</span>' +
           '</span>' +
-          '<img class="sbt-img w-img" src="assets/soonbok-wave.png" alt="">' +
+          '<img class="sbt-img w-img" src="assets/soonbok-face.png" alt="">' +
         '</span>' +
       '</button>';
   }
@@ -4514,7 +4855,62 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return '<nav class="tabbar' + (sm2 ? ' tabbar-sys' : '') + '" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + cols + '</nav>';
   }
 
-  /* ---------- 출석 탭 ---------- */
+  /* ---------- 출석 탭 — v5.0: 아이 출석 체크에만 집중 (선생님 명단·달력·졸업은 홈으로) ---------- */
+  function eventChipsHtml(dateKey) {
+    var list = upcomingEvents(10);
+    var has = list.some(function (e) { return e.date === dateKey; });
+    if (!has && eventsOn(dateKey).length) {
+      list = eventsOn(dateKey).concat(list);
+    }
+    if (!list.length) return '';
+    return '<div class="ev-chips">' + list.map(function (e) {
+      var on = e.date === dateKey;
+      return '<button type="button" class="ev-chip' + (on ? ' on' : '') + '" data-action="set-date" data-date="' + esc(e.date) + '">' +
+        svgIco('event') + esc(e.title) + ' <small>' + esc(fmtMD(e.date)) + '</small></button>';
+    }).join('') + '</div>';
+  }
+  function attTabsHtml(dateKey, cls) {
+    var normalN = kidsOf(cls === 'all' ? null : cls, dateKey).length;
+    var longN = longKidsOf(cls === 'all' ? null : cls).length;
+    var tab = ui.attTab === 'long' ? 'long' : 'list';
+    return '<div class="att-tabs" role="tablist">' +
+      '<button type="button" role="tab" class="att-tab' + (tab === 'list' ? ' on' : '') + '" data-action="att-tab" data-tab="list" aria-selected="' + (tab === 'list') + '">' +
+        svgIco('check') + ' 출석 명단 <span class="n" style="background:var(--present-soft);color:var(--present-ink)">' + normalN + '</span></button>' +
+      '<button type="button" role="tab" class="att-tab' + (tab === 'long' ? ' on' : '') + '" data-action="att-tab" data-tab="long" aria-selected="' + (tab === 'long') + '">' +
+        svgIco('clock') + ' 장기결석 · 귀국 <span class="n">' + longN + '</span></button>' +
+    '</div>';
+  }
+  function longTabHtml(t, cls, dateKey) {
+    var isAdmin = t.role === 'admin';
+    var visible = cls === 'all' ? data.classes : data.classes.filter(function (c) { return c.id === cls; });
+    var out = '';
+    visible.forEach(function (c) {
+      var kids = longKidsOf(c.id);
+      if (!kids.length) return;
+      out += '<div class="group-head"><span class="dot" style="background:' + classMeta(c.id).color + '"></span>' +
+        '<span>' + esc(c.name) + '</span><span class="sub">' + kids.length + '명</span></div>';
+      kids.forEach(function (k) {
+        var editable = canEdit(t, k.classId);
+        var st = childStatus(k);
+        out += '<div class="long-card' + (st === 'returned' ? ' returned' : '') + '">' +
+          avatarButtonHtml(k, 'sm', '정보 보기', editable) +
+          '<div class="lc-main">' +
+            '<div class="lc-name">' + esc(k.name) + ' <span class="status-pill ' + st + '">' + statusLabel(st) + '</span></div>' +
+            '<div class="lc-meta">' + esc(ageOf(k, dateKey)) + ' · ' + esc(guardianText(k)) + '</div>' +
+            (k.statusNote ? '<div class="lc-note">' + svgIco('note') + ' ' + esc(k.statusNote) + '</div>' : '') +
+          '</div>' +
+          (editable ? '<button type="button" class="mini-btn" data-action="status-open" data-child="' + k.id + '">' + svgIco('edit') + ' 상태 변경</button>'
+                    : '<span class="ta-ro">' + svgIco('lock') + ' 보기만</span>') +
+        '</div>';
+      });
+    });
+    if (!out) {
+      out = '<div class="card empty"><img class="empty-lamb" src="assets/soonbok-sit.png" alt="순복이">' +
+        '장기결석 · 귀국으로 표시된 아이가 없어요.<br>오랫동안 못 나오거나 귀국한 아이를 이 탭에서 따로 관리해 보세요.</div>';
+    }
+    return '<div class="data-note" style="padding:2px 4px 6px">' + svgIco('clock') +
+      ' 장기결석 · 귀국으로 표시한 아이는 <b>출석 명단과 출석률 계산에서 빠지고</b> 이 탭에 모여요. 다시 나오면 <b>정상</b>으로 바꿔 주세요.</div>' + out;
+  }
   function attendanceHtml(t) {
     var dateKey = ui.date;
     var cls = ui.cls;
@@ -4525,31 +4921,36 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var myClassOnly = !isAdmin && cls !== 'all' && !(t.classId && t.classId === cls);
     var month = parseISO(dateKey).getMonth() + 1;
     var bdays = kidsBirthdayIn(month);
+    var evTitle = eventTitleOn(dateKey);
+    var attTab = ui.attTab === 'long' ? 'long' : 'list';
 
-    // 날짜 바
+    // 날짜 바 (+ 성경학교·특별행사 날짜 배지)
     var dateBar =
       '<div class="card date-bar">' +
-        '<button class="date-nav" data-action="date-prev" aria-label="이전 주일">‹</button>' +
+        '<button class="date-nav" data-action="date-prev" aria-label="이전 날">‹</button>' +
         '<div class="date-mid">' +
           '<div class="date-main">' + (parseISO(dateKey).getMonth() + 1) + '월 ' + parseISO(dateKey).getDate() + '일 <span class="wk">(' + WD[parseISO(dateKey).getDay()] + ')</span></div>' +
+          (evTitle ? '<span class="ev-badge">' + svgIco('event') + ' ' + esc(evTitle) + '</span>' : '') +
           '<input class="date-input" type="date" id="dateInput" value="' + dateKey + '" aria-label="날짜 선택">' +
         '</div>' +
-        '<button class="date-nav" data-action="date-next" aria-label="다음 주일">›</button>' +
-      '</div>';
+        '<button class="date-nav" data-action="date-next" aria-label="다음 날">›</button>' +
+      '</div>' +
+      eventChipsHtml(dateKey);
 
-    // 반 칩 — 누구나 다른 반을 보기만 할 수 있다
+    // 반 칩 — 임원(전체 보기)만. 반 선생님은 내 반 출석에만 집중한다
     var chips = '';
-    var allSt = countsFor(dateKey, null);
-    chips += chipHtml('all', '전체', allSt.total, ui.cls === 'all', false)
-      .replace('</button>', '<span class="cnt">' + allSt.p + '/' + allSt.total + '</span></button>');
-    // v0.7 — 반 칩도 반 목록 순서 그대로. 담임 선생님도 같은 순서로 본다 (v1.6: ▲▼ 순서)
-    data.classes.forEach(function (c) {
-      var st = countsFor(dateKey, c.id);
-      var locked = !canEdit(t, c.id);
-      chips += chipHtml(c.id, c.name, st.total, ui.cls === c.id, locked) .replace('</button>',
-        '<span class="cnt">' + st.p + '/' + st.total + '</span></button>');
-    });
-    chips = '<div class="chips">' + chips + '</div>';
+    if (isAdmin) {
+      var allSt = countsFor(dateKey, null);
+      chips += chipHtml('all', '전체', allSt.total, ui.cls === 'all', false)
+        .replace('</button>', '<span class="cnt">' + allSt.p + '/' + allSt.total + '</span></button>');
+      data.classes.forEach(function (c) {
+        var st = countsFor(dateKey, c.id);
+        var locked = !canEdit(t, c.id);
+        chips += chipHtml(c.id, c.name, st.total, ui.cls === c.id, locked).replace('</button>',
+          '<span class="cnt">' + st.p + '/' + st.total + '</span></button>');
+      });
+      chips = '<div class="chips">' + chips + '</div>';
+    }
 
     // 요약
     var pct = stats.rate;
@@ -4576,7 +4977,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<span><i class="d" style="background:var(--absent)"></i>결석 ' + stats.a + '</span>' +
           '<span><i class="d" style="background:#D8CDC2"></i>미체크 ' + stats.u + '</span>' +
         '</div>' +
-        (editable ? '<button class="all-btn" data-action="all-present">모두 출석으로 표시</button>' : '') +
+        (editable && attTab === 'list' ? '<button class="all-btn" data-action="all-present">모두 출석으로 표시</button>' : '') +
       '</div>';
 
     // 보기 전용 안내
@@ -4586,63 +4987,51 @@ body.dnd-on .drag-handle{cursor:grabbing}
         esc(teacherNamesText(cls)) + ' 선생님만 고칠 수 있어요.</span></div>';
     }
 
-    // 생일 스트립
+    // 반 선생님 — 우리 반 선생님 정보 바로 고치기 (관리 탭 없이)
+    var selfBtn = '';
+    if (!isAdmin && t.classId) {
+      selfBtn = '<button type="button" class="self-teacher-btn" data-action="self-teacher-open">' +
+        svgIco('teacher') + ' 우리 반 선생님 정보 · 수정 <span class="go">›</span></button>';
+    }
+
+    // 생일 스트립 (작은 칸 → 순복이 얼굴 확대)
     var bStrip = '';
     if (bdays.length) {
       var names = bdays.map(function (k) { return k.name; }).join(', ');
       bStrip =
         '<button class="bday-strip" data-action="go-birthdays">' +
-          '<span class="bday-ico">' + svgIco('cake') + '</span>' +
+          '<img class="bday-face" src="assets/soonbok-face.png" alt="순복이">' +
           '<span class="bday-txt"><b>이달의 생일 ' + bdays.length + '명</b><small>' + esc(names) + '</small></span>' +
           '<span class="chev">›</span>' +
         '</button>';
     }
 
-    // v1.7 — 이번 달 선생님 생일 스트립 (생일 축하를 챙기기 쉽게)
-    var tStrip = '';
-    var tBdays = teachersBirthdayIn(month);
-    if (tBdays.length) {
-      tStrip =
-        '<button class="bday-strip t-strip" data-action="go-birthdays">' +
-          '<span class="bday-ico">' + svgIco('gift') + '</span>' +
-          '<span class="bday-txt"><b>이번 달 선생님 생일 ' + tBdays.length + '명</b><small>' +
-            esc(tBdays.map(function (x) { return x.t.name + ' ' + mdShort(x.b); }).join(' · ')) + '</small></span>' +
-          '<span class="chev">›</span>' +
-        '</button>';
+    var tabs = attTabsHtml(dateKey, cls);
+    var bodyList = '';
+    if (attTab === 'long') {
+      bodyList = longTabHtml(t, cls, dateKey);
+    } else {
+      visibleClasses.forEach(function (c) {
+        var kids = kidsOf(c.id, dateKey);
+        var st = countsFor(dateKey, c.id);
+        bodyList +=
+          '<div class="group-head">' +
+            '<span class="dot" style="background:' + classMeta(c.id).color + '"></span>' +
+            '<span>' + esc(c.name) + '</span>' +
+            '<span class="sub">' + (c.desc ? esc(c.desc) + ' · ' : '') + teacherNamesAbsHtml(c.id, dateKey) + '</span>' +
+            '<span class="cnt">' + st.p + '/' + st.total + '</span>' +
+          '</div>';
+        if (!kids.length) {
+          bodyList += '<div class="card empty"><img class="empty-lamb" src="assets/soonbok-check.png" alt="순복이">아직 등록된 어린이가 없어요.</div>';
+        } else {
+          kids.forEach(function (k) { bodyList += childHtml(k, t, dateKey); });
+        }
+      });
     }
 
-    // 아이 목록
-    var list = '';
-    visibleClasses.forEach(function (c) {
-      var kids = kidsOf(c.id, dateKey);
-      var st = countsFor(dateKey, c.id);
-      list +=
-        '<div class="group-head">' +
-          '<span class="dot" style="background:' + classMeta(c.id).color + '"></span>' +
-          '<span>' + esc(c.name) + '</span>' +
-          '<span class="sub">' + (c.desc ? esc(c.desc) + ' · ' : '') + teacherNamesAbsHtml(c.id, dateKey) + '</span>' +
-          '<span class="cnt">' + st.p + '/' + st.total + '</span>' +
-        '</div>';
-      if (c.id === NEW_FRIEND_CLASS && (isAdmin || canAddNewFriend(t))) {
-        list += '<div class="nf-tip">' + svgIco('chick') + ' 적응이 끝난 친구는 카드 아래 <b>반 이름</b>을 누르면 바로 그 반으로 배정돼요 (사진을 눌러 <b>반 배정 / 이동</b>에서 골라도 돼요)</div>';
-      }
-      if (!kids.length) {
-        list += '<div class="card empty"><img class="empty-lamb" src="assets/soonbok-check.png" alt="순복이">아직 등록된 어린이가 없어요.</div>';
-      } else {
-        kids.forEach(function (k) { list += childHtml(k, t, dateKey); });
-      }
-    });
-
-    // 새친구 등록은 새친구반 선생님과 임원(관리자)만 — 나머지 반은 버튼을 보여 주지 않는다
-    var canAddKid = canAddNewFriend(t) && (isAdmin || cls === 'all' || cls === NEW_FRIEND_CLASS);
-    var addBtn = canAddKid
-      ? '<div class="data-note" style="text-align:center;padding:2px 6px 0">' + svgIco('camera') + ' 동그린 사진을 누르면 아이 사진과 정보를 바로 넣을 수 있어요</div>' +
-        '<button class="add-btn" data-action="new-friend">+ 새친구 등록</button>'
-      : '';
-
-    return noticeHtml() + dateBar + chips + summary + tcalCardHtml(t) + sbCardHtml(t) + rosterHtml(t, cls) + readOnly + bStrip + tStrip + gradStripHtml() +
-      '<div class="section-title"><span>출석 명단 <small>' + esc(fmtLong(dateKey)) + ' ' + fmtWk(dateKey) + '</small></span></div>' +
-      list + addBtn;
+    return noticeHtml() + dateBar + chips + summary + selfBtn + bStrip +
+      (attTab === 'list' ? '<div class="section-title"><span>출석 명단 <small>' + esc(fmtLong(dateKey)) + ' ' + fmtWk(dateKey) + '</small></span></div>' : '') +
+      tabs + bodyList;
   }
 
   function chipHtml(id, label, count, active, locked) {
@@ -4664,13 +5053,14 @@ body.dnd-on .drag-handle{cursor:grabbing}
         : '');
     }).join(' · ');
   }
-  // v0.9 — 담당 선생님 명단 — 반마다 누가 맡고 있는지 누구나 보고, 필요하면 펼쳐서 전번을 본다
+  // 담당 선생님 명단 (홈 · 로비) — 반별 + 임원 · 교역자 + 미배정 교사
   function rosterHtml(t, cls) {
-    var mine = (cls && cls !== 'all') ? cls : (t.role === 'admin' ? null : t.classId);
+    var mine = (cls && cls !== 'all') ? cls : (t ? (t.role === 'admin' ? null : t.classId) : null);
     var mineAbs = mine ? tAbsList(ui.date, mine).length : tAbsList(ui.date).length;
+    var staff = data.teachers.filter(function (x) { return isStaff(x); });
     var headNames = mine
       ? (className(mine) + ' · ' + teacherNamesText(mine, ', ') + (mineAbs ? ' · ' + mineAbs + '명 불참' : ''))
-      : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명' + (mineAbs ? ' · ' + mineAbs + '명 불참' : ''));
+      : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명' + (mineAbs ? ' · ' + mineAbs + '명 불참' : '') + (staff.length ? ' · 임원·교역자 ' + staff.length + '명' : ''));
     var open = !!ui.rosterOpen;
     var body = data.classes.map(function (c) {
       var ts = teachersOfClass(c.id);
@@ -4683,6 +5073,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
         (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
       '</div>';
     }).join('');
+    if (staff.length) {
+      body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
+        '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
+        '<span class="rb-nm">' + staff.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>';
+    }
+    var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
+    if (loose.length) {
+      body += '<div class="staff-head">' + svgIco('teacher') + ' 미배정</div>' +
+        '<div class="rb-row"><span class="rb-dot" style="background:var(--muted)"></span>' +
+        '<span class="rb-nm">' + loose.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>';
+    }
     return '<div class="roster-card' + (open ? ' open' : '') + '">' +
       '<button type="button" class="roster-head" data-action="roster-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span class="rh-ico">' + svgIco('teacher') + '</span>' +
@@ -4722,7 +5123,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<span class="w-mid">' +
           '<span class="tc-tx w-tx"><b class="tc-main">' + main + '</b>' +
             '<span class="tc-sub">' + sub + '</span></span>' +
-          '<img class="tc-img w-img" src="assets/soonbok-calendar.png" alt="">' +
+          '<img class="tc-img w-img" src="assets/soonbok-face.png" alt="">' +
         '</span>' +
       '</button>';
   }
@@ -4779,8 +5180,12 @@ body.dnd-on .drag-handle{cursor:grabbing}
       ? '<button type="button" data-action="tcal-edit" data-teacher="' + tr.id + '">' + (e ? '고치기' : svgIco('x') + ' 불참 표시') + '</button>'
       : '<span class="ta-ro">' + ((!t && tAbsGuestLocked(tr)) ? svgIco('lock') + ' 보기만' : '보기만') + '</span>';
     return '<div class="ta-row' + (e ? ' absent' : '') + '">' +
-      '<span class="ta-nm">' + esc(tr.name) + '</span>' +
-      '<span class="ta-st">' + (e ? svgIco('x') + ' 불참 · ' + esc(e.reason) : '참석') + '</span>' + btn +
+      '<span class="ta-info">' +
+        '<span class="ta-nm">' + esc(tr.name) + (isStaff(tr) ? ' <small style="font-weight:700;color:var(--lav-ink)">' + esc(tr.title || '임원 · 교역자') + '</small>' : '') + '</span>' +
+        '<span class="ta-av">' + (teacherAvailBadge(tr) || '') +
+          '<button type="button" data-action="tcal-avail" data-teacher="' + tr.id + '">' + svgIco('calendar') + ' 가능일</button>' +
+          '<span class="ta-st">' + (e ? svgIco('x') + ' 불참 · ' + esc(e.reason) : '참석') + '</span></span>' +
+      '</span>' + btn +
     '</div>';
   }
   function tcalTeacherListHtml(t) {
@@ -4795,13 +5200,219 @@ body.dnd-on .drag-handle{cursor:grabbing}
           classIcoHtml(c.id) + ' ' + esc(c.name) + '</div>' +
         ts.map(function (tr) { return tAbsRowHtml(t, dateKey, tr); }).join('') + '</div>';
     });
-    var loose = data.teachers.filter(function (tr) { return !(tr.classIds || []).length; });
+    var staff = data.teachers.filter(function (tr) { return isStaff(tr); });
+    if (staff.length) {
+      out += '<div class="ta-cls"><div class="ta-cls-h">' + svgIco('dove') + ' 임원 · 교역자</div>' +
+        staff.map(function (tr) { return tAbsRowHtml(t, dateKey, tr); }).join('') + '</div>';
+    }
+    var loose = data.teachers.filter(function (tr) { return !isStaff(tr) && !(tr.classIds || []).length; });
     if (loose.length) {
-      out += '<div class="ta-cls"><div class="ta-cls-h">' + svgIco('dove') + ' 미배정</div>' +
+      out += '<div class="ta-cls"><div class="ta-cls-h">' + svgIco('teacher') + ' 미배정</div>' +
         loose.map(function (tr) { return tAbsRowHtml(t, dateKey, tr); }).join('') + '</div>';
     }
     return out || '<div class="card empty" style="padding:15px">선생님 명단이 비어 있어요.</div>';
   }
+  /* v5.0 — 선생님 출석 가능일 · 격주 · 온라인 관리 */
+  function canEditAvail(t, tr) {
+    if (!tr) return false;
+    if (!t) return true;
+    if (t.role === 'admin') return true;
+    var tc = currentTeacher();
+    return !!(tc && tc.classId && (tr.classIds || []).indexOf(tc.classId) >= 0);
+  }
+  function availFormHtml(tr) {
+    var mode = teacherAvailMode(tr);
+    var days = (tr.availDays && tr.availDays.length) ? tr.availDays : [];
+    var modeOpts = [
+      { v: 'all', t: '출석 가능' },
+      { v: 'biweekly', t: '격주 출석' },
+      { v: 'online', t: '온라인 관리' }
+    ].map(function (o) {
+      return '<button type="button" class="seg-pill' + (mode === o.v ? ' on' : '') + '" data-action="avail-mode" data-mode="' + o.v + '">' + o.t + '</button>';
+    }).join('');
+    var dayChips = WD.map(function (w, i) {
+      return '<button type="button" class="day-chip' + (days.indexOf(i) >= 0 ? ' on' : '') + '" data-action="avail-day" data-day="' + i + '">' + w + '</button>';
+    }).join('');
+    var hiddenDays = days.map(function (d) { return '<input type="hidden" name="day' + d + '" value="1">'; }).join('');
+    return '<div class="modal-head"><div><h3>' + esc(tr.name) + ' 선생님 가능일</h3>' +
+        '<p>' + esc((tr.classIds || []).map(className).join(' · ') || (isStaff(tr) ? '임원 · 교역자' : '미배정')) + '</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      '<form id="availForm" novalidate>' +
+        '<input type="hidden" name="tid" value="' + esc(tr.id) + '">' +
+        '<input type="hidden" name="avail" value="' + mode + '">' +
+        '<div class="field"><span>근무 형태 <em>출석 / 격주 / 온라인</em></span><div class="seg-row">' + modeOpts + '</div></div>' +
+        '<div class="field"><span>출석 가능일 <em>요일 · 여러 개 선택</em></span><div class="day-chips">' + dayChips + '</div>' +
+          '<div id="availDaysHidden">' + hiddenDays + '</div></div>' +
+        '<label class="field"><span>메모 <em>선택</em></span>' +
+          '<input class="input" name="availMemo" type="text" maxlength="100" autocomplete="off" value="' + esc(tr.availMemo || '') + '" placeholder="예: 격주 주일만, 온라인으로 기도·명단 관리"></label>' +
+        '<div class="field-hint">저장하면 선생님 출석·불참 달력과 담당 선생님 명단에 가능일 배지로 보여요.</div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
+          '<button type="submit" class="btn primary">저장</button>' +
+        '</div>' +
+      '</form>';
+  }
+  function openAvailForm(teacherId) {
+    var tr = teacherById(teacherId);
+    if (!tr) return;
+    if (!canEditAvail(currentTeacher(), tr)) { toast('다른 반 선생님 가능일은 그 반 선생님이나 관리자만 바꿀 수 있어요.'); return; }
+    openModal(availFormHtml(tr));
+  }
+  function submitAvailForm(form) {
+    var fd = new FormData(form);
+    var tr = teacherById(String(fd.get('tid') || ''));
+    if (!tr) { closeModal(); return; }
+    if (!canEditAvail(currentTeacher(), tr)) { closeModal(); toast('권한이 없어요.'); return; }
+    var mode = String(fd.get('avail') || 'all');
+    if (['all', 'biweekly', 'online'].indexOf(mode) < 0) mode = 'all';
+    if (mode === 'all') delete tr.avail; else tr.avail = mode;
+    var days = [];
+    for (var i = 0; i < 7; i++) if (fd.get('day' + i)) days.push(i);
+    if (days.length) tr.availDays = days; else delete tr.availDays;
+    var memo = String(fd.get('availMemo') || '').trim().slice(0, 100);
+    if (memo) tr.availMemo = memo; else delete tr.availMemo;
+    save();
+    closeModal();
+    render();
+    toast(tr.name + ' 선생님 가능일을 저장했어요 · ' + teacherAvailText(tr));
+  }
+
+  /* v5.0 — 아이 상태 변경 (정상 / 장기결석 / 귀국 + 메모) */
+  function statusFormHtml(c) {
+    var st = childStatus(c);
+    var opts = [
+      { v: 'normal', t: '정상' },
+      { v: 'long', t: '장기결석' },
+      { v: 'returned', t: '귀국' }
+    ].map(function (o) {
+      return '<button type="button" class="seg-pill' + (st === o.v ? ' on' : '') + '" data-action="status-mode" data-mode="' + o.v + '">' + o.t + '</button>';
+    }).join('');
+    return '<div class="modal-head"><div><h3>' + esc(c.name) + ' 상태 변경</h3>' +
+        '<p>' + esc(className(c.classId)) + ' · ' + esc(ageOf(c)) + '</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      '<form id="statusForm" novalidate>' +
+        '<input type="hidden" name="cid" value="' + esc(c.id) + '">' +
+        '<input type="hidden" name="status" value="' + st + '">' +
+        '<div class="field"><span>아이 상태 <em>정상 / 장기결석 / 귀국</em></span><div class="seg-row">' + opts + '</div></div>' +
+        '<label class="field"><span>관리 메모 <em>선택</em></span>' +
+          '<textarea class="input" name="statusNote" maxlength="120" placeholder="예: 3월부터 한국 방문 · 여름에 돌아올 예정 / 귀국함">' + esc(c.statusNote || '') + '</textarea></label>' +
+        '<div class="field-hint">장기결석 · 귀국 아이는 출석 명단과 출석률에서 빠지고 <b>장기결석 · 귀국</b> 탭에 모여요.</div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
+          '<button type="submit" class="btn primary">저장</button>' +
+        '</div>' +
+      '</form>';
+  }
+  function openStatusModal(childId) {
+    var t = currentTeacher();
+    var c = childById(childId);
+    if (!t || !c) return;
+    if (!canEdit(t, c.classId)) { toast('이 반 아이는 그 반 선생님만 바꿀 수 있어요.'); return; }
+    openModal(statusFormHtml(c));
+  }
+  function submitStatusForm(form) {
+    var fd = new FormData(form);
+    var c = childById(String(fd.get('cid') || ''));
+    if (!c) { closeModal(); return; }
+    var t = currentTeacher();
+    if (!t || !canEdit(t, c.classId)) { closeModal(); toast('권한이 없어요.'); return; }
+    var st = String(fd.get('status') || 'normal');
+    if (['long', 'returned'].indexOf(st) >= 0) c.status = st; else delete c.status;
+    var note = String(fd.get('statusNote') || '').trim().slice(0, 120);
+    if (note) c.statusNote = note; else delete c.statusNote;
+    save();
+    closeModal();
+    render();
+    toast(c.name + ' 어린이를 ' + statusLabel(st) + '으로 저장했어요');
+  }
+
+  /* v5.0 — 반 선생님: 관리 탭 없이 우리 반 선생님 정보 수정 */
+  function selfTeacherAllowed(teacherId) {
+    var tc = currentTeacher();
+    if (!tc) return false;
+    if (tc.role === 'admin') return true;
+    var tr = teacherById(teacherId);
+    return !!(tr && tc.classId && (tr.classIds || []).indexOf(tc.classId) >= 0);
+  }
+  function selfTeacherFormHtml(tr) {
+    var tb = teachBirth(tr);
+    var moOpts = '<option value="">월</option>';
+    for (var mi = 1; mi <= 12; mi++) moOpts += '<option value="' + mi + '"' + (tb && tb.m === mi ? ' selected' : '') + '>' + mi + '월</option>';
+    var dyOpts = '<option value="">일</option>';
+    for (var di = 1; di <= 31; di++) dyOpts += '<option value="' + di + '"' + (tb && tb.d === di ? ' selected' : '') + '>' + di + '일</option>';
+    var mode = teacherAvailMode(tr);
+    var days = (tr.availDays && tr.availDays.length) ? tr.availDays : [];
+    var modeOpts = [{ v: 'all', t: '출석 가능' }, { v: 'biweekly', t: '격주 출석' }, { v: 'online', t: '온라인 관리' }].map(function (o) {
+      return '<button type="button" class="seg-pill' + (mode === o.v ? ' on' : '') + '" data-action="avail-mode" data-mode="' + o.v + '">' + o.t + '</button>';
+    }).join('');
+    var dayChips = WD.map(function (w, i) {
+      return '<button type="button" class="day-chip' + (days.indexOf(i) >= 0 ? ' on' : '') + '" data-action="avail-day" data-day="' + i + '">' + w + '</button>';
+    }).join('');
+    return '<div class="modal-head"><div><h3>선생님 정보 수정</h3>' +
+        '<p>' + esc((tr.classIds || []).map(className).join(' · ') || '미배정') + ' · 관리 탭 없이 바로 고쳐요</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      '<form id="selfTeacherForm" novalidate>' +
+        '<input type="hidden" name="tid" value="' + esc(tr.id) + '">' +
+        '<input type="hidden" name="avail" value="' + mode + '">' +
+        '<label class="field"><span>이름 <em>필수</em></span><input class="input" name="name" type="text" maxlength="20" autocomplete="off" value="' + esc(tr.name) + '"></label>' +
+        '<label class="field"><span>연락처 <em>영국 번호</em></span><input class="input" name="phone" type="tel" inputmode="tel" maxlength="20" value="' + esc(tr.phone || '') + '" placeholder="+44 7700 900000"></label>' +
+        '<label class="field"><span>생일 <em>선택 · 월/일</em></span><div class="md-row">' +
+          '<select class="select" name="bmonth" aria-label="생일 월">' + moOpts + '</select>' +
+          '<select class="select" name="bday" aria-label="생일 일">' + dyOpts + '</select></div></label>' +
+        '<div class="field"><span>근무 형태</span><div class="seg-row">' + modeOpts + '</div></div>' +
+        '<div class="field"><span>출석 가능일</span><div class="day-chips">' + dayChips + '</div><div id="availDaysHidden">' + days.map(function (d) { return '<input type="hidden" name="day' + d + '" value="1">'; }).join('') + '</div></div>' +
+        '<label class="field"><span>메모 <em>선택</em></span><input class="input" name="availMemo" type="text" maxlength="100" value="' + esc(tr.availMemo || '') + '" placeholder="예: 격주 주일만 출석"></label>' +
+        '<div class="form-error" id="stError" hidden></div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
+          '<button type="submit" class="btn primary">저장</button>' +
+        '</div>' +
+      '</form>';
+  }
+  function openSelfTeacher() {
+    var tc = currentTeacher();
+    if (!tc) return;
+    var list = tc.role === 'admin' ? [] : teachersOfClass(tc.classId);
+    if (tc.role === 'admin' || !list.length) { toast('우리 반 담당 선생님이 아직 없어요.'); return; }
+    if (list.length === 1) { openModal(selfTeacherFormHtml(list[0])); return; }
+    openModal('<div class="modal-head"><div><h3>우리 반 선생님 정보</h3><p>고칠 선생님을 골라 주세요</p></div>' +
+      '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      list.map(function (tr) {
+        return '<button type="button" class="adm-link" data-action="self-teacher-edit" data-teacher="' + tr.id + '">' +
+          '<span class="al-ico">' + svgIco('teacher') + '</span>' +
+          '<span class="al-tx"><b>' + esc(tr.name) + '</b><small>' + esc(tr.phone || '') + (tr.birthday ? ' · 생일 ' + esc(tr.birthday) : '') + '</small></span>' +
+          '<span class="go">›</span></button>';
+      }).join('') +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-action="modal-close">닫기</button></div>');
+  }
+  function submitSelfTeacherForm(form) {
+    var fd = new FormData(form);
+    var tr = teacherById(String(fd.get('tid') || ''));
+    if (!tr) { closeModal(); return; }
+    if (!selfTeacherAllowed(tr.id)) { closeModal(); toast('권한이 없어요.'); return; }
+    var errEl = document.getElementById('stError');
+    var name = String(fd.get('name') || '').trim();
+    if (!name) { if (errEl) { errEl.textContent = '이름을 입력해 주세요.'; errEl.hidden = false; } return; }
+    tr.name = name.slice(0, 20);
+    tr.phone = String(fd.get('phone') || '').trim() || tr.phone || phoneFor(name);
+    var bmo = String(fd.get('bmonth') || '').replace(/\D/g, '');
+    var bda = String(fd.get('bday') || '').replace(/\D/g, '');
+    var bmd = (bmo && bda) ? normBirthMD(bmo + '-' + bda) : '';
+    if ((bmo || bda) && !bmd) { if (errEl) { errEl.textContent = '생일을 월과 일 모두 골라 주세요.'; errEl.hidden = false; } return; }
+    if (bmd) tr.birthday = bmd; else delete tr.birthday;
+    var mode = String(fd.get('avail') || 'all');
+    if (['all', 'biweekly', 'online'].indexOf(mode) >= 0) { if (mode === 'all') delete tr.avail; else tr.avail = mode; }
+    var days = [];
+    for (var i = 0; i < 7; i++) if (fd.get('day' + i)) days.push(i);
+    if (days.length) tr.availDays = days; else delete tr.availDays;
+    var memo = String(fd.get('availMemo') || '').trim().slice(0, 100);
+    if (memo) tr.availMemo = memo; else delete tr.availMemo;
+    save();
+    closeModal();
+    render();
+    toast(name + ' 선생님 정보를 저장했어요');
+  }
+
   function tcalUpcomingHtml() {
     var base = iso(mostRecentSunday(new Date()));
     var rows = '';
@@ -4916,13 +5527,27 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<button type="button" class="drag-handle" data-drag="child" data-id="' + k.id + '" data-action="noop" aria-label="' + esc(k.name) + ' 어린이 끌어서 반 이동" title="끌어서 반 이동">' + svgIco('grip') + '</button>' +
       '<span class="sel-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
       avatarButtonHtml(k, 'sm', '사진과 정보 열기', false) +
-      '<span class="child-main"><span class="child-name">' + esc(k.name) + '</span>' +
-        '<span class="child-meta">' + ageText(monthsBetween(k.birth, todayISO())) +
-          (k.birth ? ' · ' + esc(fmtDot(k.birth)) + '생' : '') + '</span></span>' +
+      '<span class="child-main"><span class="child-name">' + esc(k.name) + ' ' + statusPillHtml(k) + '</span>' +
+        '<span class="child-meta">' + esc(ageOf(k)) +
+          (k.birth ? ' · ' + esc(fmtDot(k.birth)) + '생' : '') +
+          (k.guardianName ? ' · ' + esc(k.guardianName) + (k.guardianRel ? ' ' + esc(k.guardianRel) : '') : '') + '</span></span>' +
     '</div>';
   }
   // v2.2 — [반 이동]을 누르면 열리는 '옮길 반' 칩 (아이·선생님 공통)
   function mvPanelHtml(kind) {
+    if (kind === 'status') {
+      var sn = selCount();
+      if (!ui.mgStatusOpen || !sn) return '';
+      var opts = [{ v: 'normal', t: '정상' }, { v: 'long', t: '장기결석' }, { v: 'returned', t: '귀국' }];
+      var schips = opts.map(function (o) {
+        return '<button type="button" class="mv-chip" data-action="sel-status" data-status="' + o.v + '">' + o.t + '</button>';
+      }).join('');
+      return '<div class="mv-panel">' +
+        '<div class="mv-h">선택한 <b>' + sn + '명</b>의 상태를 바꿔요' +
+          '<button type="button" class="mv-x" data-action="sel-status-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+        '<div class="mv-chips">' + schips + '</div>' +
+      '</div>';
+    }
     var open = kind === 'child' ? ui.mgMoveOpen : ui.tMoveOpen;
     var n = kind === 'child' ? selCount() : tselCount();
     if (!open || !n) return '';
@@ -4956,6 +5581,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>' +
       '<div class="mg-acts">' +
         '<button type="button" class="mg-mv" data-action="sel-move-open"' + (has ? '' : ' disabled') + '>↔ 반 이동</button>' +
+        '<button type="button" class="mg-mv" data-action="sel-status-open"' + (has ? '' : ' disabled') + '>' + svgIco('clock') + ' 상태 변경</button>' +
         (deleteMode ? '<button type="button" class="mg-del" data-action="sel-del"' + (has ? '' : ' disabled') + '>' + svgIco('trash') + ' 삭제</button>' : '') +
       '</div>';
   }
@@ -4999,6 +5625,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     for (var m = 0; m < mvs.length; m++) mvs[m].disabled = !n;
     var dels = document.querySelectorAll('[data-action="sel-del"]');
     for (var j = 0; j < dels.length; j++) dels[j].disabled = !n;
+    var sts = document.querySelectorAll('[data-action="sel-status-open"]');
+    for (var sj = 0; sj < sts.length; sj++) sts[sj].disabled = !n;
     // v2.10 — 잠긴 상태의 '🔒 삭제' 버튼도 체크한 명수에 따라 켜고 끈다
     var ldels = document.querySelectorAll('.mg-del[data-action="sys-unlock"]');
     for (var lj = 0; lj < ldels.length; lj++) ldels[lj].disabled = !n;
@@ -5007,6 +5635,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     for (var k = 0; k < alls.length; k++) alls[k].textContent = label;
     refreshClassAllLabels();
     paintMvPanel('child');
+    paintMvPanel('status');
   }
   function refreshTsBar() {
     var n = tselCount();
@@ -5025,7 +5654,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function childHtml(c, t, dateKey) {
     var st = statusOf(dateKey, c.id);
     var note = noteOf(dateKey, c.id);
-    var months = monthsBetween(c.birth, dateKey);
+    var ageStr = ageOf(c, dateKey);
     var bMonth = parseISO(c.birth).getMonth() + 1;
     var birthday = bMonth === parseISO(dateKey).getMonth() + 1;
     var isNew = isNewKid(c, dateKey);
@@ -5047,7 +5676,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
               (isNew ? ' <span class="tag-new">새친구</span>' : '') +
               ' ' + gradBadge(c) +
             '</div>' +
-            '<div class="child-meta">' + ageText(months) + ' · ' + esc(c.guardian) + '</div>' +
+            '<div class="child-meta">' + esc(ageStr) + ' · ' + esc(guardianText(c)) + '</div>' +
             (firstVisitOf(c)
               ? '<div class="child-meta sub">첫 방문 ' + esc(fmtDot(firstVisitOf(c))) +
                   (sinceVisitText(c, dateKey) ? ' · ' + esc(sinceVisitText(c, dateKey)) : '') + '</div>'
@@ -5199,7 +5828,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
             '<div class="bday-name">' + esc(c.name) +
               '<span class="pill" style="background:' + meta.soft + ';color:' + meta.color + '">' + esc(className(c.classId)) + '</span>' +
             '</div>' +
-            '<div class="bday-meta">' + (b.getMonth() + 1) + '월 ' + b.getDate() + '일 · ' + ageText(months) + ' · 보호자 ' + esc(c.guardian) + '</div>' +
+            '<div class="bday-meta">' + (b.getMonth() + 1) + '월 ' + b.getDate() + '일 · ' + ageText(months) + ' · ' + esc(guardianText(c)) + '</div>' +
           '</div>' + dd +
         '</div>';
     }).join('');
@@ -5412,7 +6041,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var classBlocks = data.classes.map(function (c, ci) {
       var meta = classMeta(c.id);
       var ts = teachersOfClass(c.id);
-      var kids = kidsOf(c.id);
+      var kids = allKidsOf(c.id);
       var kidIds = kids.map(function (k) { return k.id; });
       var allOn = kidIds.length > 0;
       for (var ki = 0; ki < kidIds.length; ki++) { if (!ui.selIds[kidIds[ki]]) { allOn = false; break; } }
@@ -5421,7 +6050,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         : '<div class="mg-empty">이 반에는 아직 아이가 없어요.</div>';
       return '<div class="cls-block" data-drop-class="' + c.id + '">' +
         '<div class="cls-head">' +
-          '<span class="cn"><i style="background:' + meta.color + '"></i>' + esc(c.name) + '</span>' +
+          '<span class="cn"><i style="background:' + meta.color + '"></i>' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
           '<span class="n">' + (c.desc ? esc(c.desc) + ' · ' : '') + kids.length + '명</span>' +
           (kids.length ? '<button type="button" class="cls-all" data-action="sel-class" data-class="' + c.id + '">' +
             (allOn ? '전체 해제' : '이 반 전체') + '</button>' : '') +
@@ -5431,17 +6060,23 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>';
     }).join('');
 
-    return '<div class="section-title">' + (deleteMode ? '원아 삭제 · 반별 명단 <small>체크 → 삭제 · 반 이동</small>'
-        : '전체 명단 · 일상 관리 <small>PIN 없이 · 반 이동 · 이름 · 생일 · 기도제목</small>') + '</div>' +
+    return '<div class="section-title">' + (deleteMode ? '원아 관리 · 등록 · 수정 · 삭제 <small>체크 → 반 이동 · 상태 변경 · 삭제</small>'
+        : '전체 명단 · 일상 관리 <small>신규 등록 · 일괄 등록 · 반 이동 · 상태 변경</small>') + '</div>' +
+      '<div class="card" style="padding:10px;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+        '<button type="button" class="add-btn" style="margin:0;flex:1;min-width:130px" data-action="new-friend">' + svgIco('plus') + ' 신규 친구 등록</button>' +
+        '<button type="button" class="add-btn" style="margin:0;flex:1;min-width:140px;background:linear-gradient(180deg,#A79CFF 0%,#7B6BF2 100%);box-shadow:0 8px 16px -8px rgba(92,76,217,.55)" data-action="bulk-open">' + svgIco('upload') + ' 파일/사진 일괄 등록 · 업데이트</button>' +
+        '<div class="field-hint" style="margin:2px 2px 0;flex-basis:100%">엑셀(.xlsx/.xls/.csv) · PDF(여러 명 + 사진) · 등록카드 사진으로 한꺼번에 등록·업데이트할 수 있어요. 신규 등록 시 반은 어느 반이든 자유롭게 고를 수 있어요.</div>' +
+      '</div>' +
       '<div class="card mg-card">' +
         '<div class="mg-scroll c-scroll">' + classBlocks + '</div>' +
         '<div class="mv-holder" data-mv="child"></div>' +
+        '<div class="mv-holder" data-mv="status"></div>' +
         mgBarHtml(deleteMode) +
       '</div>' +
       '<div class="data-note" style="padding:0 4px">' + (deleteMode
-        ? '아이 줄을 눌러 체크한 뒤 <b>삭제</b>로 한 번에 지우거나 <b>반 이동</b>으로 옮길 수 있어요. 아이 사진을 누르면 정보 창 아래 <b>아이 삭제</b>도 있어요. 지우면 출석 · 메모 · 기도제목 기록도 함께 지워지고 <b>되돌릴 수 없어요</b>.'
-        : '아이 줄을 눌러 체크한 뒤 <b>반 이동</b>으로 여러 명을 한 번에 옮길 수 있어요. 아이 사진을 누르면 <b>이름 · 생일 · 기도제목 · 메모 · 반 배정</b>을 바로 고쳐요. 삭제와 설정은 아래 <b>시스템 관리</b>에서 4자리 PIN을 넣으면 열려요.') +
-        ' 손잡이를 끌어 다른 반에 놓아도 옮겨져요 (PC·안드로이드·아이폰 공통).</div>' +
+        ? '아이 줄을 눌러 체크한 뒤 <b>삭제</b>로 한 번에 지우거나 <b>반 이동 · 상태 변경</b>으로 옮길 수 있어요. 아이 사진을 누르면 정보 창 아래 <b>아이 삭제</b>도 있어요. 지우면 출석 · 메모 · 기도제목 기록도 함께 지워지고 <b>되돌릴 수 없어요</b>.'
+        : '아이 줄을 눌러 체크한 뒤 <b>반 이동 · 상태 변경</b>으로 여러 명을 한 번에 바꿀 수 있어요. 아이 사진을 누르면 <b>이름 · 생년월일 · 보호자 · 기도제목 · 메모 · 반 배정</b>을 바로 고쳐요. 삭제와 설정은 아래 <b>시스템 관리</b>에서 4자리 PIN을 넣으면 열려요.') +
+        ' 손잡이를 끌어 다른 반에 놓아도 옮겨져요.</div>' +
       '<div class="data-note" style="padding:0 4px">' + svgIco('chick') + ' <b>새친구반</b>은 새로 온 친구가 적응하는 반이에요. 적응이 끝나면 그 아이를 체크해 <b>↔ 반 이동</b>으로 정규 반에 보내 주세요.</div>';
   }
 
@@ -5465,13 +6100,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
           var kids = kidsOf(c.id);
           return '<div class="cset-block" data-drop-class="' + c.id + '">' +
             '<div class="cls-head">' +
-              '<span class="cn"><i style="background:' + meta.color + '"></i>' + esc(c.name) + '</span>' +
+              '<span class="cn"><i style="background:' + meta.color + '"></i>' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
               '<span class="n">' + (c.desc ? esc(c.desc) + ' · ' : '') + kids.length + '명</span>' +
             '</div>' +
             '<div class="cls-tools">' +
               '<button class="mini-btn icon" data-action="class-up" data-class="' + c.id + '"' + (ci === 0 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 위로" title="위로">▲</button>' +
               '<button class="mini-btn icon" data-action="class-down" data-class="' + c.id + '"' + (ci === data.classes.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(c.name) + ' 순서를 아래로" title="아래로">▼</button>' +
-              '<button class="mini-btn" data-action="class-rename" data-class="' + c.id + '">' + svgIco('edit') + ' 반 정보</button>' +
+              '<button class="mini-btn" data-action="class-rename" data-class="' + c.id + '">' + svgIco('edit') + ' 이름 · 로고</button>' +
               '<button class="mini-btn" data-action="class-pin" data-class="' + c.id + '">' + svgIco('key') + ' PIN ' + esc(c.pin) + '</button>' +
               '<button class="mini-btn del" data-action="class-del" data-class="' + c.id + '"' + (data.classes.length <= 1 ? ' disabled' : '') + '>' + svgIco('trash') + ' 삭제</button>' +
             '</div>' +
@@ -5519,49 +6154,57 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   /* v1.6 / v2.10 — 선생님 명단: 추가 · 수정 · 삭제 (시스템 관리) */
+  function teacherRowHtml(x) {
+    var staff = isStaff(x);
+    var where = staff ? (x.title ? x.title + ' · 임원 · 교역자' : '임원 · 교역자')
+      : ((x.classIds || []).length ? (x.classIds || []).map(className).join(' · ') : '미배정');
+    var tb = teachBirth(x);
+    var tbTxt = tb ? ' · ' + svgIco('cake') + ' ' + mdShort(tb) + (tb.m === new Date().getMonth() + 1 ? ' <span class="tb-now">이번 달</span>' : '') : '';
+    var ton = !!ui.tselIds[x.id];
+    return '<div class="sel-row mv-row' + (ton ? ' on' : '') + '" data-action="tsel-pick" data-teacher="' + x.id + '"' +
+        ' role="checkbox" aria-checked="' + (ton ? 'true' : 'false') + '" aria-label="' + esc(x.name) + ' 선생님 선택">' +
+      '<button type="button" class="drag-handle" data-drag="teacher" data-id="' + x.id + '" data-action="noop" aria-label="' + esc(x.name) + ' 선생님 끌어서 반 이동" title="끌어서 반 이동">' + svgIco('grip') + '</button>' +
+      '<span class="sel-box" aria-hidden="true">' + (ton ? '✓' : '') + '</span>' +
+      '<span class="avatar sm" style="background:var(--bg-soft);color:var(--ink-soft)">' + esc(x.name.charAt(0)) + '</span>' +
+      '<span class="who"><b>' + esc(x.name) + ' ' + teacherAvailBadge(x) + '</b><small>' + esc(where) + tbTxt + (x.phone ? ' · ' + esc(x.phone) : '') + '</small></span>' +
+      '<button class="mini-btn" data-action="teacher-edit" data-teacher="' + x.id + '" aria-label="' + esc(x.name) + ' 선생님 정보 수정">' + svgIco('edit') + ' 수정</button>' +
+    '</div>';
+  }
   function teachersBlockHtml() {
+    function rank(x) {
+      if (isStaff(x)) return 1000;
+      var ids = x.classIds || [];
+      var best = 998;
+      ids.forEach(function (id) { var i = classRank(id); if (i >= 0 && i < best) best = i; });
+      return best;
+    }
     var sorted = data.teachers.slice().sort(function (a, b) {
-      function rank(x) {
-        var ids = x.classIds || [];
-        var best = 99;
-        ids.forEach(function (id) {
-          var i = classRank(id);
-          if (i >= 0 && i < best) best = i;
-        });
-        return best;
-      }
       var ra = rank(a), rb = rank(b);
       if (ra !== rb) return ra - rb;
       return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
     });
+    var classSorted = sorted.filter(function (x) { return !isStaff(x) && (x.classIds || []).length; });
+    var loose = sorted.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
+    var staff = sorted.filter(isStaff);
 
-    var teacherRows = sorted.length ? sorted.map(function (x) {
-      var where = (x.classIds || []).length ? (x.classIds || []).map(className).join(' · ') : '미배정';
-      var tb = teachBirth(x);
-      var tbTxt = tb
-        ? ' · ' + svgIco('cake') + ' ' + mdShort(tb) + (tb.m === new Date().getMonth() + 1 ? ' <span class="tb-now">이번 달</span>' : '')
-        : '';
-      var ton = !!ui.tselIds[x.id];
-      return '<div class="sel-row mv-row' + (ton ? ' on' : '') + '" data-action="tsel-pick" data-teacher="' + x.id + '"' +
-          ' role="checkbox" aria-checked="' + (ton ? 'true' : 'false') + '" aria-label="' + esc(x.name) + ' 선생님 선택">' +
-        '<button type="button" class="drag-handle" data-drag="teacher" data-id="' + x.id + '" data-action="noop" aria-label="' + esc(x.name) + ' 선생님 끌어서 반 이동" title="끌어서 반 이동">' + svgIco('grip') + '</button>' +
-        '<span class="sel-box" aria-hidden="true">' + (ton ? '✓' : '') + '</span>' +
-        '<span class="avatar sm" style="background:var(--bg-soft);color:var(--ink-soft)">' + esc(x.name.charAt(0)) + '</span>' +
-        '<span class="who"><b>' + esc(x.name) + '</b><small>' + esc(where) + tbTxt + (x.phone ? ' · ' + esc(x.phone) : '') + '</small></span>' +
-        '<button class="mini-btn" data-action="teacher-edit" data-teacher="' + x.id + '" aria-label="' + esc(x.name) + ' 선생님 정보 수정">' + svgIco('edit') + ' 수정</button>' +
-      '</div>';
-    }).join('') : '<div class="empty" style="padding:16px">아직 등록된 선생님이 없어요.</div>';
+    var teacherRows = '';
+    if (classSorted.length) teacherRows += classSorted.map(teacherRowHtml).join('');
+    if (loose.length) teacherRows += '<div class="staff-head">' + svgIco('teacher') + ' 미배정 교사</div>' + loose.map(teacherRowHtml).join('');
+    if (staff.length) teacherRows += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' + staff.map(teacherRowHtml).join('');
+    if (!teacherRows) teacherRows = '<div class="empty" style="padding:16px">아직 등록된 선생님이 없어요.</div>';
 
     var addOpts = '<option value="">미배정</option>' + data.classes.map(function (c) {
       return '<option value="' + c.id + '">' + esc(c.name) + '</option>';
     }).join('');
-    var unassigned = data.teachers.filter(function (x) { return !(x.classIds || []).length; }).length;
 
-    return '<div class="section-title">선생님 관리 <small>' + data.teachers.length + '명' + (unassigned ? ' · 미배정 ' + unassigned + '명' : '') + '</small></div>' +
+    return '<div class="section-title">선생님 · 임원 관리 <small>' + data.teachers.length + '명' + (staff.length ? ' · 임원·교역자 ' + staff.length + '명' : '') + (loose.length ? ' · 미배정 ' + loose.length + '명' : '') + '</small></div>' +
       teacherBdayCardHtml() +
       '<div class="card mg-card">' +
-        '<form id="teacherAddForm" class="t-add" novalidate>' +
-          '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" placeholder="새 선생님 이름 (예: 김은혜)" aria-label="새 선생님 이름">' +
+        '<div style="display:flex;gap:6px;padding:10px 10px 0;flex-wrap:wrap">' +
+          '<button type="button" class="add-btn" style="margin:0;flex:1;min-width:120px" data-action="teacher-new" data-class="">' + svgIco('plus') + ' 선생님 · 임원 추가</button>' +
+        '</div>' +
+        '<form id="teacherAddForm" class="t-add" novalidate style="padding-top:8px">' +
+          '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" placeholder="빠른 추가 — 새 선생님 이름 (예: 김은혜)" aria-label="새 선생님 이름">' +
           '<div class="t-add-row">' +
             '<select class="select" name="classId" aria-label="담당 반">' + addOpts + '</select>' +
             '<button type="submit" class="assign-add">추가</button>' +
@@ -5572,9 +6215,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="mv-holder" data-mv="teacher"></div>' +
         tsBarHtml() +
       '</div>' +
-      '<div class="data-note" style="padding:0 4px">이름과 담당 반을 골라 <b>추가</b>하면 바로 명단에 들어가요. 한 사람만 고치려면 <b>수정</b>, 한꺼번에 옮기거나 빼려면 왼쪽 칸을 눌러 체크한 뒤 아래 <b>반 이동 · 삭제</b>를 쓰면 돼요.</div>' +
-      '<div class="data-note" style="padding:0 4px">손잡이(점 6개)를 끌어 <b>반 이름 칩</b>이나 <b>아이 명단의 반 줄</b>에 놓아도 그 반 담당으로 바뀌어요 (PC 마우스·핸드폰·아이폰 공통). 여러 반을 맡는 선생님은 삭제하지 말고 <b>수정</b>에서 반을 여러 개 체크해 주세요.</div>' +
-      '<div class="data-note" style="padding:0 4px">선생님이 15명이어도 로그인 화면에는 반 카드만 보입니다 (지금 ' + data.classes.length + '개 반). 선생님은 이름 대신 <b>반으로 입장</b>하고, 명단은 출석 화면의 <b>담당 선생님 명단</b>에서 모두 볼 수 있어요.</div>';
+      '<div class="data-note" style="padding:0 4px">이름과 담당 반을 골라 <b>추가</b>하거나 <b>선생님 · 임원 추가</b>에서 역할(일반 교사 / 임원 · 교역자)과 가능일까지 넣어요. <b>수정</b>에서 이름 · 역할 · 반 배정 · 생일 · 가능일을 바꾸고, 여러 명을 한 번에 옮기거나 빼려면 왼쪽 칸을 눌러 체크한 뒤 아래 <b>반 이동 · 삭제</b>를 쓰세요. 반이 없는 <b>임원 · 교역자</b>는 따로 모여 보여요.</div>' +
+      '<div class="data-note" style="padding:0 4px">' + svgIco('calendar') + ' <b>가능일</b>은 출석·불참 달력에서도 선생님을 눌러 격주 · 온라인 관리 · 가능 요일을 저장할 수 있어요.</div>';
   }
 
   /* v2.10 — 시스템 관리: 백업 내보내기 · 가져오기(복원) */
@@ -5654,9 +6296,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
   function sysHubHtml() {
     var cards = [
-      { v: 'syschildren', ic: 'trash', t: '원아 삭제', s: '아이 삭제 · 일괄 삭제', cls: 'danger' },
-      { v: 'systeachers', ic: 'teacher', t: '선생님 관리', s: '추가 · 수정 · 삭제', cls: '' },
-      { v: 'sysclasses', ic: 'book', t: '반 설정', s: '반 추가 · 순서 · 반 PIN · 잠금', cls: '' },
+      { v: 'syschildren', ic: 'baby', t: '원아 관리', s: '등록 · 수정 · 삭제 · 일괄', cls: 'danger' },
+      { v: 'systeachers', ic: 'teacher', t: '선생님 · 임원', s: '추가 · 역할 · 반 배정 · 가능일', cls: '' },
+      { v: 'sysclasses', ic: 'book', t: '반 · 로고 설정', s: '추가 · 순서 · 이름 · 로고 · PIN', cls: '' },
+      { v: 'sysevents', ic: 'event', t: '행사 출석일', s: '성경학교 · 특별행사 날짜', cls: '' },
       { v: 'syssettings', ic: 'grad', t: '졸업 기준 · 앱 설정', s: '제목 · 공지 · 학기 기준', cls: '' },
       { v: 'sysbackup', ic: 'backup', t: '백업 · 복원', s: '내보내기 · 가져오기', cls: '' },
       { v: 'syspin', ic: 'key', t: '설정 PIN 변경', s: '4자리 PIN 바꾸기', cls: '' }
@@ -5675,22 +6318,81 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<div class="sh-tx"><b>시스템 관리</b><small>PIN 잠금 열림 · 이 기기에서만 기억돼요</small></div>' +
           '<button type="button" class="sh-lock" data-action="sys-relock">' + svgIco('lock') + ' 다시 잠그기</button>' +
         '</div>' +
-        '<p class="sh-desc">삭제 · 설정처럼 되돌리기 어려운 일은 여기에서만 할 수 있어요. 일상 출석 · 기도 · 생일 · 명단 수정은 <b>임원 · 교역자 입장</b>에서 PIN 없이 해요.</p>' +
       '</div>' +
       '<div class="sys-menu-grid">' + grid + '</div>' +
-      '<div class="data-note" style="padding:0 4px">' + svgIco('lock') + ' 공용 기기에서는 다 쓰고 <b>다시 잠그기</b>를 눌러 주세요. 한 번 PIN을 넣은 기기는 기억하지만, 다른 기기에서는 다시 PIN을 물어봐요.</div>';
+      '<div class="data-note" style="padding:0 4px">' + svgIco('lock') + ' 일상 출석 · 기도 · 생일 · 명단은 <b>임원 · 교역자 입장</b>에서 PIN 없이 해요. 공용 기기에서는 다 쓰고 <b>다시 잠그기</b>를 눌러 주세요.</div>';
+  }
+  /* v5.0 — 성경학교 · 특별행사 출석일 관리 */
+  function eventsBlockHtml() {
+    var list = eventsOf();
+    var rows = list.length ? list.map(function (e) {
+      var att = (data.attendance || {})[e.date];
+      var n = att ? Object.keys(att).filter(function (k) { return att[k] && (att[k].s === 'p' || att[k].s === 'a'); }).length : 0;
+      return '<div class="sel-row mv-row" style="cursor:default">' +
+        '<span class="avatar sm" style="background:var(--lav-soft);color:var(--lav-ink)">' + svgIco('event') + '</span>' +
+        '<span class="who"><b>' + esc(e.title) + '</b><small>' + esc(fmtLong(e.date)) + ' ' + esc(fmtWk(e.date)) + ' · 체크 ' + n + '명</small></span>' +
+        '<button type="button" class="mini-btn" data-action="set-date" data-date="' + esc(e.date) + '">출석 열기</button>' +
+        '<button type="button" class="mini-btn del" data-action="event-del" data-id="' + esc(e.id) + '">' + svgIco('trash') + ' 삭제</button>' +
+      '</div>';
+    }).join('') : '<div class="empty" style="padding:14px">아직 등록한 행사 출석일이 없어요.</div>';
+    return '<div class="section-title">행사 출석일 <small>성경학교 · 야외예배 · 특별행사</small></div>' +
+      '<div class="card admin-class">' +
+        '<form id="eventAddForm" class="form-inline" novalidate style="flex-direction:column;gap:6px">' +
+          '<input class="input" name="title" type="text" maxlength="30" autocomplete="off" placeholder="행사 이름 (예: 겨울 성경학교)" aria-label="행사 이름">' +
+          '<div style="display:flex;gap:6px"><input class="input" name="date" type="date" aria-label="행사 날짜" style="flex:1"><button type="submit" class="btn primary">추가</button></div>' +
+        '</form>' +
+        '<div class="field-hint" style="margin:4px 0 8px">추가한 날짜는 반 출석 화면의 <b>행사 칩</b>과 날짜 선택기에 나타나고, 주일과 똑같이 출석 체크할 수 있어요(예: 1/8~1/10 겨울 성경학교를 날짜별로).</div>' +
+        '<div id="evError" class="form-error" hidden></div>' +
+        '<div class="mg-scroll">' + rows + '</div>' +
+      '</div>' +
+      '<div class="data-note" style="padding:0 4px">' + svgIco('event') + ' 행사일 출석은 그 날짜의 출석 기록으로 저장되고 <b>출석 현황·통계</b>에도 함께 써요. 지난 주일을 고쳐 보던 화면에서도 행사 칩을 누르면 그 날짜로 바로 넘어가요.</div>';
+  }
+  function submitEventAdd(form) {
+    if (!sysOnly()) return;
+    var fd = new FormData(form);
+    var title = String(fd.get('title') || '').trim();
+    var date = String(fd.get('date') || '').trim();
+    var err = document.getElementById('evError');
+    function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } }
+    if (!title) { fail('행사 이름을 입력해 주세요.'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { fail('날짜를 골라 주세요.'); return; }
+    if (eventsOf().some(function (e) { return e.date === date && e.title === title; })) { fail('같은 날 같은 이름의 행사가 이미 있어요.'); return; }
+    if (!Array.isArray(data.events)) data.events = [];
+    var id = 'ev' + Date.now().toString(36);
+    data.events.push({ id: id, date: date, title: title.slice(0, 30) });
+    data.events = normEvents(data.events);
+    save();
+    render();
+    toast(title + ' · ' + fmtMD(date) + '을(를) 행사 출석일에 추가했어요');
+  }
+  function deleteEvent(id) {
+    if (!sysOnly()) return;
+    var ev = eventsOf().filter(function (e) { return e.id === id; })[0];
+    if (!ev) return;
+    openConfirm('행사 출석일을 지울까요?', ev.title + ' · ' + fmtLong(ev.date) + '을(를) 목록에서 지웁니다. 그 날짜에 체크해 둔 출석 기록은 남아 있어요.', function () {
+      data.events = eventsOf().filter(function (e) { return e.id !== id; });
+      save();
+      closeModal();
+      render();
+      toast('행사 출석일을 지웠어요');
+    }, '지우기');
   }
   function sysViewHtml(t, view) {
     if (view === 'syshub') return sysHubHtml();
     if (view === 'syschildren') {
-      return sysSubHeadHtml('trash', '원아 삭제', '지우면 <b>되돌릴 수 없어요</b>. 아이를 체크해 한 번에 지우거나, 아이 사진을 눌러 연 정보 창 아래 <b>아이 삭제</b>로 지워요.') +
-        adminRosterBlock('sys');
+      return sysSubHeadHtml('baby', '원아 관리', '신규 등록 · 정보 수정 · 반 배정 · 상태 변경 · 삭제를 모두 여기서 해요. 삭제는 <b>되돌릴 수 없어요</b>.') +
+        adminRosterBlock('sys') +
+        '<div class="section-title">파일로 한꺼번에 <small>엑셀 · PDF · 사진</small></div>' +
+        '<div class="card" style="padding:10px"><button type="button" class="add-btn" style="margin:0" data-action="bulk-open">' + svgIco('upload') + ' 파일/사진 일괄 등록 · 업데이트</button></div>';
     }
     if (view === 'systeachers') {
-      return sysSubHeadHtml('teacher', '선생님 관리', '선생님 추가 · 수정 · 삭제와 담당 반 배정을 해요.') + teachersBlockHtml();
+      return sysSubHeadHtml('teacher', '선생님 · 임원', '선생님 · 임원 추가, 역할 변경, 담당 반 배정, 가능일, 삭제를 해요.') + teachersBlockHtml();
     }
     if (view === 'sysclasses') {
-      return sysSubHeadHtml('book', '반 설정', '반 추가 · 삭제 · 순서 · 이름 · 반 PIN 변경과 반별 잠금을 설정해요.') + classSettingsBlock();
+      return sysSubHeadHtml('book', '반 · 로고 설정', '반 추가 · 삭제 · 순서 · 이름 · 로고 · 반 PIN 변경과 반별 잠금을 설정해요.') + classSettingsBlock();
+    }
+    if (view === 'sysevents') {
+      return sysSubHeadHtml('event', '행사 출석일', '성경학교 · 야외예배 · 특별행사 날짜를 추가해 출석 체크를 할 수 있게 해요.') + eventsBlockHtml();
     }
     if (view === 'syssettings') {
       return sysSubHeadHtml('grad', '졸업 기준 · 앱 설정', '부서 제목 · 한 줄 공지 · 졸업 기준(월 · 나이)을 바꿔요.') + appSettingsBlockHtml();
@@ -5799,25 +6501,21 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
   function openNewFriend() {
     var t = currentTeacher();
-    if (!canAddNewFriend(t)) {
-      toast('새친구 등록은 새친구반 선생님과 임원(관리자)만 할 수 있어요.');
+    if (!t || t.role !== 'admin') {
+      toast('신규 등록은 임원 · 교역자 또는 시스템 관리에서 할 수 있어요.');
       return;
     }
-    // 새로 온 친구는 먼저 새친구반에 — 반 선생님은 자기 반으로
     var defaultClass = NEW_FRIEND_CLASS;
-    if (t.role !== 'admin' && t.classId) defaultClass = t.classId;
     draft = { mode: 'new', childId: null, photo: null };
 
     var classOptions = data.classes.map(function (c) {
-      var allowed = t.role === 'admin' || c.id === t.classId;
-      return '<option value="' + c.id + '"' + (c.id === defaultClass ? ' selected' : '') + (allowed ? '' : ' disabled') + '>' +
-        esc(c.name) + '</option>';
+      return '<option value="' + c.id + '"' + (c.id === defaultClass ? ' selected' : '') + '>' + esc(c.name) + '</option>';
     }).join('');
 
     var md = fmtMD(ui.date);
     openModal(
       '<div class="modal-head">' +
-        '<div><h3>새친구 등록</h3><p>' + esc(md) + ' ' + fmtWk(ui.date) + ' 명단에 바로 추가돼요</p></div>' +
+        '<div><h3>신규 친구 등록</h3><p>반을 골라 등록하면 출석 명단에 바로 추가돼요</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button>' +
       '</div>' +
       '<form id="newFriendForm" novalidate>' +
@@ -5825,19 +6523,21 @@ body.dnd-on .drag-handle{cursor:grabbing}
         photoBlockHtml(true) +
         '<label class="field"><span>이름 <em>필수</em></span>' +
           '<input class="input" name="name" type="text" autocomplete="off" placeholder="예: 한지우" maxlength="20"></label>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>생년월일 <em>필수 · 만 나이 자동 계산</em></span><input class="input" name="birth" type="date" max="' + todayISO() + '"></label>' +
+          '<label class="field"><span>배정 반 <em>자유 선택</em></span><select class="input" name="classId">' + classOptions + '</select></label>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>보호자 이름</span><input class="input" name="guardianName" type="text" autocomplete="off" maxlength="20" placeholder="예: 김지영"></label>' +
+          '<label class="field"><span>관계</span><select class="input" name="guardianRel">' + relOptionsHtml('엄마') + '</select></label>' +
+        '</div>' +
+        '<label class="field"><span>보호자 연락처 <em>영국 번호</em></span>' +
+          '<input class="input" name="guardian" type="tel" inputmode="tel" placeholder="+44 7700 900000 또는 07..." maxlength="24"></label>' +
         '<label class="field"><span>유의사항 / 특징 <em>알레르기 · 성향</em></span>' +
           '<textarea class="input" name="traits" maxlength="160" placeholder="예: 계란·우유 알레르기 주의 / 낯가림 있음"></textarea></label>' +
-        '<div class="field-row">' +
-          '<label class="field"><span>생년월일</span><input class="input" name="birth" type="date" max="' + todayISO() + '"></label>' +
-          '<label class="field"><span>개월수</span><input class="input" name="months" type="number" inputmode="numeric" min="1" max="96" placeholder="예: 34"></label>' +
-        '</div>' +
+        '<label class="field"><span>처음 출석한 날 <em>선택 · 모르면 비워두세요</em></span>' +
+          '<input class="input" name="firstVisit" type="date" max="' + todayISO() + '"></label>' +
         graduationFieldHtml(null) +
-        '<label class="field"><span>배정 반</span><select class="input" name="classId">' + classOptions + '</select></label>' +
-        '<label class="field"><span>첫 방문 <em>선택</em></span>' +
-          '<input class="input" name="firstVisit" type="date" max="' + todayISO() + '" value="' +
-            esc(ui.date && ui.date <= todayISO() ? ui.date : todayISO()) + '"></label>' +
-        '<label class="field"><span>보호자 연락처</span>' +
-          '<input class="input" name="guardian" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20"></label>' +
         '<label class="field"><span>메모</span>' +
           '<textarea class="input" name="note" placeholder="픽업 시간, 첫 방문 경로 등" maxlength="120"></textarea></label>' +
         '<label class="check"><input type="checkbox" name="firstCheck" checked>' +
@@ -5845,7 +6545,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="form-error" id="nfError" hidden></div>' +
         '<div class="modal-actions">' +
           '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
-          '<button type="submit" class="btn primary">등록하기</button>' +
+          '<button type="submit" class="btn primary">' + svgIco('save') + ' 저장</button>' +
         '</div>' +
       '</form>'
     );
@@ -5857,47 +6557,36 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
   function submitNewFriend(form) {
     var t0 = currentTeacher();
-    if (!canAddNewFriend(t0)) { closeModal(); toast('새친구 등록은 새친구반 선생님과 임원(관리자)만 할 수 있어요.'); return; }
+    if (!t0 || t0.role !== 'admin') { closeModal(); toast('신규 등록은 임원 · 교역자 또는 시스템 관리에서 할 수 있어요.'); return; }
     var fd = new FormData(form);
     var name = String(fd.get('name') || '').trim();
     var birth = String(fd.get('birth') || '').trim();
-    var monthsRaw = String(fd.get('months') || '').trim();
     var errEl = document.getElementById('nfError');
-
-    function fail(msg) {
-      if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
-    }
+    function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
     if (!name) { fail('이름을 입력해 주세요.'); return; }
-    if (!birth && !monthsRaw) { fail('생년월일이나 개월수 중 하나는 필요해요.'); return; }
-    if (!birth) {
-      var m = parseInt(monthsRaw, 10);
-      if (!m || m < 1 || m > 96) { fail('개월수를 1~96 사이로 입력해 주세요.'); return; }
-      var now = new Date();
-      birth = birthFromAge(m, now.getMonth() + 1, Math.min(now.getDate(), 28));
-    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || birth > todayISO()) { fail('생년월일을 정확히 넣어 주세요. 생년월일로 만 나이와 졸업 시기를 계산해요.'); return; }
 
     var classId = String(fd.get('classId') || '');
     if (!classById(classId)) classId = data.classes[0].id;
-    // 임원이 아니면 자기 반으로만 등록 (새친구반 선생님 → 새친구반)
-    if (t0.role !== 'admin' && classId !== t0.classId) classId = t0.classId;
 
     var child = {
       id: 'n' + Date.now().toString(36),
-      name: name,
+      name: name.slice(0, 20),
       birth: birth,
       classId: classId,
-      guardian: String(fd.get('guardian') || '').trim() || '연락처 미입력',
+      guardianName: String(fd.get('guardianName') || '').trim().slice(0, 20),
+      guardianRel: String(fd.get('guardianRel') || '').trim(),
+      guardian: String(fd.get('guardian') || '').trim().slice(0, 24) || '연락처 미입력',
       note: String(fd.get('note') || '').trim(),
       traits: String(fd.get('traits') || '').trim().slice(0, 160),
-      // 첫 방문일을 고르면 그 날부터 명단에 보이고, 새로 등록하면 오늘부터
+      status: 'normal',
+      // 처음 출석한 날 — 선택 입력. 비워 두면 '' (명단에는 바로 보인다)
       enrolled: (function () {
         var v = String(fd.get('firstVisit') || '').trim();
-        if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) return v;
-        return ui.date && ui.date < todayISO() ? ui.date : todayISO();
+        return (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) ? v : '';
       })()
     };
     if (draft && draft.photo) child.photo = draft.photo;
-    // 졸업 예정을 직접 지정했으면 그 날짜를, 아니면 생년월일 기준 자동 계산을 쓴다
     var gMode0 = String(fd.get('gradMode') || 'auto');
     var gVal0 = String(fd.get('graduation') || '').trim();
     if (gMode0 === 'manual' && /^\d{4}-\d{2}-\d{2}$/.test(gVal0)) child.graduation = gVal0;
@@ -5906,7 +6595,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (fd.get('firstCheck')) setStatus(child.id, 'p', true);
 
     var ok = save(true);
-    if (!ok && child.photo) { delete child.photo; ok = save(true); }   // 사진 때문에 용량이 찼다면 사진 없이 등록
+    if (!ok && child.photo) { delete child.photo; ok = save(true); }
     closeModal();
     if (ui.cls !== 'all') ui.cls = classId;
     ui.memoOpen = null;
@@ -6043,6 +6732,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   function postScan(image) {
+    if (LOCAL_ONLY) {
+      setScanBusy(false);
+      showScanStatus('시험 모드(?local=1)에서는 AI 스캔을 서버로 보내지 않아요. (실서버 보호)', 'warn');
+      return;
+    }
     if (typeof fetch !== 'function') {
       setScanBusy(false);
       showScanStatus('이 브라우저에서는 사진 자동 입력을 쓸 수 없어요. 직접 입력해 주세요.', 'err');
@@ -6240,11 +6934,12 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!t || !c) return;
     var can = canEdit(t, c.classId);
     draft = { mode: 'edit', childId: c.id, photo: c.photo || null };
+    var ageStr = ageOf(c, todayISO());
 
     var head =
       '<div class="modal-head">' +
         '<div><h3>' + (can ? '아이 정보 수정' : '아이 정보') + '</h3>' +
-        '<p>' + esc(className(c.classId)) + ' · ' + esc(ageText(monthsBetween(c.birth, todayISO()))) + '</p></div>' +
+        '<p>' + esc(className(c.classId)) + ' · ' + esc(ageStr) + (childStatus(c) !== 'normal' ? ' · ' + statusLabel(childStatus(c)) : '') + '</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button>' +
       '</div>';
 
@@ -6255,8 +6950,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="info-list">' +
           infoRow('이름', esc(c.name)) +
           infoRow('반', esc(className(c.classId))) +
-          infoRow('나이', esc(ageText(monthsBetween(c.birth, todayISO()))) + ' · ' + esc(c.birth)) +
-          infoRow('보호자', esc(c.guardian || '연락처 미입력')) +
+          infoRow('나이', esc(ageStr) + (c.birth ? ' · ' + esc(c.birth) + '생' : '')) +
+          infoRow('보호자', esc(guardianNameOf(c) || '-') + (guardianRelOf(c) ? ' · ' + esc(guardianRelOf(c)) : '')) +
+          infoRow('연락처', esc(c.guardian && c.guardian !== '연락처 미입력' ? c.guardian : '연락처 미입력')) +
+          infoRow('상태', esc(statusLabel(childStatus(c)))) +
           infoRow('유의사항', c.traits ? esc(c.traits) : '<span class="muted">기록 없음</span>') +
           infoRow('아이 메모', c.note ? esc(c.note) : '<span class="muted">메모 없음</span>') +
         '</div>' +
@@ -6270,7 +6967,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
 
     var isAdmin = t.role === 'admin';
-    var canAssign = canAssignNewFriend(t, c);   // 새친구반 담당 선생님도 자기 반 아이를 정규 반으로 보낼 수 있다
+    var canAssign = canAssignNewFriend(t, c);
     var classField = '';
     if (isAdmin || canAssign) {
       var opts = data.classes.map(function (x) {
@@ -6285,22 +6982,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
           ? '<div class="move-hint"><span>' + svgIco('chick') + '</span><span>적응이 끝난 친구를 믿음·소망·사랑·은혜반으로 옮기면 명단·통계에 바로 반영돼요. 출석·메모 기록은 그대로 따라갑니다.</span></div>'
           : '');
     }
-    var fvNow = firstVisitOf(c) || '';
-    // v2.4 — 이 주일에 적은 기도제목이 없으면 지난 기도제목을 이어받아 보여 준다
+    var fvNow = firstVisitOf(c);
     var pWeek = sundayOf(ui.date);
     var pFound = prayerFind(pWeek, c.id);
     var pNote = (pFound.p && !pFound.own)
       ? '<div class="pr-note-carry">' + svgIco('refresh') + ' <b>' + esc(fmtMD(pFound.week)) + ' 주일</b> 기도제목을 이어받아 보여 주고 있어요. 고쳐서 저장하면 이 주일 기도제목으로 새로 적혀요.</div>'
       : '';
     var dateFields =
-      '<div class="field-row">' +
-        '<label class="field"><span>생년월일</span>' +
-          '<input class="input" name="birth" type="date" max="' + todayISO() + '" value="' + esc(c.birth || '') + '"></label>' +
-        '<label class="field"><span>첫 방문 <em>선택</em></span>' +
-          '<input class="input" name="firstVisit" type="date" max="' + todayISO() + '" value="' + esc(fvNow) + '"></label>' +
-      '</div>' +
-      graduationFieldHtml(c) +
-      '<div class="field-hint">첫 방문일을 바꾸면 지난 주일 명단에도 그 날부터 보여요. 생년월일을 넣거나 바꾸면 졸업 시기(올해·내년)가 바로 다시 계산돼요.</div>';
+      '<label class="field"><span>생년월일 <em>만 나이 자동 계산</em></span>' +
+        '<input class="input" name="birth" type="date" max="' + todayISO() + '" value="' + esc(c.birth || '') + '"></label>' +
+      (fvNow ? '<div class="field-hint">' + svgIco('calendar') + ' 처음 출석한 날: ' + esc(fmtDot(fvNow)) + (sinceVisitText(c, todayISO()) ? ' · ' + esc(sinceVisitText(c, todayISO())) : '') + '</div>' : '') +
+      graduationFieldHtml(c);
 
     openModal(head +
       '<form id="childForm" novalidate>' +
@@ -6310,12 +7002,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" value="' + esc(c.name) + '"></label>' +
         '<label class="field"><span>유의사항 / 특징 <em>알레르기 · 성향</em></span>' +
           '<textarea class="input" name="traits" maxlength="160" placeholder="예: 계란·우유 알레르기 주의 / 공룡 스티커 좋아함 · 낯가림 조금 있음">' + esc(c.traits || '') + '</textarea></label>' +
-        '<div class="field-hint">적어 두면 출석 카드에 주의 배지로 보여요. 알레르기·픽업·성향처럼 다른 선생님이 꼭 알아야 할 것을 적어 주세요.</div>' +
         classField +
         dateFields +
-        '<label class="field"><span>보호자 연락처</span>' +
-          '<input class="input" name="guardian" type="tel" inputmode="tel" maxlength="20" value="' +
-            esc(c.guardian === '연락처 미입력' ? '' : (c.guardian || '')) + '" placeholder="010-0000-0000"></label>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>보호자 이름</span>' +
+            '<input class="input" name="guardianName" type="text" maxlength="20" autocomplete="off" value="' + esc(guardianNameOf(c)) + '" placeholder="예: 김지영"></label>' +
+          '<label class="field"><span>관계</span>' +
+            '<select class="input" name="guardianRel">' + relOptionsHtml(guardianRelOf(c) || '엄마') + '</select></label>' +
+        '</div>' +
+        '<label class="field"><span>보호자 연락처 <em>영국 번호</em></span>' +
+          '<input class="input" name="guardian" type="tel" inputmode="tel" maxlength="24" value="' +
+            esc(c.guardian === '연락처 미입력' ? '' : (c.guardian || '')) + '" placeholder="+44 7700 900000 또는 07..."></label>' +
         '<label class="field"><span>아이 메모 <em>선택</em></span>' +
           '<textarea class="input" name="note" maxlength="200" placeholder="예: 12시 픽업 / 할머니께서 데려감">' + esc(c.note || '') + '</textarea></label>' +
         '<label class="field"><span>기도제목 <em>' + esc(fmtMD(sundayOf(ui.date))) + ' 주일 · 함께 기도</em></span>' +
@@ -6328,7 +7025,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="modal-actions">' +
           (isAdmin ? '<button type="button" class="btn ghost" data-action="child-del" data-child="' + c.id + '" style="color:#B25A60">' + (sysUnlocked() ? svgIco('trash') + ' 아이 삭제' : svgIco('lock') + ' 아이 삭제') + '</button>' : '') +
           '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
-          '<button type="submit" class="btn primary">저장</button>' +
+          '<button type="submit" class="btn primary">' + svgIco('save') + ' 저장</button>' +
         '</div>' +
       '</form>'
     );
@@ -6347,7 +7044,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!name) { fail('이름을 입력해 주세요.'); return; }
     var birthIn = String(fd.get('birth') || '').trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthIn) || birthIn > todayISO()) {
-      fail('생년월일을 정확히 넣어 주세요. 생년월일로 졸업 시기를 계산해요.'); return;
+      fail('생년월일을 정확히 넣어 주세요. 생년월일로 만 나이와 졸업 시기를 계산해요.'); return;
     }
     var gMode = String(fd.get('gradMode') || 'auto');
     var gradIn = String(fd.get('graduation') || '').trim();
@@ -6366,12 +7063,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
     c.name = name.slice(0, 20);
     c.birth = birthIn;
-    c.guardian = String(fd.get('guardian') || '').trim() || '연락처 미입력';
+    c.guardianName = String(fd.get('guardianName') || '').trim().slice(0, 20);
+    c.guardianRel = String(fd.get('guardianRel') || '').trim();
+    c.guardian = String(fd.get('guardian') || '').trim().slice(0, 24) || '연락처 미입력';
     c.note = String(fd.get('note') || '').trim().slice(0, 200);
     c.traits = String(fd.get('traits') || '').trim().slice(0, 160);
     if (next) c.photo = next; else delete c.photo;
 
-    // 이번 주 기도제목 — 내용이 바뀌었을 때만 저장·삭제한다
     var prayerVal = fd.get('prayer');
     if (prayerVal != null) {
       var pWeek = sundayOf(ui.date);
@@ -6380,19 +7078,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (newText !== (prevP ? prevP.text : '')) setPrayer(pWeek, c.id, newText);
     }
 
-    // 반 배정 / 이동 — 관리자, 또는 새친구반 담당 선생님(새친구반 → 정규 반)
     if (wantClass && wantClass !== c.classId && classById(wantClass)) {
       c.classId = wantClass;
     }
-
-    // 첫 방문 · 졸업 예정 — 자동 계산이면 c.graduation 을 지워 생일 기준으로 돌린다
-    var fv = String(fd.get('firstVisit') || '').trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(fv)) c.enrolled = fv;
     if (gMode === 'manual') c.graduation = gradIn; else delete c.graduation;
 
     var ok = save(true);
     if (!ok) {
-      // 용량이 부족하면 사진·반 이동만 원래대로 되돌리고 나머지 정보는 살린다
       if (before) c.photo = before; else delete c.photo;
       c.classId = fromClass;
       var ok2 = save(true);
@@ -6493,6 +7185,24 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
   }
 
+  /* v5.0 — 선택한 아이들 상태 일괄 변경 (정상 / 장기결석 / 귀국) */
+  function bulkSetChildStatus(status) {
+    if (!adminOnly()) return;
+    var ids = Object.keys(ui.selIds || {}).filter(function (id) { return !!ui.selIds[id] && childById(id); });
+    if (!ids.length) { toast('상태를 바꿀 아이를 먼저 체크해 주세요.'); return; }
+    var st = ['long', 'returned'].indexOf(status) >= 0 ? status : 'normal';
+    ids.forEach(function (id) {
+      var k = childById(id);
+      if (!k) return;
+      if (st === 'normal') { delete k.status; } else { k.status = st; }
+    });
+    ui.mgStatusOpen = false;
+    resetChildSel();
+    save();
+    render();
+    toast(ids.length + '명을 ' + statusLabel(st) + '으로 바꿨어요');
+  }
+
   /* ---------- v2.2 — 선생님 관리: 여러 명을 한 번에 ---------- */
   function bulkMoveTeachers(classId) {
     if (!sysOnly()) return;
@@ -6590,50 +7300,61 @@ body.dnd-on .drag-handle{cursor:grabbing}
       });
   }
 
-  function openTeacherForm(classId, teacherId) {
+  function segHtml(name, val, opts) {
+    return '<div class="seg-row">' + opts.map(function (o) {
+      return '<button type="button" class="seg-pill' + (o.v === val ? ' on' : '') + '" data-action="seg-pick" data-name="' + name + '" data-val="' + o.v + '">' + o.t + '</button>';
+    }).join('') + '</div><input type="hidden" name="' + name + '" value="' + esc(val) + '">';
+  }
+  function openTeacherForm(classId, teacherId, presetRole) {
     if (!sysOnly()) return;
     var tr = teacherId ? teacherById(teacherId) : null;
+    var role = presetRole || (tr ? (isStaff(tr) ? 'admin' : 'teacher') : 'teacher');
     editState = { kind: 'teacher', id: teacherId || null, classId: classId || null };
-    var classLabel = classId ? className(classId) : '미배정';
     var cur = tr
-      ? ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') : '미배정')
-      : classLabel;
-    // v1.7 — 생일은 월·일만 받는다 (출생연도를 밝히는 부담 없이)
+      ? ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') : (isStaff(tr) ? '임원 · 교역자' : '미배정'))
+      : '새 선생님';
     var tb = tr ? teachBirth(tr) : null;
     var moOpts = '<option value="">월</option>';
-    for (var mi = 1; mi <= 12; mi++) {
-      moOpts += '<option value="' + mi + '"' + (tb && tb.m === mi ? ' selected' : '') + '>' + mi + '월</option>';
-    }
+    for (var mi = 1; mi <= 12; mi++) moOpts += '<option value="' + mi + '"' + (tb && tb.m === mi ? ' selected' : '') + '>' + mi + '월</option>';
     var dyOpts = '<option value="">일</option>';
-    for (var di = 1; di <= 31; di++) {
-      dyOpts += '<option value="' + di + '"' + (tb && tb.d === di ? ' selected' : '') + '>' + di + '일</option>';
-    }
+    for (var di = 1; di <= 31; di++) dyOpts += '<option value="' + di + '"' + (tb && tb.d === di ? ' selected' : '') + '>' + di + '일</option>';
+    var mode = tr ? teacherAvailMode(tr) : 'all';
+    var days = (tr && tr.availDays) ? tr.availDays : [];
+    var dayChips = WD.map(function (w, i) {
+      return '<button type="button" class="day-chip' + (days.indexOf(i) >= 0 ? ' on' : '') + '" data-action="avail-day" data-day="' + i + '">' + w + '</button>';
+    }).join('');
     openModal(
-      '<div class="modal-head"><div><h3>' + (tr ? '선생님 정보 수정' : '새 선생님 추가') + '</h3>' +
-        '<p>' + esc(cur) + ' · 로그인은 반으로 해요</p></div>' +
+      '<div class="modal-head"><div><h3>' + (tr ? '선생님 · 임원 정보 수정' : '선생님 · 임원 추가') + '</h3>' +
+        '<p>' + esc(cur) + ' · [저장]을 누르면 반영돼요</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
       '<form id="teacherForm" novalidate>' +
         '<label class="field"><span>이름 <em>필수</em></span>' +
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" value="' + esc(tr ? tr.name : '') + '" placeholder="예: 김은혜"></label>' +
-        '<label class="field"><span>연락처 <em>선택</em></span>' +
-          '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="20" value="' + esc(tr ? tr.phone : '') + '" placeholder="010-0000-0000"></label>' +
+        '<label class="field"><span>연락처 <em>영국 번호</em></span>' +
+          '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="24" value="' + esc(tr ? tr.phone : '') + '" placeholder="+44 7700 900000"></label>' +
+        '<div class="field"><span>역할 <em>교사 / 임원 · 교역자</em></span>' +
+          segHtml('role', role, [{ v: 'teacher', t: '일반 교사' }, { v: 'admin', t: '임원 · 교역자' }]) + '</div>' +
+        '<div id="teacherClassBox"><div class="section-title" style="padding:4px 2px 7px">담당 반 <small>여러 반 가능</small></div>' +
+        '<div class="check-grid">' + data.classes.map(function (c) {
+          var on = tr ? (tr.classIds || []).indexOf(c.id) >= 0 : (classId === c.id);
+          return '<label><input type="checkbox" name="cls_' + c.id + '"' + (on ? ' checked' : '') + '>' + esc(c.name) + '</label>';
+        }).join('') + '</div></div>' +
+        '<div class="field-hint" id="teacherRoleHint"' + (role === 'admin' ? '' : ' hidden') + '>임원 · 교역자는 반 배정 없이 <b>임원 · 교역자</b> 섹션에 모여요.</div>' +
         '<label class="field"><span>생일 <em>선택 · 월/일</em></span>' +
           '<div class="md-row">' +
             '<select class="select" name="bmonth" aria-label="생일 월">' + moOpts + '</select>' +
             '<select class="select" name="bday" aria-label="생일 일">' + dyOpts + '</select>' +
           '</div></label>' +
-        '<div class="field-hint" style="margin-top:-4px">출생연도는 받지 않아요. 월·일만 넣으면 이번 달 생일을 모아 보여 드려요.</div>' +
-        '<div class="section-title" style="padding:4px 2px 7px">담당 반 <small>여러 반 가능</small></div>' +
-        '<div class="check-grid">' + data.classes.map(function (c) {
-          var on = tr ? (tr.classIds || []).indexOf(c.id) >= 0 : (classId === c.id);
-          return '<label><input type="checkbox" name="cls_' + c.id + '"' + (on ? ' checked' : '') + '>' + esc(c.name) + '</label>';
-        }).join('') + '</div>' +
-        '<input type="hidden" name="hasClasses" value="1">' +
+        '<div class="field"><span>근무 형태 <em>출석 / 격주 / 온라인</em></span>' +
+          segHtml('avail', mode, [{ v: 'all', t: '출석 가능' }, { v: 'biweekly', t: '격주 출석' }, { v: 'online', t: '온라인 관리' }]) + '</div>' +
+        '<div class="field"><span>출석 가능일 <em>요일</em></span><div class="day-chips">' + dayChips + '</div>' +
+          '<div id="availDaysHidden">' + days.map(function (d) { return '<input type="hidden" name="day' + d + '" value="1">'; }).join('') + '</div></div>' +
+        '<label class="field"><span>가능일 메모 <em>선택</em></span><input class="input" name="availMemo" type="text" maxlength="100" value="' + esc(tr && tr.availMemo ? tr.availMemo : '') + '" placeholder="예: 격주 주일만 출석"></label>' +
         '<div class="form-error" id="tfError" hidden></div>' +
         '<div class="modal-actions">' +
           '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
           (tr ? '<button type="button" class="btn ghost" data-action="teacher-del" data-id="' + tr.id + '" style="color:#B25A60">삭제</button>' : '') +
-          '<button type="submit" class="btn primary">저장</button>' +
+          '<button type="submit" class="btn primary">' + svgIco('save') + ' 저장</button>' +
         '</div>' +
       '</form>'
     );
@@ -6651,30 +7372,41 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!name) { fail('이름을 입력해 주세요.'); return; }
     var phone = String(fd.get('phone') || '').trim() || phoneFor(name);
     var classId = editState ? editState.classId : null;
+    var role = String(fd.get('role') || 'teacher') === 'admin' ? 'admin' : 'teacher';
 
-    // v1.7 — 생일 (월·일만) · 둘 다 비우면 생일 없음
     var bmo = String(fd.get('bmonth') || '').replace(/\D/g, '');
     var bda = String(fd.get('bday') || '').replace(/\D/g, '');
     var bmd = (bmo && bda) ? normBirthMD(bmo + '-' + bda) : '';
     if ((bmo || bda) && !bmd) { fail('생일을 월과 일 모두 골라 주세요 (예: 3월 14일).'); return; }
 
     var tr = editState && editState.id ? teacherById(editState.id) : null;
-    var list = null;
-    if (fd.get('hasClasses')) {
-      list = data.classes.filter(function (c) { return !!fd.get('cls_' + c.id); }).map(function (c) { return c.id; });
+    var list = role === 'admin' ? [] : data.classes.filter(function (c) { return !!fd.get('cls_' + c.id); }).map(function (c) { return c.id; });
+    var mode = String(fd.get('avail') || 'all');
+    var days = [];
+    for (var i = 0; i < 7; i++) if (fd.get('day' + i)) days.push(i);
+    var memo = String(fd.get('availMemo') || '').trim().slice(0, 100);
+
+    function applyExtra(x) {
+      if (role === 'admin') { x.role = 'admin'; x.classIds = []; if (!x.title) x.title = '임원 · 교역자'; }
+      else { delete x.role; delete x.title; x.classIds = list; }
+      if (bmd) x.birthday = bmd; else delete x.birthday;
+      if (mode !== 'all') x.avail = mode; else delete x.avail;
+      if (days.length) x.availDays = days; else delete x.availDays;
+      if (memo) x.availMemo = memo; else delete x.availMemo;
     }
     if (tr) {
       tr.name = name.slice(0, 20);
       tr.phone = phone;
-      if (list) tr.classIds = list;
-      if (bmd) tr.birthday = bmd; else delete tr.birthday;
-      toast(tr.name + ' 선생님을 ' + ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') : '미배정') + '으로 저장했어요');
+      if (role === 'admin') tr.classIds = []; else if (!fd.get('role')) tr.classIds = list;
+      else tr.classIds = list;
+      applyExtra(tr);
+      toast(tr.name + ' 선생님을 ' + (role === 'admin' ? '임원 · 교역자로 ' : ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') + '으로 ' : '미배정으로 ')) + '저장했어요');
     } else {
       var id = 't' + Date.now().toString(36);
-      var nt = { id: id, name: name.slice(0, 20), phone: phone, classIds: list || (classId ? [classId] : []) };
-      if (bmd) nt.birthday = bmd;
+      var nt = { id: id, name: name.slice(0, 20), phone: phone, classIds: list };
+      applyExtra(nt);
       data.teachers.push(nt);
-      toast(name + ' 선생님을 ' + (list && list.length ? className(list[0]) + '에 ' : '') + '추가했어요');
+      toast(name + ' 선생님을 ' + (role === 'admin' ? '임원 · 교역자로 ' : (list.length ? className(list[0]) + '에 ' : '미배정으로 ')) + '추가했어요');
     }
     save();
     closeModal();
@@ -6738,6 +7470,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
     toast(c.name + ' PIN을 바꿨어요 (' + pin + ')');
   }
 
+  var CLASS_LOGO_LABELS = {
+    faith: '십자가 · 새싹 (믿음)', hope: '무지개 · 별 (소망)', love: '하트 · 새싹 (사랑)', grace: '물방울 · 햇살 (은혜)', newkids: '병아리 · 잎 (새친구)',
+    star: '별', heart: '하트', sun: '해', leaf: '잎', flower: '꽃', drop: '물방울', cross: '십자가', rainbow: '무지개', chick: '병아리', sprout: '새싹', dove: '비둘기'
+  };
+  function classLogoFieldHtml(sel) {
+    var opts = '<option value="">기본(반 색 배지)</option>' + classLogoKeys().map(function (k) {
+      return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(CLASS_LOGO_LABELS[k] || k) + '</option>';
+    }).join('');
+    return '<label class="field"><span>반 로고 <em>Soft 3D 캐릭터 로고</em></span><select class="input" name="logo">' + opts + '</select></label>';
+  }
+
   /* ---------- 반 이름 · 소개 수정 (v0.9 · v1.1 — 관리자) ---------- */
   function openClassForm(classId) {
     if (!sysOnly()) return;
@@ -6751,6 +7494,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<form id="classForm" novalidate>' +
         '<label class="field"><span>반 이름 <em>필수</em></span>' +
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="12" value="' + esc(c.name) + '" placeholder="예: 믿음반"></label>' +
+        classLogoFieldHtml(c.logo || (CLASS_LOGOS[c.id] ? c.id : '')) +
         '<label class="field"><span>반 소개 <em>선택 · 한 줄</em></span>' +
           '<input class="input" name="desc" type="text" autocomplete="off" maxlength="40" value="' + esc(c.desc || '') + '" placeholder="필요할 때만 적어 주세요 (예: 토요일 오전 모임)"></label>' +
         '<div class="field-hint">요즘은 반 소개를 쓰지 않아요 — <b>비워 두면 반 이름 옆에 아무것도 뜨지 않습니다.</b> 나중에 필요하면 여기에만 적으면 로그인 화면 반 카드와 출석 화면 반 이름 옆에 다시 보여요.</div>' +
@@ -6778,6 +7522,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var before = c.name;
     c.name = name.slice(0, 12);
     c.desc = String(fd.get('desc') || '').trim().slice(0, 40);
+    var logo = String(fd.get('logo') || '');
+    if (logo && classLogoOk(logo)) c.logo = logo; else delete c.logo;
     save();
     closeModal();
     render();
@@ -6795,6 +7541,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<form id="classAddForm" novalidate>' +
         '<label class="field"><span>반 이름 <em>필수</em></span>' +
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="12" placeholder="예: 기쁨반"></label>' +
+        classLogoFieldHtml('star') +
         '<label class="field"><span>반 소개 <em>선택 · 한 줄</em></span>' +
           '<input class="input" name="desc" type="text" autocomplete="off" maxlength="40" placeholder="필요할 때만 (비우면 안 보여요)"></label>' +
         '<div class="field-hint">반을 만들면 로그인 카드·출석·통계에 바로 나오고, 모든 선생님 기기에 함께 저장돼요. PIN은 1111로 시작하고 <b>PIN</b>에서 바꿀 수 있어요.</div>' +
@@ -6819,12 +7566,14 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!name) { fail('반 이름을 입력해 주세요.'); return; }
     if (data.classes.some(function (x) { return x.name === name; })) { fail('같은 이름의 반이 이미 있어요.'); return; }
     var pal = CLASS_PALETTE[data.classes.length % CLASS_PALETTE.length];
+    var logo = String(fd.get('logo') || 'star');
+    if (!classLogoOk(logo)) logo = 'star';
     var fresh = {
       id: 'c' + Date.now().toString(36),
       name: name.slice(0, 12),
       desc: String(fd.get('desc') || '').trim().slice(0, 40),
       pin: '1111',
-      color: pal.color, soft: pal.soft, emoji: pal.emoji
+      color: pal.color, soft: pal.soft, emoji: pal.emoji, logo: logo
     };
     // 새친구반은 '기다리는 반'이라 맨 뒤에 두고, 새 반은 그 앞에 넣는다
     var nf = data.classes.map(function (x) { return x.id; }).indexOf(NEW_FRIEND_CLASS);
@@ -7414,16 +8163,520 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
   /* ---------- v2.9 — 초기화 기능 제거 ---------- */
 
+  /* =========================================================
+     v5.0 — 파일/사진 일괄 등록 · 업데이트
+       · 엑셀(.xlsx/.xls/.csv)  : SheetJS 로 읽어 열 자동 매핑
+       · PDF(.pdf)             : PDF.js 로 페이지를 그림으로 → 등록카드 AI 스캔(쪽마다) + 페이지 속 사진 자동 찾기
+       · 사진(JPG/PNG)         : 등록카드 AI 스캔
+       · 기존 명단과 대조 → 신규 추가 / 기존 업데이트(바뀐 필드 표시) → [일괄 저장]
+     시험 모드(?local=1)에서는 사진 인식만 하고 서버 스캔은 보내지 않는다.
+     ========================================================= */
+  var BULK_MAX_FILE = 30 * 1024 * 1024;
+  var XLSX_CDN = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+  var PDFJS_CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+  var PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  var bulkState = { items: [], busy: false, msg: '', kind: '' };
+
+  function bulkModalHtml() {
+    return '<div class="modal-head"><div><h3>' + svgIco('upload') + ' 파일/사진 일괄 등록 · 업데이트</h3>' +
+        '<p>엑셀 · PDF · 등록카드 사진 → 기존 명단과 대조 → [일괄 저장]</p></div>' +
+        '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
+      '<div class="bulk-box"><div class="bb-ic">' + svgIco('upload') + '</div>' +
+        '<p><b>파일을 고르면 자동으로 읽어요.</b><br>엑셀(.xlsx · .xls · .csv) · PDF(여러 명 + 아이 사진) · 등록카드 사진(JPG·PNG) — 여러 개를 한꺼번에 고를 수 있어요.</p>' +
+        '<label class="photo-btn" for="bulkFileInput" style="display:inline-flex;margin-top:8px">' + svgIco('folder') + ' 파일 고르기</label>' +
+        '<input type="file" id="bulkFileInput" class="photo-input" accept=".xlsx,.xls,.csv,.tsv,.pdf,image/*" multiple aria-label="일괄 등록 파일 선택">' +
+      '</div>' +
+      '<div class="bulk-status" id="bulkStatus"></div>' +
+      '<div class="bulk-list" id="bulkPreview"></div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost" data-action="modal-close">닫기</button>' +
+        '<button type="button" class="btn primary" data-action="bulk-save" id="bulkSaveBtn">' + svgIco('save') + ' 일괄 저장</button>' +
+      '</div>';
+  }
+  function openBulkUpload() {
+    if (!adminOnly()) return;
+    bulkState = { items: [], busy: false, msg: '', kind: '' };
+    openModal(bulkModalHtml());
+    bulkPaint();
+  }
+  function bulkSetMsg(m, kind) { bulkState.msg = m || ''; bulkState.kind = kind || ''; bulkPaint(); }
+  function bulkPaint() {
+    var st = document.getElementById('bulkStatus');
+    if (st) { st.textContent = bulkState.msg || ''; st.className = 'bulk-status' + (bulkState.kind ? ' ' + bulkState.kind : ''); }
+    var box = document.getElementById('bulkPreview');
+    if (!box) return;
+    if (!bulkState.items.length) {
+      box.innerHTML = '<div class="bulk-empty">' + (bulkState.busy ? '파일을 읽고 있어요…' : '파일을 고르면 여기에 신규 / 업데이트 결과가 보여요.') + '</div>';
+    } else {
+      box.innerHTML = bulkState.items.map(bulkItemHtml).join('');
+    }
+    var sb = document.getElementById('bulkSaveBtn');
+    if (sb) {
+      var n = bulkState.items.filter(function (it) { return it.include; }).length;
+      sb.disabled = !n || bulkState.busy;
+      sb.innerHTML = svgIco('save') + ' 일괄 저장' + (n ? ' (' + n + '명)' : '');
+    }
+  }
+  function bulkItemHtml(it, i) {
+    var ex = it.matchId ? childById(it.matchId) : null;
+    var diffs = ex ? bulkDiff(it, ex) : [];
+    var tag = !ex ? '<span class="bi-tag add">신규 추가</span>'
+      : diffs.length ? '<span class="bi-tag upd">기존 업데이트</span>' : '<span class="bi-tag same">변경 없음</span>';
+    var subParts = [];
+    if (it.birth) subParts.push(it.birth);
+    if (it.guardianName) subParts.push(it.guardianName + (it.guardianRel ? ' ' + it.guardianRel : ''));
+    if (it.guardian) subParts.push(it.guardian);
+    if (it.source) subParts.push(it.source);
+    var diffHtml = diffs.map(function (d) {
+      return esc(d.label) + ' <b>' + esc(d.from || '—') + ' → ' + esc(d.to) + '</b>';
+    }).join('<br>');
+    var classOpts = data.classes.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === it.classId ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('');
+    return '<div class="bulk-item">' +
+      '<div class="bi-top">' +
+        '<input type="checkbox" data-bulk-check="' + i + '"' + (it.include ? ' checked' : '') + ' aria-label="' + esc(it.name || '이름 없음') + ' 포함">' +
+        (it.photo ? '<img class="bi-photo" src="' + esc(it.photo) + '" alt="아이 사진">' : '') +
+        '<span class="bi-nm">' + esc(it.name || '(이름 없음)') +
+          (ex ? ' <small style="font-weight:700;color:var(--muted)">→ 기존 ' + esc(ex.name) + '</small>' : '') + '</span>' + tag +
+      '</div>' +
+      '<div class="bi-sub">' + esc(subParts.join(' · ')) + '</div>' +
+      (diffHtml ? '<div class="bi-diff">' + diffHtml + '</div>' : '') +
+      '<div class="bi-class"><span style="font-size:11px;font-weight:800;color:var(--muted)">반</span>' +
+        '<select data-bulk-class="' + i + '" aria-label="' + esc(it.name || '아이') + ' 반">' + classOpts + '</select></div>' +
+    '</div>';
+  }
+  function bulkDiff(it, ex) {
+    var out = [];
+    if (it.name && it.name !== ex.name) out.push({ label: '이름', from: ex.name, to: it.name });
+    if (it.birth && it.birth !== ex.birth) out.push({ label: '생년월일', from: ex.birth, to: it.birth });
+    if (it.classId && it.classId !== ex.classId) out.push({ label: '반', from: className(ex.classId), to: className(it.classId) });
+    if (it.guardianName && it.guardianName !== (ex.guardianName || '')) out.push({ label: '보호자', from: ex.guardianName || '', to: it.guardianName });
+    if (it.guardianRel && it.guardianRel !== (ex.guardianRel || '')) out.push({ label: '관계', from: ex.guardianRel || '', to: it.guardianRel });
+    if (it.guardian && it.guardian !== '연락처 미입력' && it.guardian !== (ex.guardian || '')) out.push({ label: '연락처', from: (ex.guardian && ex.guardian !== '연락처 미입력') ? ex.guardian : '', to: it.guardian });
+    if (it.note && it.note !== (ex.note || '')) out.push({ label: '메모', from: ex.note || '', to: it.note });
+    if (it.traits && it.traits !== (ex.traits || '')) out.push({ label: '유의사항', from: ex.traits || '', to: it.traits });
+    if (it.enrolled && it.enrolled !== (ex.enrolled || '')) out.push({ label: '첫 출석', from: ex.enrolled || '', to: it.enrolled });
+    if (it.photo && it.photo !== (ex.photo || '')) out.push({ label: '사진', from: '', to: '새 사진 적용' });
+    return out;
+  }
+  function bulkNormHeader(h) { return String(h == null ? '' : h).toLowerCase().replace(/[\s_\-()\/.:]/g, ''); }
+  var BULK_COL_MAP = [
+    ['name', ['이름', '성명', '아동명', '원아명', '아이이름', 'name', 'childname']],
+    ['birth', ['생년월일', '생일', 'birth', 'birthdate', '생년']],
+    ['className', ['반', '반이름', '배정반', 'class', 'classname']],
+    ['guardianName', ['보호자', '보호자명', '보호자이름', '학부모', '학부모이름', '부모명', '부모이름', 'guardianname', 'parentname']],
+    ['guardianRel', ['관계', '보호자관계', 'relation', 'relationship']],
+    ['guardian', ['연락처', '전화', '전화번호', '휴대폰', '휴대전화', '보호자연락처', 'phone', 'tel', 'mobile', 'guardianphone']],
+    ['note', ['메모', '비고', 'note', 'memo', 'remarks']],
+    ['traits', ['유의사항', '특징', '알레르기', 'traits', 'allergy']],
+    ['enrolled', ['첫출석', '첫출석한날', '등록일', '첫방문', '첫방문일', '처음출석한날', 'enrolled', 'firstvisit']]
+  ];
+  function bulkMatchHeader(h) {
+    var s = bulkNormHeader(h);
+    if (!s) return '';
+    for (var i = 0; i < BULK_COL_MAP.length; i++) {
+      var f = BULK_COL_MAP[i][0], list = BULK_COL_MAP[i][1];
+      for (var j = 0; j < list.length; j++) if (s === bulkNormHeader(list[j]) || s.indexOf(bulkNormHeader(list[j])) >= 0) return f;
+    }
+    return '';
+  }
+  function bulkDateISO(v) {
+    if (v == null || v === '') return '';
+    if (Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime())) return iso(v);
+    if (typeof v === 'number' && v > 20000 && v < 60000) {
+      var d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
+      return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    }
+    var s = String(v).trim();
+    var m = s.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+    if (m) {
+      var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) return y + '-' + pad2(mo) + '-' + pad2(da);
+    }
+    m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    return '';
+  }
+  function bulkClassId(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    var bare = s.replace(/\s+/g, '').replace(/반$/, '');
+    for (var i = 0; i < data.classes.length; i++) {
+      var c = data.classes[i];
+      var cn = String(c.name || '').replace(/\s+/g, '');
+      if (cn === s.replace(/\s+/g, '') || cn.replace(/반$/, '') === bare) return c.id;
+    }
+    return '';
+  }
+  function bulkNormRel(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    if (/엄마|어머니|모|mom|mother/i.test(s)) return '엄마';
+    if (/아빠|아버지|부|dad|father/i.test(s)) return '아빠';
+    return '기타';
+  }
+  function bulkFindMatch(cand) {
+    if (cand.name) {
+      for (var i = 0; i < data.children.length; i++) if (data.children[i].name === cand.name) return data.children[i];
+    }
+    if (cand.birth) {
+      for (var j = 0; j < data.children.length; j++) if (data.children[j].birth === cand.birth && (!cand.name || data.children[j].name === cand.name)) return data.children[j];
+    }
+    return null;
+  }
+  function bulkAddCand(raw) {
+    var name = String(raw.name == null ? '' : raw.name).trim().slice(0, 20);
+    var birth = bulkDateISO(raw.birth);
+    if (!name && !birth) return;
+    var cid = raw.classId || bulkClassId(raw.className);
+    var cand = {
+      name: name, birth: birth,
+      guardianName: String(raw.guardianName == null ? '' : raw.guardianName).trim().slice(0, 20),
+      guardianRel: bulkNormRel(raw.guardianRel),
+      guardian: String(raw.guardian == null ? '' : raw.guardian).trim().slice(0, 24),
+      note: String(raw.note == null ? '' : raw.note).trim().slice(0, 200),
+      traits: String(raw.traits == null ? '' : raw.traits).trim().slice(0, 160),
+      enrolled: bulkDateISO(raw.enrolled),
+      photo: raw.photo || '',
+      source: raw.source || '',
+      classId: cid, matchId: null, include: true
+    };
+    var ex = bulkFindMatch(cand);
+    if (ex) { cand.matchId = ex.id; if (!cand.classId) cand.classId = ex.classId; }
+    if (!cand.classId) cand.classId = data.classes[0] ? data.classes[0].id : NEW_FRIEND_CLASS;
+    bulkState.items.push(cand);
+  }
+  function bulkRowsToCandidates(rows, srcName) {
+    var hdrIdx = -1, cols = null;
+    for (var i = 0; i < Math.min(rows.length, 6); i++) {
+      var row = rows[i] || [];
+      var map = {}, cnt = 0;
+      for (var c = 0; c < row.length; c++) {
+        var f = bulkMatchHeader(row[c]);
+        if (f && !map[f]) { map[f] = c; cnt++; }
+      }
+      if (cnt && (map.name != null || map.birth != null)) { hdrIdx = i; cols = map; break; }
+    }
+    if (hdrIdx < 0) return 0;
+    var n = 0;
+    for (var r = hdrIdx + 1; r < rows.length; r++) {
+      var rr = rows[r] || [];
+      function cell(f) { return (cols[f] != null) ? rr[cols[f]] : ''; }
+      if (!String(cell('name') || '').trim() && !cell('birth')) continue;
+      bulkAddCand({
+        name: cell('name'), birth: cell('birth'), className: cell('className'),
+        guardianName: cell('guardianName'), guardianRel: cell('guardianRel'), guardian: cell('guardian'),
+        note: cell('note'), traits: cell('traits'), enrolled: cell('enrolled'), source: srcName + ' ' + (r + 1) + '행'
+      });
+      n++;
+    }
+    return n;
+  }
+  function parseCSVText(text) {
+    var t = String(text || '').replace(/^\uFEFF/, '');
+    var sep = (t.split('\t').length > t.split(',').length) ? '\t' : ',';
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) {
+        if (ch === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+      else if (ch === '\r') { /* skip */ }
+      else cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function loadScriptOnce(src, globalName) {
+    return new Promise(function (resolve, reject) {
+      if (window[globalName]) { resolve(); return; }
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.onload = function () { if (window[globalName]) resolve(); else reject(new Error('라이브러리를 불러오지 못했어요.')); };
+      sc.onerror = function () { reject(new Error('라이브러리를 불러오지 못했어요 — 인터넷 연결을 확인해 주세요.')); };
+      document.head.appendChild(sc);
+    });
+  }
+  function readFileText(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader(); r.onload = function () { resolve(String(r.result || '')); }; r.onerror = function () { reject(new Error('파일을 읽지 못했어요.')); }; r.readAsText(file);
+    });
+  }
+  function readFileBuffer(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader(); r.onload = function () { resolve(r.result); }; r.onerror = function () { reject(new Error('파일을 읽지 못했어요.')); }; r.readAsArrayBuffer(file);
+    });
+  }
+  function bulkScanImage(image) {
+    if (LOCAL_ONLY) return Promise.resolve({ ok: false, error: '시험 모드(?local=1)에서는 서버 스캔을 보내지 않아요.' });
+    return fetch(scanEndpoint(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+      body: JSON.stringify({ imageBase64: image.dataUrl, mimeType: image.mimeType })
+    }).then(function (res) { return res.json().catch(function () { return null; }); })
+      .then(function (obj) { return obj || { ok: false, error: '사진을 읽지 못했어요.' }; })
+      .catch(function () { return { ok: false, error: '인터넷 연결을 확인해 주세요.' }; });
+  }
+  function canvasToBulkJpeg(cv) {
+    var w = cv.width, h = cv.height, side = Math.max(w, h);
+    var scale = Math.min(1, 1280 / side);
+    var out = document.createElement('canvas');
+    out.width = Math.max(1, Math.round(w * scale)); out.height = Math.max(1, Math.round(h * scale));
+    var cx = out.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, out.width, out.height);
+    cx.drawImage(cv, 0, 0, out.width, out.height);
+    var tries = [[0.85], [0.7], [0.55]];
+    var best = '';
+    for (var i = 0; i < tries.length; i++) {
+      var url = out.toDataURL('image/jpeg', tries[i][0]);
+      best = url;
+      if (url.length <= CARD_TARGET_CHARS) break;
+    }
+    return { dataUrl: best, mimeType: 'image/jpeg' };
+  }
+  // PDF 페이지 그림에서 사진 영역 찾기 — 글자 줄이 아닌 '꽉 찬 사각형' 덩어리
+  function detectPhotoBox(cv) {
+    var W = cv.width, H = cv.height;
+    var ctx = cv.getContext('2d');
+    var step = Math.max(1, Math.floor(Math.max(W, H) / 140));
+    var gw = Math.floor(W / step), gh = Math.floor(H / step);
+    if (gw < 8 || gh < 8) return null;
+    var pix;
+    try { pix = ctx.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+    var mask = new Uint8Array(gw * gh);
+    for (var gy = 0; gy < gh; gy++) {
+      for (var gx = 0; gx < gw; gx++) {
+        var x = Math.min(W - 1, gx * step + (step >> 1)), y = Math.min(H - 1, gy * step + (step >> 1));
+        var k = (y * W + x) * 4, r = pix[k], g = pix[k + 1], b = pix[k + 2];
+        if (Math.min(r, g, b) < 232 || (Math.max(r, g, b) - Math.min(r, g, b)) > 28) mask[gy * gw + gx] = 1;
+      }
+    }
+    var seen = new Uint8Array(gw * gh), best = null;
+    var minArea = gw * gh * 0.02;
+    for (var sy = 0; sy < gh; sy++) {
+      for (var sx = 0; sx < gw; sx++) {
+        var idx = sy * gw + sx;
+        if (!mask[idx] || seen[idx]) continue;
+        var q = [idx], qi = 0, cnt = 0, x0 = sx, x1 = sx, y0 = sy, y1 = sy;
+        seen[idx] = 1;
+        while (qi < q.length) {
+          var cur = q[qi++], cy = Math.floor(cur / gw), cx = cur % gw;
+          cnt++;
+          if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy;
+          var nb = [cur - 1, cur + 1, cur - gw, cur + gw];
+          for (var ni = 0; ni < 4; ni++) {
+            var nidx = nb[ni];
+            if (nidx < 0 || nidx >= gw * gh) continue;
+            if (ni === 0 && cx === 0) continue;
+            if (ni === 1 && cx === gw - 1) continue;
+            if (!mask[nidx] || seen[nidx]) continue;
+            var ny = Math.floor(nidx / gw), nx = nidx % gw;
+            if (Math.abs(nx - cx) + Math.abs(ny - cy) !== 1) continue;
+            seen[nidx] = 1; q.push(nidx);
+          }
+        }
+        if (cnt < minArea) continue;
+        var bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        var fill = cnt / (bw * bh);
+        var aspect = bw / bh;
+        if (fill < 0.55) continue;
+        if (aspect < 0.6 || aspect > 1.67) continue;
+        if (bw < gw * 0.14 || bh < gh * 0.14) continue;
+        if (!best || cnt > best.cnt) best = { cnt: cnt, x0: x0, x1: x1, y0: y0, y1: y1 };
+      }
+    }
+    if (!best) return null;
+    return { x: best.x0 * step, y: best.y0 * step, w: (best.x1 - best.x0 + 1) * step, h: (best.y1 - best.y0 + 1) * step };
+  }
+  function cropPhotoToDataUrl(cv, box) {
+    try {
+      var side = Math.min(box.w, box.h);
+      var sx = box.x + (box.w - side) / 2, sy = box.y + (box.h - side) / 2;
+      var out = document.createElement('canvas');
+      out.width = 160; out.height = 160;
+      var cx = out.getContext('2d');
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, 160, 160);
+      cx.drawImage(cv, sx, sy, side, side, 0, 0, 160, 160);
+      var url = out.toDataURL('image/jpeg', 0.78);
+      return isDataImage(url) ? url : '';
+    } catch (e) { return ''; }
+  }
+  function bulkProcessPdf(file, log) {
+    var fname = file.name || '문서.pdf';
+    return loadScriptOnce(PDFJS_CDN, 'pdfjsLib').then(function () {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      return readFileBuffer(file);
+    }).then(function (buf) {
+      return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+    }).then(function (pdf) {
+      var chain = Promise.resolve();
+      var pages = pdf.numPages, found = 0, photoN = 0;
+      for (var p = 1; p <= pages; p++) {
+        (function (pageNo) {
+          chain = chain.then(function () { return pdf.getPage(pageNo); }).then(function (page) {
+            var vp1 = page.getViewport({ scale: 1 });
+            var scale = Math.min(2.2, 1280 / Math.max(vp1.width, vp1.height));
+            var vp = page.getViewport({ scale: scale });
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            var cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+            return page.render({ canvasContext: cx, viewport: vp }).promise.then(function () { return cv; });
+          }).then(function (cv) {
+            var box = detectPhotoBox(cv);
+            var photoUrl = box ? cropPhotoToDataUrl(cv, box) : '';
+            if (photoUrl) photoN++;
+            if (LOCAL_ONLY) {
+              log.push(fname + ' ' + pageNo + '쪽 · 시험 모드: 서버 스캔 생략' + (photoUrl ? ' (사진 감지)' : ''));
+              return;
+            }
+            return bulkScanImage(canvasToBulkJpeg(cv)).then(function (res) {
+              if (!res || !res.ok) { log.push(fname + ' ' + pageNo + '쪽 · ' + ((res && res.error) || '읽지 못함')); return; }
+              var d = res.data || {};
+              bulkAddCand({
+                name: d.name, birth: d.birthDate, guardianName: d.guardianName, guardianRel: d.guardianRel,
+                guardian: d.parentPhone, note: d.notes, enrolled: d.firstVisitDate, traits: cardWarningPart(d.notes),
+                photo: photoUrl, source: fname + ' ' + pageNo + '쪽'
+              });
+              found++;
+            });
+          });
+        })(p);
+      }
+      return chain.then(function () { log.push(fname + ' · ' + pages + '쪽' + (LOCAL_ONLY ? ' (사진 ' + photoN + '개 감지)' : ' · ' + found + '명 추출')); });
+    });
+  }
+  function bulkProcessFile(file, log) {
+    var fname = file.name || '';
+    var ext = (fname.split('.').pop() || '').toLowerCase();
+    if (file.size && file.size > BULK_MAX_FILE) { log.push(fname + ' · 30MB가 넘어 건너뜀'); return Promise.resolve(); }
+    if (ext === 'csv' || ext === 'tsv') {
+      return readFileText(file).then(function (txt) {
+        var rows = parseCSVText(txt);
+        var n = bulkRowsToCandidates(rows, fname);
+        log.push(fname + ' · ' + n + '개 항목');
+      });
+    }
+    if (ext === 'xlsx' || ext === 'xls') {
+      return loadScriptOnce(XLSX_CDN, 'XLSX').then(function () { return readFileBuffer(file); }).then(function (buf) {
+        var wb = window.XLSX.read(new Uint8Array(buf), { type: 'array', cellDates: true });
+        var rows = [];
+        (wb.SheetNames || []).forEach(function (sn) {
+          var ws = wb.Sheets[sn];
+          var r = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+          if (rows.length && r.length) rows.push([]);
+          rows = rows.concat(r);
+        });
+        var n = bulkRowsToCandidates(rows, fname);
+        log.push(fname + ' · ' + n + '개 항목');
+      });
+    }
+    if (ext === 'pdf') return bulkProcessPdf(file, log);
+    if (String(file.type || '').indexOf('image/') === 0) {
+      if (LOCAL_ONLY) { log.push(fname + ' · 시험 모드: 서버 스캔 생략'); return Promise.resolve(); }
+      return new Promise(function (resolve) {
+        shrinkForScan(file, function (err, image) {
+          if (err) { log.push(fname + ' · ' + err); resolve(); return; }
+          bulkScanImage(image).then(function (res) {
+            if (!res || !res.ok) { log.push(fname + ' · ' + ((res && res.error) || '읽지 못함')); resolve(); return; }
+            var d = res.data || {};
+            bulkAddCand({ name: d.name, birth: d.birthDate, guardianName: d.guardianName, guardianRel: d.guardianRel, guardian: d.parentPhone, note: d.notes, enrolled: d.firstVisitDate, traits: cardWarningPart(d.notes), source: fname });
+            log.push(fname + ' · 1명 추출');
+            resolve();
+          });
+        });
+      });
+    }
+    log.push(fname + ' · 지원하지 않는 형식이에요');
+    return Promise.resolve();
+  }
+  function handleBulkFiles(input) {
+    var files = Array.prototype.slice.call((input && input.files) || []);
+    try { input.value = ''; } catch (e) {}
+    if (!files.length) return;
+    if (!adminOnly()) return;
+    bulkState.busy = true; bulkState.items = [];
+    bulkSetMsg('파일을 읽고 있어요… (' + files.length + '개)');
+    var log = [];
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () { return bulkProcessFile(file, log); }).catch(function (e) {
+        log.push((file.name || '파일') + ' · ' + ((e && e.message) || e));
+      });
+    });
+    chain.then(function () {
+      bulkState.busy = false;
+      var addN = 0, updN = 0;
+      bulkState.items.forEach(function (it) {
+        var ex = it.matchId ? childById(it.matchId) : null;
+        if (!ex) addN++;
+        else if (bulkDiff(it, ex).length) updN++;
+      });
+      bulkSetMsg((log.length ? log.join(' / ') + ' · ' : '') + '읽은 항목 ' + bulkState.items.length + '개 (신규 ' + addN + ' · 업데이트 ' + updN + ') — 확인 후 [일괄 저장]을 눌러 주세요.', 'ok');
+    });
+  }
+  function bulkSave() {
+    if (!adminOnly()) return;
+    if (bulkState.busy) { toast('아직 파일을 읽는 중이에요.'); return; }
+    var sel = bulkState.items.filter(function (it) { return it.include && (it.name || it.birth); });
+    if (!sel.length) { toast('저장할 항목이 없어요. 파일을 고르거나 체크해 주세요.'); return; }
+    var added = 0, updated = 0;
+    sel.forEach(function (it) {
+      var ex = it.matchId ? childById(it.matchId) : null;
+      var classId = (it.classId && classById(it.classId)) ? it.classId : (ex ? ex.classId : (data.classes[0] ? data.classes[0].id : NEW_FRIEND_CLASS));
+      if (ex) {
+        if (it.name) ex.name = it.name;
+        if (it.birth) ex.birth = it.birth;
+        if (classId && ex.classId !== classId) ex.classId = classId;
+        if (it.guardianName) ex.guardianName = it.guardianName;
+        if (it.guardianRel) ex.guardianRel = it.guardianRel;
+        if (it.guardian && it.guardian !== '연락처 미입력') ex.guardian = it.guardian;
+        if (it.note) ex.note = it.note;
+        if (it.traits) ex.traits = it.traits;
+        if (it.enrolled) ex.enrolled = it.enrolled;
+        if (it.photo) ex.photo = it.photo;
+        updated++;
+      } else {
+        var nt = {
+          id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+          name: (it.name || '이름 없음').slice(0, 20),
+          birth: it.birth || '',
+          classId: classId,
+          guardianName: it.guardianName || '',
+          guardianRel: it.guardianRel || '',
+          guardian: it.guardian || '연락처 미입력',
+          note: it.note || '',
+          traits: it.traits || '',
+          status: 'normal',
+          enrolled: it.enrolled || ''
+        };
+        if (it.photo) nt.photo = it.photo;
+        data.children.push(nt);
+        added++;
+      }
+    });
+    save();
+    closeModal();
+    render();
+    toast('일괄 저장 완료 · 신규 ' + added + '명 · 업데이트 ' + updated + '명');
+  }
+
   /* ---------- 모달 / 토스트 ---------- */
+  var modalLocked = true;   // v5.0 — 바깥 클릭·ESC 로 닫히지 않는다 ([취소]/[닫기] 버튼으로만)
   function openModal(inner) {
     var root = document.getElementById('modalRoot');
     root.innerHTML = '<div class="modal-backdrop" data-action="backdrop"><div class="modal" role="dialog" aria-modal="true">' + inner + '</div></div>';
     document.body.style.overflow = 'hidden';
+    modalLocked = true;
   }
   function closeModal() {
     var root = document.getElementById('modalRoot');
     if (root) root.innerHTML = '';
     document.body.style.overflow = '';
+    modalLocked = false;
     confirmCb = null;
     draft = null;
     editState = null;
@@ -7473,7 +8726,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var a = el.getAttribute('data-action');
 
     if (a === 'backdrop') {
-      if (e.target === el) closeModal();
+      // v5.0 — 관리/설정/편집 모달은 바깥을 실수로 눌러도 닫히지 않는다
+      if (e.target === el && !modalLocked) closeModal();
       return;
     }
 
@@ -7996,6 +9250,139 @@ body.dnd-on .drag-handle{cursor:grabbing}
         tcalClearAbsence(el.getAttribute('data-teacher'));
         break;
 
+      /* ---- v5.0 — 연간계획표 · 일괄등록 · 장기결석 · 가능일 · 상태 ---- */
+      case 'plan-open':
+        openPlan();
+        break;
+
+      case 'bulk-open':
+        openBulkUpload();
+        break;
+
+      case 'bulk-save':
+        bulkSave();
+        break;
+
+      case 'att-tab':
+        ui.attTab = (el.getAttribute('data-tab') === 'long') ? 'long' : 'list';
+        ui.memoOpen = null;
+        render();
+        break;
+
+      case 'set-date': {
+        var sd = el.getAttribute('data-date');
+        if (!sd) break;
+        ui.date = sd;
+        ui.attTab = 'list';
+        ui.memoOpen = null;
+        resetSel();
+        if (isSysView(ui.view) || ui.view === 'roster' || ui.view === 'admin' || ui.view === 'birthdays') {
+          if (session && session.sys) { session.sys = false; saveSession(); ui.cls = 'all'; }
+          ui.view = 'attendance';
+        }
+        render();
+        break;
+      }
+
+      case 'status-open':
+        openStatusModal(el.getAttribute('data-child'));
+        break;
+
+      case 'self-teacher-open':
+        openSelfTeacher();
+        break;
+
+      case 'self-teacher-edit': {
+        var ste = teacherById(el.getAttribute('data-teacher'));
+        if (ste && selfTeacherAllowed(ste.id)) openModal(selfTeacherFormHtml(ste));
+        break;
+      }
+
+      case 'tcal-avail':
+        openAvailForm(el.getAttribute('data-teacher'));
+        break;
+
+      case 'avail-mode': {
+        var afm = el.closest ? el.closest('form') : null;
+        if (!afm) break;
+        var amv = el.getAttribute('data-mode') || 'all';
+        var amHid = afm.querySelector('input[name="avail"]');
+        if (amHid) amHid.value = amv;
+        var amp = el.parentNode.querySelectorAll('[data-action="avail-mode"]');
+        for (var api = 0; api < amp.length; api++) amp[api].classList.toggle('on', amp[api] === el);
+        break;
+      }
+
+      case 'avail-day': {
+        var afd = el.closest ? el.closest('form') : null;
+        if (!afd) break;
+        var onNow = el.classList.toggle('on');
+        var dbox = afd.querySelector('#availDaysHidden');
+        if (dbox) {
+          dbox.innerHTML = '';
+          var onChips = afd.querySelectorAll('.day-chip.on');
+          for (var dci = 0; dci < onChips.length; dci++) {
+            var inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = 'day' + onChips[dci].getAttribute('data-day');
+            inp.value = '1';
+            dbox.appendChild(inp);
+          }
+        }
+        break;
+      }
+
+      case 'seg-pick': {
+        var fsp = el.closest ? el.closest('form') : null;
+        if (!fsp) break;
+        var snm = el.getAttribute('data-name');
+        var sval = el.getAttribute('data-val');
+        var shid = fsp.querySelector('input[name="' + snm + '"]');
+        if (shid) shid.value = sval;
+        var sps = el.parentNode.querySelectorAll('.seg-pill');
+        for (var spi = 0; spi < sps.length; spi++) sps[spi].classList.toggle('on', sps[spi] === el);
+        if (snm === 'role') {
+          var tcb = fsp.querySelector('#teacherClassBox');
+          var trh = fsp.querySelector('#teacherRoleHint');
+          if (tcb) tcb.hidden = (sval === 'admin');
+          if (trh) trh.hidden = (sval !== 'admin');
+        }
+        break;
+      }
+
+      case 'status-mode': {
+        var sfm = el.closest ? el.closest('form') : null;
+        if (!sfm) break;
+        var smv = el.getAttribute('data-mode') || 'normal';
+        var smHid = sfm.querySelector('input[name="status"]');
+        if (smHid) smHid.value = smv;
+        var smp = el.parentNode.querySelectorAll('.seg-pill');
+        for (var smi = 0; smi < smp.length; smi++) smp[smi].classList.toggle('on', smp[smi] === el);
+        break;
+      }
+
+      case 'sel-status-open':
+        if (!adminOnly()) break;
+        if (!selCount()) { toast('상태를 바꿀 아이를 먼저 체크해 주세요.'); break; }
+        ui.mgStatusOpen = !ui.mgStatusOpen;
+        ui.mgMoveOpen = false;
+        paintMvPanel('child');
+        paintMvPanel('status');
+        break;
+
+      case 'sel-status-close':
+        ui.mgStatusOpen = false;
+        paintMvPanel('status');
+        break;
+
+      case 'sel-status':
+        bulkSetChildStatus(el.getAttribute('data-status'));
+        break;
+
+      case 'event-del':
+        deleteEvent(el.getAttribute('data-id'));
+        break;
+
       case 'modal-close':
         closeModal();
         break;
@@ -8024,6 +9411,20 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
     if (el.id === 'backupInput') {
       handleBackupFile(el);
+      return;
+    }
+    if (el.id === 'bulkFileInput') {
+      handleBulkFiles(el);
+      return;
+    }
+    if (el.getAttribute && el.getAttribute('data-bulk-check') != null) {
+      var bci = Number(el.getAttribute('data-bulk-check'));
+      if (bulkState.items[bci]) { bulkState.items[bci].include = !!el.checked; bulkPaint(); }
+      return;
+    }
+    if (el.getAttribute && el.getAttribute('data-bulk-class') != null) {
+      var bcj = Number(el.getAttribute('data-bulk-class'));
+      if (bulkState.items[bcj]) { bulkState.items[bcj].classId = el.value; bulkPaint(); }
       return;
     }
     if (el.name === 'birth' || el.name === 'graduation') {
@@ -8112,6 +9513,18 @@ body.dnd-on .drag-handle{cursor:grabbing}
     } else if (e.target.id === 'absenceForm') {
       e.preventDefault();
       submitAbsence(e.target);
+    } else if (e.target.id === 'availForm') {
+      e.preventDefault();
+      submitAvailForm(e.target);
+    } else if (e.target.id === 'statusForm') {
+      e.preventDefault();
+      submitStatusForm(e.target);
+    } else if (e.target.id === 'selfTeacherForm') {
+      e.preventDefault();
+      submitSelfTeacherForm(e.target);
+    } else if (e.target.id === 'eventAddForm') {
+      e.preventDefault();
+      submitEventAdd(e.target);
     }
   });
 
@@ -8133,6 +9546,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (e.key === 'Enter') { e.preventDefault(); pinSubmit(); return; }
     }
     if (e.key === 'Escape' && document.getElementById('modalRoot').innerHTML) {
+      if (modalLocked) return;   // v5.0 — [취소]/[닫기]로만 닫기
       pinState = null;
       closeModal();
     }
@@ -8207,6 +9621,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
       // v1.6 — 앱 기본 설정도 meta 한 줄로 함께 간다
       settings: d.settings || normSettings(null)
     };
+    // v5.0 — 성경학교 · 특별행사 출석일 (서버 meta 에 없을 때는 빈 배열을 새로 올리지 않는다)
+    var evs = normEvents(d.events);
+    if (evs.length || (sync.base.meta && sync.base.meta.indexOf('"events"') >= 0)) out.meta.events = evs;
     out.classes = d.classes || [];
     out.teachers = d.teachers || [];
     out.children = d.children || [];
@@ -8261,6 +9678,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (typeof value.className === 'string') data.className = value.className;
       if (typeof value.classPinEnabled === 'boolean') data.classPinEnabled = value.classPinEnabled;
       if (value.settings) data.settings = normSettings(value.settings);
+      if (Array.isArray(value.events)) data.events = normEvents(value.events);
       return true;
     }
     if (key === 'classes') {
@@ -8271,6 +9689,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (typeof c.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(c.color)) x.color = c.color;
         if (typeof c.soft === 'string' && /^#[0-9A-Fa-f]{6}$/.test(c.soft)) x.soft = c.soft;
         if (typeof c.emoji === 'string' && c.emoji) x.emoji = c.emoji.slice(0, 4);
+        if (typeof c.logo === 'string' && c.logo) x.logo = c.logo.slice(0, 20);
         return x;
       }));
       return true;
@@ -8504,7 +9923,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return normalizeData({
       version: DATA_VERSION, classes: [], admins: [], teachers: [], children: [],
       attendance: {}, prayers: {}, soonboki: {}, teacherPrayers: {}, teacherAbsence: {},
-      classPinEnabled: false
+      classPinEnabled: false, events: []
     });
   }
   function serverHasRoster(rows) {

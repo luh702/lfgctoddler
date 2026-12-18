@@ -2037,7 +2037,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     mgMoveOpen: false,         // v2.2 — 아이 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
     tMoveOpen: false,          // v2.2 — 선생님 명단에서 [반 이동]을 눌러 '옮길 반' 칩을 펼침
     mgStatusOpen: false,       // v5.0 — 아이 명단에서 [상태 변경] 칩을 펼침
-    attTab: 'list'             // v5.0 — 반 화면 탭: list(출석 명단) | long(장기결석 · 귀국)
+    attTab: 'list',            // v5.0 — 반 화면 탭: list(출석 명단) | long(장기결석 · 귀국)
+    rosterTab: 'kids'          // v5.0 — 임원 [명단] 탭 안: kids(원아 명단) | teachers(선생님 · 임원)
   };
 
   // v2.4 — 선생님 출석·불참 달력 창의 상태 (달력에서 고른 날짜 · 사유 입력 중인 선생님)
@@ -4137,7 +4138,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         item('save', '저장을 눌러야 반영돼요',
           '정보·설정·반 배정을 고치는 창에서는 값을 바꿔도 <b>[저장]을 누르기 전까지 실제 자료에 반영되지 않아요</b>. <b>[취소]·[닫기]</b>로 닫으면 원래대로 남고, 창 바깥을 실수로 눌러도 닫히지 않아요. (주일 현장의 원탭 출석·메모만 바로 저장)') +
         item('users', '임원 · 교역자 입장',
-          'PIN 없이 확인 창에서 <b>[입장하기]</b>를 누르면 전체 반의 출석·기도·생일·통계·명단을 보고 고쳐요. <span class="k">명단</span> 탭에서 아이를 체크해 <b>일괄 반 이동 · 일괄 상태 변경</b>을 하고, <b>+ 신규 등록</b>과 <b>파일 일괄 등록 · 업데이트</b>도 여기서 해요.') +
+          'PIN 없이 확인 창에서 <b>[입장하기]</b>를 누르면 전체 반의 출석·기도·생일·통계·명단을 보고 고쳐요. <span class="k">명단</span> 탭 위 <span class="k">원아 명단 | 선생님 · 임원</span>에서 선생님·임원 전체 명단(반별 · 미배정 · 임원·교역자)을 보고 <b>수정</b>으로 이름 · 전화번호 · 생일 · 가능일(격주/온라인) · 역할 · 반 배정을 PIN 없이 고쳐요. 원아 명단에서는 아이를 체크해 <b>일괄 반 이동 · 일괄 상태 변경</b>을 하고, <b>+ 신규 등록</b>과 <b>파일 일괄 등록 · 업데이트</b>도 여기서 해요. 선생님 <b>삭제</b>는 시스템 관리(PIN)에서만 해요.') +
         item('upload', '파일/사진 일괄 등록 · 업데이트',
           '엑셀(.xlsx/.xls/.csv)의 이름·생년월일·반·보호자(이름/관계/연락처)·메모 열을 자동으로 읽어요. PDF는 페이지를 그림으로 바꿔 등록카드 AI 스캔으로 여러 명을 한 번에 읽고, 페이지 속 <b>아이 사진</b>도 찾아 함께 넣어요. 사진 파일도 스캔해요. 읽은 결과는 기존 명단과 대조해 <b>신규 추가 / 기존 정보 업데이트(바뀐 항목 표시)</b>를 확인한 뒤 <b>[일괄 저장]</b>으로 반영해요.') +
         item('calendar', '선생님 출석·불참 달력 · 가능일',
@@ -6025,7 +6026,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="se-head">' +
           '<span class="se-ico">' + (unlocked ? svgIco('unlock') : svgIco('lock')) + '</span>' +
           '<div class="se-tx"><b>' + (unlocked ? '이 기기는 PIN을 기억하고 있어요' : 'PIN이 필요한 영역이에요') + '</b>' +
-            '<small>원아 삭제 · 선생님 관리 · 반 설정 · 졸업 기준 · 백업 · 설정 PIN 변경</small></div>' +
+            '<small>원아 · 선생님 삭제 · 반 설정 · 졸업 기준 · 백업 · 설정 PIN 변경</small></div>' +
         '</div>' +
         '<button type="button" class="btn primary se-btn" data-action="sys-enter">' +
           (unlocked ? svgIco('unlock') + ' 시스템 관리 열기' : svgIco('lock') + ' PIN 입력하고 시스템 관리 열기') + '</button>' +
@@ -6250,6 +6251,64 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   /* ---------- v3.1 — 임원 · 교역자 [👥 명단] 탭 ---------- */
+  /* v5.0 보강 — 명단 탭 위 전환 탭: 원아 명단 | 선생님 · 임원 (선생님 정보는 PIN 없이 조회·수정) */
+  function rosterSubTabsHtml(sub) {
+    var kOn = sub !== 'teachers';
+    var tOn = sub === 'teachers';
+    return '<div class="att-tabs roster-tabs" role="tablist" aria-label="명단 구분">' +
+      '<button type="button" role="tab" class="att-tab' + (kOn ? ' on' : '') + '" data-action="roster-tab" data-tab="kids" aria-selected="' + kOn + '">' +
+        svgIco('baby') + ' 원아 명단 <span class="n">' + allKidsOf(null).length + '</span></button>' +
+      '<button type="button" role="tab" class="att-tab' + (tOn ? ' on' : '') + '" data-action="roster-tab" data-tab="teachers" aria-selected="' + tOn + '">' +
+        svgIco('teacher') + ' 선생님 · 임원 <span class="n">' + data.teachers.length + '</span></button>' +
+    '</div>';
+  }
+  function rosterTeacherRowHtml(x) {
+    var tb = teachBirth(x);
+    var sub = (isStaff(x) ? (x.title || '임원 · 교역자') : '교사') + (tb ? ' · 생일 ' + mdShort(tb) : '') + (x.phone ? ' · ' + esc(x.phone) : '');
+    return '<div class="sel-row mv-row roster-t-row" data-roster-teacher="' + x.id + '" style="cursor:default">' +
+      '<span class="avatar sm" style="background:var(--bg-soft);color:var(--ink-soft)">' + esc(x.name.charAt(0)) + '</span>' +
+      '<span class="who"><b>' + esc(x.name) + ' ' + teacherAvailBadge(x) + '</b><small>' + sub + '</small></span>' +
+      '<button type="button" class="mini-btn" data-action="teacher-edit" data-teacher="' + x.id + '" aria-label="' + esc(x.name) + ' 선생님 정보 수정">' + svgIco('edit') + ' 수정</button>' +
+    '</div>';
+  }
+  function rosterTeachersBlockHtml() {
+    var staff = data.teachers.filter(isStaff);
+    var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
+    var blocks = data.classes.map(function (c) {
+      var meta = classMeta(c.id);
+      var ts = teachersOfClass(c.id);
+      return '<div class="cls-block">' +
+        '<div class="cls-head">' +
+          '<span class="cn"><i style="background:' + meta.color + '"></i>' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
+          '<span class="n">' + ts.length + '명</span>' +
+        '</div>' +
+        '<div class="cls-kids">' + (ts.length ? ts.map(rosterTeacherRowHtml).join('') : '<div class="mg-empty">담당 선생님 미배정</div>') + '</div>' +
+      '</div>';
+    }).join('');
+    if (loose.length) {
+      blocks += '<div class="cls-block">' +
+        '<div class="cls-head"><span class="cn">' + svgIco('teacher') + ' 미배정 교사</span><span class="n">' + loose.length + '명</span></div>' +
+        '<div class="cls-kids">' + loose.map(rosterTeacherRowHtml).join('') + '</div>' +
+      '</div>';
+    }
+    if (staff.length) {
+      blocks += '<div class="cls-block">' +
+        '<div class="cls-head"><span class="cn">' + svgIco('dove') + ' 임원 · 교역자</span><span class="n">' + staff.length + '명</span></div>' +
+        '<div class="cls-kids">' + staff.map(rosterTeacherRowHtml).join('') + '</div>' +
+      '</div>';
+    }
+    return '<div class="section-title">선생님 · 임원 명단 <small>전체 ' + data.teachers.length + '명' +
+        (staff.length ? ' · 임원·교역자 ' + staff.length + '명' : '') + (loose.length ? ' · 미배정 ' + loose.length + '명' : '') +
+        ' · PIN 없이 수정</small></div>' +
+      '<div class="card" style="padding:10px;display:flex;gap:6px;flex-wrap:wrap">' +
+        '<button type="button" class="add-btn" style="margin:0;flex:1;min-width:120px" data-action="teacher-new" data-class="">' + svgIco('plus') + ' 선생님 · 임원 추가</button>' +
+        '<div class="field-hint" style="margin:2px 2px 0;flex-basis:100%">이름 · 전화번호 · 생일 · 가능일(격주/온라인) · 역할 · 반 배정을 고치고 <b>[저장]</b>을 누르면 모든 기기에 바로 반영돼요.</div>' +
+      '</div>' +
+      '<div class="card mg-card">' +
+        '<div class="mg-scroll c-scroll">' + blocks + '</div>' +
+      '</div>' +
+      '<div class="data-note" style="padding:0 4px">' + svgIco('lock') + ' <b>삭제</b>와 반 추가 · 로고 · PIN 설정 · 백업 · 설정 PIN 변경은 아래 <b>시스템 관리(PIN)</b>에서만 할 수 있어요.</div>';
+  }
   function adminHtml(t) {
     if (t.role !== 'admin') return '';
 
@@ -6274,8 +6333,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</div>' +
       '<div class="data-note" style="padding:0 4px 2px">' + svgIco('sheep') + ' 그 주에 누가 순복이를 가져갔는지 고르면 모든 기기에 바로 보여요. ' + svgIco('pray') + ' 선생님 기도제목은 기도 탭에서도 쓸 수 있어요(관리자 권한 필요 없음).</div>';
 
-    return sbHeroHtml('sit', '전체 명단 · 일상 관리', '반 이동 · 이름 · 생일 · 기도제목 · 메모 · PIN 없이', 'sb-admin') +
-      adminRosterBlock('roster') +
+    var rosterSub = ui.rosterTab === 'teachers' ? 'teachers' : 'kids';
+    return sbHeroHtml('sit', '전체 명단 · 일상 관리', (rosterSub === 'teachers' ? '선생님 · 임원 정보 수정 · 역할 · 반 배정 · 가능일 · PIN 없이' : '반 이동 · 이름 · 생일 · 기도제목 · 메모 · PIN 없이'), 'sb-admin') +
+      rosterSubTabsHtml(rosterSub) +
+      (rosterSub === 'teachers' ? rosterTeachersBlockHtml() : adminRosterBlock('roster')) +
       sysEntryCardHtml() +
       sbAdminBlock +
       '<div class="data-note">출석·원아·선생님·기도제목은 <b>함께 쓰는 서버(Supabase)</b>에 저장돼 선생님들 폰에서 바로 같이 보여요. 임원 · 교역자는 모든 반의 출석·메모·유의사항·기도제목을 고치고, 명단을 조회·수정하며 반을 옮길 수 있어요. <b>삭제·설정 변경</b>은 <b>시스템 관리</b>에서 PIN을 넣은 뒤에 할 수 있어요.</div>' +
@@ -6413,6 +6474,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     ui.view = 'attendance';
     ui.memoOpen = null;
     ui.rosterOpen = false;
+    ui.rosterTab = 'kids';
     resetSel();
     ui.cls = cls;
     ui.date = iso(mostRecentSunday(new Date()));
@@ -7305,8 +7367,23 @@ body.dnd-on .drag-handle{cursor:grabbing}
       return '<button type="button" class="seg-pill' + (o.v === val ? ' on' : '') + '" data-action="seg-pick" data-name="' + name + '" data-val="' + o.v + '">' + o.t + '</button>';
     }).join('') + '</div><input type="hidden" name="' + name + '" value="' + esc(val) + '">';
   }
+  // v5.0 보강 — 선생님 · 임원 정보 수정 권한:
+  //  · 시스템 관리(PIN) 안(잠금 해제 상태)에서는 전체 허용
+  //  · 임원 · 교역자 [명단] 탭의 '선생님 · 임원' 전환 탭에서는 PIN 없이 수정·추가만 허용
+  //  · 삭제(teacher-del)는 시스템 관리(PIN)에서만 보여 준다
+  function teacherEditAllowed() {
+    var t = currentTeacher();
+    if (!t || t.role !== 'admin') return false;
+    if (sysUnlocked()) return true;
+    return ui.view === 'roster' && ui.rosterTab === 'teachers';
+  }
+  function guardTeacherEdit() {
+    if (teacherEditAllowed()) return true;
+    sysOnly();
+    return false;
+  }
   function openTeacherForm(classId, teacherId, presetRole) {
-    if (!sysOnly()) return;
+    if (!guardTeacherEdit()) return;
     var tr = teacherId ? teacherById(teacherId) : null;
     var role = presetRole || (tr ? (isStaff(tr) ? 'admin' : 'teacher') : 'teacher');
     editState = { kind: 'teacher', id: teacherId || null, classId: classId || null };
@@ -7319,6 +7396,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var dyOpts = '<option value="">일</option>';
     for (var di = 1; di <= 31; di++) dyOpts += '<option value="' + di + '"' + (tb && tb.d === di ? ' selected' : '') + '>' + di + '일</option>';
     var mode = tr ? teacherAvailMode(tr) : 'all';
+    var canDel = !!(tr && sysModeActive() && sysUnlocked());   // 삭제는 시스템 관리(PIN)에서만
     var days = (tr && tr.availDays) ? tr.availDays : [];
     var dayChips = WD.map(function (w, i) {
       return '<button type="button" class="day-chip' + (days.indexOf(i) >= 0 ? ' on' : '') + '" data-action="avail-day" data-day="' + i + '">' + w + '</button>';
@@ -7353,7 +7431,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="form-error" id="tfError" hidden></div>' +
         '<div class="modal-actions">' +
           '<button type="button" class="btn ghost" data-action="modal-close">취소</button>' +
-          (tr ? '<button type="button" class="btn ghost" data-action="teacher-del" data-id="' + tr.id + '" style="color:#B25A60">삭제</button>' : '') +
+          (canDel ? '<button type="button" class="btn ghost" data-action="teacher-del" data-id="' + tr.id + '" style="color:#B25A60">삭제</button>' : '') +
           '<button type="submit" class="btn primary">' + svgIco('save') + ' 저장</button>' +
         '</div>' +
       '</form>'
@@ -7364,7 +7442,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }, 120);
   }
   function submitTeacherForm(form) {
-    if (!sysOnly()) { closeModal(); return; }
+    if (!guardTeacherEdit()) { closeModal(); return; }
     var fd = new FormData(form);
     var name = String(fd.get('name') || '').trim();
     var errEl = document.getElementById('tfError');
@@ -8846,6 +8924,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
       case 'roster-toggle':
         ui.rosterOpen = !ui.rosterOpen;
+        render();
+        break;
+
+      case 'roster-tab':
+        ui.rosterTab = el.getAttribute('data-tab') === 'teachers' ? 'teachers' : 'kids';
+        ui.memoOpen = null;
+        resetSel();
         render();
         break;
 

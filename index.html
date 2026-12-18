@@ -1752,6 +1752,20 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .day-chips{display:flex;gap:4px;flex-wrap:wrap}
 .day-chip{padding:7px 0;flex:1;min-width:38px;border-radius:12px;background:var(--bg-soft);font-size:12px;font-weight:800;color:var(--ink-soft);text-align:center}
 .day-chip.on{background:var(--lav);color:#fff}
+/* v5.0 보강 — 역할 다중 선택 칩 · 역할 배지 (교사 · 행정) */
+.role-tags{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;vertical-align:baseline}
+.role-tag{display:inline-block;font-size:9.5px;font-weight:800;line-height:1.4;padding:1px 6px;border-radius:999px;background:var(--bg-soft);color:var(--ink-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);white-space:nowrap}
+.role-tag.staff{background:var(--lav-soft);color:var(--lav-ink)}
+.role-dot{font-size:9.5px;font-weight:800;color:var(--muted);white-space:pre}
+.role-chips{display:flex;gap:6px;flex-wrap:wrap}
+.role-chip{position:relative;display:inline-flex;align-items:center;padding:8px 12px;border-radius:13px;background:var(--bg-soft);font-size:12px;font-weight:800;color:var(--ink-soft);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);user-select:none;white-space:nowrap}
+.role-chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.role-chip.on{background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.role-chip.on[data-staff="1"]{background:var(--lav-soft);color:var(--lav-ink);box-shadow:inset 0 0 0 1.5px var(--lav)}
+.rb-teach{display:inline}
+.rb-tn{font-weight:800;color:var(--ink)}
+.staff-row .rb-nm{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip;flex-wrap:wrap;line-height:1.7}
+.al-tx .role-tags,.ta-nm .role-tags{vertical-align:-1px}
 .avail-badge{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:99px;font-size:9.5px;font-weight:800;background:var(--lav-soft);color:var(--lav-ink);margin-left:3px;vertical-align:middle}
 .avail-badge.bi{background:var(--sky-soft);color:var(--sky-ink)}
 .avail-badge.on{background:var(--present-soft);color:var(--present-ink)}
@@ -2297,8 +2311,58 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return false;
   }
   function className(id) { var c = classById(id); return c ? c.name : '미배정'; }
-  // v5.0 — 임원 · 교역자(role:'admin') · 장기결석/귀국 상태 · 보호자 표시 도우미
-  function isStaff(t) { return !!(t && (t.role === 'admin' || t.role === 'staff' || t.role === 'exec')); }
+  // v5.0 보강 — 선생님 · 임원 역할 다중 선택 (교사 + 교역자 · 부장 · 부감 · 총무 · 행정)
+  var TEACHER_ROLE_OPTS = ['교사', '교역자', '부장', '부감', '총무', '행정'];
+  var STAFF_ROLE_OPTS = ['교역자', '부장', '부감', '총무', '행정'];
+  var LEGACY_STAFF_ROLE = '임원';   // roles 배열이 없던 예전 role:'admin' 기록의 호환 이름
+  function isStaffRoleName(r) { return STAFF_ROLE_OPTS.indexOf(r) >= 0 || r === LEGACY_STAFF_ROLE; }
+  function sanitizeTeacherRoles(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (r) {
+      r = String(r == null ? '' : r).trim();
+      if (!r) return;
+      if (TEACHER_ROLE_OPTS.indexOf(r) < 0 && r !== LEGACY_STAFF_ROLE) return;
+      if (out.indexOf(r) < 0) out.push(r);
+    });
+    return out;
+  }
+  function legacyTeacherRoles(t) {
+    var staff = !!(t && (t.role === 'admin' || t.role === 'staff' || t.role === 'exec'));
+    if (!staff) return ['교사'];
+    var ti = String(t.title || '');
+    if (/교역|전도|목사/.test(ti)) return ['교역자'];
+    return [LEGACY_STAFF_ROLE];
+  }
+  // roles 배열이 없던 예전 기록(role:'admin'|'teacher')도 깨지지 않게 fallback
+  function teacherRolesOf(t) {
+    if (!t) return [];
+    var stored = sanitizeTeacherRoles(t.roles);
+    if (stored.length) return stored;
+    return legacyTeacherRoles(t);
+  }
+  // 호환용 role — 임원 역할(교역자 · 부장 · 부감 · 총무 · 행정, 예전 임원 포함)이 있으면 'admin', 아니면 'teacher'
+  function roleCompatOf(roles) {
+    var rs = sanitizeTeacherRoles(roles);
+    for (var i = 0; i < rs.length; i++) if (isStaffRoleName(rs[i])) return 'admin';
+    return 'teacher';
+  }
+  function teacherRoleText(t) { return teacherRolesOf(t).join(' · '); }
+  function roleTagsHtml(t) {
+    var rs = teacherRolesOf(t);
+    if (!rs.length) return '';
+    return '<span class="role-tags">' + rs.map(function (r) {
+      return '<span class="role-tag' + (isStaffRoleName(r) ? ' staff' : '') + '">' + esc(r) + '</span>';
+    }).join('<span class="role-dot"> · </span>') + '</span>';
+  }
+  // v5.0 — 임원 · 교역자 · 장기결석/귀국 상태 · 보호자 표시 도우미
+  // v5.0 보강 — 임원 역할을 하나라도 가진 분(예: 교사 + 행정)은 임원 · 교역자 섹션에도 함께 보인다
+  function isStaff(t) {
+    if (!t) return false;
+    var rs = teacherRolesOf(t);
+    for (var i = 0; i < rs.length; i++) if (isStaffRoleName(rs[i])) return true;
+    return !!(t.role === 'admin' || t.role === 'staff' || t.role === 'exec');
+  }
   function childStatus(c) { return (c && (c.status === 'long' || c.status === 'returned')) ? c.status : 'normal'; }
   function statusLabel(s) { return s === 'long' ? '장기결석' : s === 'returned' ? '귀국' : '정상'; }
   function statusPillHtml(c) {
@@ -2737,19 +2801,28 @@ body.dnd-on .drag-handle{cursor:grabbing}
     // v5.0 — 반이 없는 임원 · 교역자(role:'admin')도 선생님 명단에 남기고 역할로 구분한다
     var teachers = (src.teachers || []).filter(function (t) { return t && t.name; }).map(function (t, i) {
       var staff = (t.role === 'admin' || t.role === 'staff' || t.role === 'exec');
+      var storedRoles = sanitizeTeacherRoles(t.roles);
       var list = [];
-      if (!staff) {
-        if (t.classIds && t.classIds.length) list = t.classIds.slice();
-        else if (t.classId) list = [t.classId];
-        list = list.filter(function (id) { return classIds.indexOf(id) >= 0; });
-      }
+      if (t.classIds && t.classIds.length) list = t.classIds.slice();
+      else if (t.classId) list = [t.classId];
+      list = list.filter(function (id) { return classIds.indexOf(id) >= 0; });
+      // roles 가 없던 예전 임원(role:'admin')은 반이 없는 기록으로 이어받는다
+      if (!storedRoles.length && staff) list = [];
       var out = {
         id: t.id || ('t' + (i + 1)),
         name: t.name,
         phone: t.phone || phoneFor(t.name),
         classIds: list
       };
-      if (staff) { out.role = 'admin'; if (t.title) out.title = String(t.title).slice(0, 20); }
+      if (storedRoles.length) {
+        // v5.0 보강 — roles 를 저장한 기록은 roles 를 기준으로 호환용 role 을 맞춘다 (교사 + 행정 → role:'admin')
+        out.roles = storedRoles;
+        out.role = roleCompatOf(storedRoles);
+        if (out.role === 'admin') {
+          var sr = storedRoles.filter(isStaffRoleName);
+          if (sr.length) out.title = sr.join(' · ').slice(0, 20);
+        }
+      } else if (staff) { out.role = 'admin'; if (t.title) out.title = String(t.title).slice(0, 20); }
       // v1.7 — 생일(월·일)이 있으면 그대로 살린다. 없으면 예전 저장값 모양을 건드리지 않는다.
       var md = normBirthMD(t.birthday);
       if (md) out.birthday = md;
@@ -4138,7 +4211,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         item('save', '저장을 눌러야 반영돼요',
           '정보·설정·반 배정을 고치는 창에서는 값을 바꿔도 <b>[저장]을 누르기 전까지 실제 자료에 반영되지 않아요</b>. <b>[취소]·[닫기]</b>로 닫으면 원래대로 남고, 창 바깥을 실수로 눌러도 닫히지 않아요. (주일 현장의 원탭 출석·메모만 바로 저장)') +
         item('users', '임원 · 교역자 입장',
-          'PIN 없이 확인 창에서 <b>[입장하기]</b>를 누르면 전체 반의 출석·기도·생일·통계·명단을 보고 고쳐요. <span class="k">명단</span> 탭 위 <span class="k">원아 명단 | 선생님 · 임원</span>에서 선생님·임원 전체 명단(반별 · 미배정 · 임원·교역자)을 보고 <b>수정</b>으로 이름 · 전화번호 · 생일 · 가능일(격주/온라인) · 역할 · 반 배정을 PIN 없이 고쳐요. 원아 명단에서는 아이를 체크해 <b>일괄 반 이동 · 일괄 상태 변경</b>을 하고, <b>+ 신규 등록</b>과 <b>파일 일괄 등록 · 업데이트</b>도 여기서 해요. 선생님 <b>삭제</b>는 시스템 관리(PIN)에서만 해요.') +
+          'PIN 없이 확인 창에서 <b>[입장하기]</b>를 누르면 전체 반의 출석·기도·생일·통계·명단을 보고 고쳐요. <span class="k">명단</span> 탭 위 <span class="k">원아 명단 | 선생님 · 임원</span>에서 선생님·임원 전체 명단(반별 · 미배정 · 임원·교역자)을 보고 <b>수정</b>으로 이름 · 전화번호 · 생일 · 가능일(격주/온라인) · 역할(교사 · 교역자 · 부장 · 부감 · 총무 · 행정 — 여러 개 선택) · 반 배정을 PIN 없이 고쳐요. 원아 명단에서는 아이를 체크해 <b>일괄 반 이동 · 일괄 상태 변경</b>을 하고, <b>+ 신규 등록</b>과 <b>파일 일괄 등록 · 업데이트</b>도 여기서 해요. 선생님 <b>삭제</b>는 시스템 관리(PIN)에서만 해요.') +
         item('upload', '파일/사진 일괄 등록 · 업데이트',
           '엑셀(.xlsx/.xls/.csv)의 이름·생년월일·반·보호자(이름/관계/연락처)·메모 열을 자동으로 읽어요. PDF는 페이지를 그림으로 바꿔 등록카드 AI 스캔으로 여러 명을 한 번에 읽고, 페이지 속 <b>아이 사진</b>도 찾아 함께 넣어요. 사진 파일도 스캔해요. 읽은 결과는 기존 명단과 대조해 <b>신규 추가 / 기존 정보 업데이트(바뀐 항목 표시)</b>를 확인한 뒤 <b>[일괄 저장]</b>으로 반영해요.') +
         item('calendar', '선생님 출석·불참 달력 · 가능일',
@@ -5049,9 +5122,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!ts.length) return '선생님 미배정';
     return ts.map(function (tr) {
       var e = dateKey ? tAbsOf(dateKey, tr.id) : null;
-      return esc(tr.name) + (e
+      return '<span class="rb-teach"><b class="rb-tn">' + esc(tr.name) + '</b> ' + roleTagsHtml(tr) + (e
         ? ' <span class="t-ab">' + svgIco('x') + ' 불참' + (e.reason ? '(' + esc(e.reason) + ')' : '') + '</span>'
-        : '');
+        : '') + '</span>';
     }).join(' · ');
   }
   // 담당 선생님 명단 (홈 · 로비) — 반별 + 임원 · 교역자 + 미배정 교사
@@ -5077,7 +5150,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (staff.length) {
       body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
         '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
-        '<span class="rb-nm">' + staff.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>';
+        '<span class="rb-nm rb-staff-list">' + staff.map(function (x) {
+          return '<span class="rb-teach"><b class="rb-tn">' + esc(x.name) + '</b> ' + roleTagsHtml(x) + '</span>';
+        }).join(' · ') + '</span></div>';
     }
     var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
     if (loose.length) {
@@ -5182,7 +5257,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       : '<span class="ta-ro">' + ((!t && tAbsGuestLocked(tr)) ? svgIco('lock') + ' 보기만' : '보기만') + '</span>';
     return '<div class="ta-row' + (e ? ' absent' : '') + '">' +
       '<span class="ta-info">' +
-        '<span class="ta-nm">' + esc(tr.name) + (isStaff(tr) ? ' <small style="font-weight:700;color:var(--lav-ink)">' + esc(tr.title || '임원 · 교역자') + '</small>' : '') + '</span>' +
+        '<span class="ta-nm">' + esc(tr.name) + ' ' + roleTagsHtml(tr) + '</span>' +
         '<span class="ta-av">' + (teacherAvailBadge(tr) || '') +
           '<button type="button" data-action="tcal-avail" data-teacher="' + tr.id + '">' + svgIco('calendar') + ' 가능일</button>' +
           '<span class="ta-st">' + (e ? svgIco('x') + ' 불참 · ' + esc(e.reason) : '참석') + '</span></span>' +
@@ -5236,7 +5311,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }).join('');
     var hiddenDays = days.map(function (d) { return '<input type="hidden" name="day' + d + '" value="1">'; }).join('');
     return '<div class="modal-head"><div><h3>' + esc(tr.name) + ' 선생님 가능일</h3>' +
-        '<p>' + esc((tr.classIds || []).map(className).join(' · ') || (isStaff(tr) ? '임원 · 교역자' : '미배정')) + '</p></div>' +
+        '<p>' + roleTagsHtml(tr) + ' · ' + esc((tr.classIds || []).map(className).join(' · ') || (isStaff(tr) ? '임원 · 교역자' : '미배정')) + '</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
       '<form id="availForm" novalidate>' +
         '<input type="hidden" name="tid" value="' + esc(tr.id) + '">' +
@@ -5350,7 +5425,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       return '<button type="button" class="day-chip' + (days.indexOf(i) >= 0 ? ' on' : '') + '" data-action="avail-day" data-day="' + i + '">' + w + '</button>';
     }).join('');
     return '<div class="modal-head"><div><h3>선생님 정보 수정</h3>' +
-        '<p>' + esc((tr.classIds || []).map(className).join(' · ') || '미배정') + ' · 관리 탭 없이 바로 고쳐요</p></div>' +
+        '<p>' + roleTagsHtml(tr) + ' · ' + esc((tr.classIds || []).map(className).join(' · ') || '미배정') + ' · 관리 탭 없이 바로 고쳐요</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
       '<form id="selfTeacherForm" novalidate>' +
         '<input type="hidden" name="tid" value="' + esc(tr.id) + '">' +
@@ -5381,7 +5456,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       list.map(function (tr) {
         return '<button type="button" class="adm-link" data-action="self-teacher-edit" data-teacher="' + tr.id + '">' +
           '<span class="al-ico">' + svgIco('teacher') + '</span>' +
-          '<span class="al-tx"><b>' + esc(tr.name) + '</b><small>' + esc(tr.phone || '') + (tr.birthday ? ' · 생일 ' + esc(tr.birthday) : '') + '</small></span>' +
+          '<span class="al-tx"><b>' + esc(tr.name) + ' ' + roleTagsHtml(tr) + '</b><small>' + esc(tr.phone || '') + (tr.birthday ? ' · 생일 ' + esc(tr.birthday) : '') + '</small></span>' +
           '<span class="go">›</span></button>';
       }).join('') +
       '<div class="modal-actions"><button type="button" class="btn ghost" data-action="modal-close">닫기</button></div>');
@@ -6157,8 +6232,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
   /* v1.6 / v2.10 — 선생님 명단: 추가 · 수정 · 삭제 (시스템 관리) */
   function teacherRowHtml(x) {
     var staff = isStaff(x);
-    var where = staff ? (x.title ? x.title + ' · 임원 · 교역자' : '임원 · 교역자')
-      : ((x.classIds || []).length ? (x.classIds || []).map(className).join(' · ') : '미배정');
+    var clsTxt = (x.classIds || []).length ? (x.classIds || []).map(className).join(' · ') : '';
+    var where = clsTxt || (staff ? '임원 · 교역자' : '미배정');
     var tb = teachBirth(x);
     var tbTxt = tb ? ' · ' + svgIco('cake') + ' ' + mdShort(tb) + (tb.m === new Date().getMonth() + 1 ? ' <span class="tb-now">이번 달</span>' : '') : '';
     var ton = !!ui.tselIds[x.id];
@@ -6167,16 +6242,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<button type="button" class="drag-handle" data-drag="teacher" data-id="' + x.id + '" data-action="noop" aria-label="' + esc(x.name) + ' 선생님 끌어서 반 이동" title="끌어서 반 이동">' + svgIco('grip') + '</button>' +
       '<span class="sel-box" aria-hidden="true">' + (ton ? '✓' : '') + '</span>' +
       '<span class="avatar sm" style="background:var(--bg-soft);color:var(--ink-soft)">' + esc(x.name.charAt(0)) + '</span>' +
-      '<span class="who"><b>' + esc(x.name) + ' ' + teacherAvailBadge(x) + '</b><small>' + esc(where) + tbTxt + (x.phone ? ' · ' + esc(x.phone) : '') + '</small></span>' +
+      '<span class="who"><b>' + esc(x.name) + ' ' + teacherAvailBadge(x) + '</b><small>' + roleTagsHtml(x) + ' · ' + esc(where) + tbTxt + (x.phone ? ' · ' + esc(x.phone) : '') + '</small></span>' +
       '<button class="mini-btn" data-action="teacher-edit" data-teacher="' + x.id + '" aria-label="' + esc(x.name) + ' 선생님 정보 수정">' + svgIco('edit') + ' 수정</button>' +
     '</div>';
   }
   function teachersBlockHtml() {
     function rank(x) {
-      if (isStaff(x)) return 1000;
       var ids = x.classIds || [];
       var best = 998;
       ids.forEach(function (id) { var i = classRank(id); if (i >= 0 && i < best) best = i; });
+      if (best !== 998) return best;      // v5.0 보강 — 반을 맡은 임원(교사 + 행정)은 담당 반 순서에 둔다
+      if (isStaff(x)) return 1000;
       return best;
     }
     var sorted = data.teachers.slice().sort(function (a, b) {
@@ -6184,7 +6260,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (ra !== rb) return ra - rb;
       return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
     });
-    var classSorted = sorted.filter(function (x) { return !isStaff(x) && (x.classIds || []).length; });
+    // v5.0 보강 — 교사 + 임원 역할(예: 교사 + 행정)은 담당 반 목록과 임원 · 교역자 섹션 양쪽에 보인다 (같은 teacher id)
+    var classSorted = sorted.filter(function (x) { return (x.classIds || []).length; });
     var loose = sorted.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
     var staff = sorted.filter(isStaff);
 
@@ -6216,7 +6293,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<div class="mv-holder" data-mv="teacher"></div>' +
         tsBarHtml() +
       '</div>' +
-      '<div class="data-note" style="padding:0 4px">이름과 담당 반을 골라 <b>추가</b>하거나 <b>선생님 · 임원 추가</b>에서 역할(일반 교사 / 임원 · 교역자)과 가능일까지 넣어요. <b>수정</b>에서 이름 · 역할 · 반 배정 · 생일 · 가능일을 바꾸고, 여러 명을 한 번에 옮기거나 빼려면 왼쪽 칸을 눌러 체크한 뒤 아래 <b>반 이동 · 삭제</b>를 쓰세요. 반이 없는 <b>임원 · 교역자</b>는 따로 모여 보여요.</div>' +
+      '<div class="data-note" style="padding:0 4px">이름과 담당 반을 골라 <b>추가</b>하거나 <b>선생님 · 임원 추가</b>에서 역할(교사 · 교역자 · 부장 · 부감 · 총무 · 행정 — 여러 개 선택)과 가능일까지 넣어요. <b>수정</b>에서 이름 · 역할 · 반 배정 · 생일 · 가능일을 바꾸고, 여러 명을 한 번에 옮기거나 빼려면 왼쪽 칸을 눌러 체크한 뒤 아래 <b>반 이동 · 삭제</b>를 쓰세요. 반을 맡으면서 임원 역할(예: 교사 + 행정)을 가진 분은 담당 반과 <b>임원 · 교역자</b> 섹션에 함께 보여요.</div>' +
       '<div class="data-note" style="padding:0 4px">' + svgIco('calendar') + ' <b>가능일</b>은 출석·불참 달력에서도 선생님을 눌러 격주 · 온라인 관리 · 가능 요일을 저장할 수 있어요.</div>';
   }
 
@@ -6264,7 +6341,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
   function rosterTeacherRowHtml(x) {
     var tb = teachBirth(x);
-    var sub = (isStaff(x) ? (x.title || '임원 · 교역자') : '교사') + (tb ? ' · 생일 ' + mdShort(tb) : '') + (x.phone ? ' · ' + esc(x.phone) : '');
+    var clsTxt = (x.classIds || []).length ? (x.classIds || []).map(className).join(' · ') : '';
+    var sub = roleTagsHtml(x) + (clsTxt ? ' · ' + esc(clsTxt) : '') + (tb ? ' · 생일 ' + mdShort(tb) : '') + (x.phone ? ' · ' + esc(x.phone) : '');
     return '<div class="sel-row mv-row roster-t-row" data-roster-teacher="' + x.id + '" style="cursor:default">' +
       '<span class="avatar sm" style="background:var(--bg-soft);color:var(--ink-soft)">' + esc(x.name.charAt(0)) + '</span>' +
       '<span class="who"><b>' + esc(x.name) + ' ' + teacherAvailBadge(x) + '</b><small>' + sub + '</small></span>' +
@@ -7385,7 +7463,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function openTeacherForm(classId, teacherId, presetRole) {
     if (!guardTeacherEdit()) return;
     var tr = teacherId ? teacherById(teacherId) : null;
-    var role = presetRole || (tr ? (isStaff(tr) ? 'admin' : 'teacher') : 'teacher');
+    // v5.0 보강 — 역할 다중 선택 (교사 · 교역자 · 부장 · 부감 · 총무 · 행정)
+    var initRoles = tr ? teacherRolesOf(tr) : (presetRole === 'admin' ? ['교역자'] : ['교사']);
+    var showClassInit = initRoles.indexOf('교사') >= 0;
+    var compatInit = roleCompatOf(initRoles);
+    var chipRoles = TEACHER_ROLE_OPTS.slice();
+    if (initRoles.indexOf(LEGACY_STAFF_ROLE) >= 0) chipRoles.push(LEGACY_STAFF_ROLE);
+    var roleChips = chipRoles.map(function (r) {
+      var on = initRoles.indexOf(r) >= 0;
+      var lbl = (r === LEGACY_STAFF_ROLE) ? '임원 (기존)' : r;
+      return '<label class="role-chip' + (on ? ' on' : '') + '" data-role-chip="' + esc(r) + '"' + (isStaffRoleName(r) ? ' data-staff="1"' : '') + '>' +
+        '<input type="checkbox" name="roles" value="' + esc(r) + '"' + (on ? ' checked' : '') + '>' +
+        '<span>' + esc(lbl) + '</span></label>';
+    }).join('');
     editState = { kind: 'teacher', id: teacherId || null, classId: classId || null };
     var cur = tr
       ? ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') : (isStaff(tr) ? '임원 · 교역자' : '미배정'))
@@ -7410,14 +7500,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<input class="input" name="name" type="text" autocomplete="off" maxlength="20" value="' + esc(tr ? tr.name : '') + '" placeholder="예: 김은혜"></label>' +
         '<label class="field"><span>연락처 <em>영국 번호</em></span>' +
           '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="24" value="' + esc(tr ? tr.phone : '') + '" placeholder="+44 7700 900000"></label>' +
-        '<div class="field"><span>역할 <em>교사 / 임원 · 교역자</em></span>' +
-          segHtml('role', role, [{ v: 'teacher', t: '일반 교사' }, { v: 'admin', t: '임원 · 교역자' }]) + '</div>' +
-        '<div id="teacherClassBox"><div class="section-title" style="padding:4px 2px 7px">담당 반 <small>여러 반 가능</small></div>' +
+        '<div class="field"><span>역할 <em>여러 개 선택 가능 · 교사 / 임원</em></span>' +
+          '<div class="role-chips" id="teacherRoleChips">' + roleChips + '</div>' +
+          '<input type="hidden" name="role" value="' + compatInit + '"></div>' +
+        '<div class="field-hint" id="teacherRoleHint">' + (showClassInit
+          ? '교사는 담당 반 명단에 보여요. 교역자 · 부장 · 부감 · 총무 · 행정을 함께 고르면 <b>임원 · 교역자</b> 섹션에도 함께 보여요.'
+          : '교사 역할이 없으면 담당 반 배정이 해제되고 <b>임원 · 교역자</b> 섹션에 보여요.') + '</div>' +
+        '<div id="teacherClassBox"' + (showClassInit ? '' : ' hidden') + '><div class="section-title" style="padding:4px 2px 7px">담당 반 <small>여러 반 가능</small></div>' +
         '<div class="check-grid">' + data.classes.map(function (c) {
           var on = tr ? (tr.classIds || []).indexOf(c.id) >= 0 : (classId === c.id);
           return '<label><input type="checkbox" name="cls_' + c.id + '"' + (on ? ' checked' : '') + '>' + esc(c.name) + '</label>';
         }).join('') + '</div></div>' +
-        '<div class="field-hint" id="teacherRoleHint"' + (role === 'admin' ? '' : ' hidden') + '>임원 · 교역자는 반 배정 없이 <b>임원 · 교역자</b> 섹션에 모여요.</div>' +
         '<label class="field"><span>생일 <em>선택 · 월/일</em></span>' +
           '<div class="md-row">' +
             '<select class="select" name="bmonth" aria-label="생일 월">' + moOpts + '</select>' +
@@ -7450,7 +7543,18 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!name) { fail('이름을 입력해 주세요.'); return; }
     var phone = String(fd.get('phone') || '').trim() || phoneFor(name);
     var classId = editState ? editState.classId : null;
-    var role = String(fd.get('role') || 'teacher') === 'admin' ? 'admin' : 'teacher';
+    // v5.0 보강 — 역할 중복 선택: 체크된 roles 배열로 저장하고 호환용 role 을 함께 맞춘다
+    var roleEls = form.querySelectorAll('input[name="roles"]:checked');
+    var roles = [];
+    for (var ri = 0; ri < roleEls.length; ri++) {
+      var rv = String(roleEls[ri].value || '').trim();
+      if (!rv) continue;
+      if (TEACHER_ROLE_OPTS.indexOf(rv) < 0 && rv !== LEGACY_STAFF_ROLE) continue;
+      if (roles.indexOf(rv) < 0) roles.push(rv);
+    }
+    if (!roles.length) { fail('역할을 하나 이상 골라 주세요 (교사 · 교역자 · 부장 · 부감 · 총무 · 행정).'); return; }
+    var role = roleCompatOf(roles);       // 임원 역할이 하나라도 있으면 'admin', 아니면 'teacher'
+    var isClassRole = roles.indexOf('교사') >= 0;
 
     var bmo = String(fd.get('bmonth') || '').replace(/\D/g, '');
     var bda = String(fd.get('bday') || '').replace(/\D/g, '');
@@ -7458,33 +7562,39 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if ((bmo || bda) && !bmd) { fail('생일을 월과 일 모두 골라 주세요 (예: 3월 14일).'); return; }
 
     var tr = editState && editState.id ? teacherById(editState.id) : null;
-    var list = role === 'admin' ? [] : data.classes.filter(function (c) { return !!fd.get('cls_' + c.id); }).map(function (c) { return c.id; });
+    var list = isClassRole ? data.classes.filter(function (c) { return !!fd.get('cls_' + c.id); }).map(function (c) { return c.id; }) : [];
     var mode = String(fd.get('avail') || 'all');
     var days = [];
     for (var i = 0; i < 7; i++) if (fd.get('day' + i)) days.push(i);
     var memo = String(fd.get('availMemo') || '').trim().slice(0, 100);
 
     function applyExtra(x) {
-      if (role === 'admin') { x.role = 'admin'; x.classIds = []; if (!x.title) x.title = '임원 · 교역자'; }
-      else { delete x.role; delete x.title; x.classIds = list; }
+      x.roles = roles.slice();
+      x.role = role;
+      x.classIds = list;
+      var sr = roles.filter(isStaffRoleName);
+      if (sr.length) x.title = sr.join(' · ').slice(0, 20); else delete x.title;
       if (bmd) x.birthday = bmd; else delete x.birthday;
       if (mode !== 'all') x.avail = mode; else delete x.avail;
       if (days.length) x.availDays = days; else delete x.availDays;
       if (memo) x.availMemo = memo; else delete x.availMemo;
     }
+    function withRo(s) {
+      var c = s.charCodeAt(s.length - 1);
+      return s + (((c - 0xAC00) % 28) ? '으로' : '로');
+    }
+    var roleLbl = roles.join(' · ') + (list.length ? ' · ' + list.map(className).join(' · ') : '');
     if (tr) {
       tr.name = name.slice(0, 20);
       tr.phone = phone;
-      if (role === 'admin') tr.classIds = []; else if (!fd.get('role')) tr.classIds = list;
-      else tr.classIds = list;
       applyExtra(tr);
-      toast(tr.name + ' 선생님을 ' + (role === 'admin' ? '임원 · 교역자로 ' : ((tr.classIds || []).length ? (tr.classIds || []).map(className).join(' · ') + '으로 ' : '미배정으로 ')) + '저장했어요');
+      toast(tr.name + ' 선생님을 ' + withRo(roleLbl) + ' 저장했어요');
     } else {
       var id = 't' + Date.now().toString(36);
       var nt = { id: id, name: name.slice(0, 20), phone: phone, classIds: list };
       applyExtra(nt);
       data.teachers.push(nt);
-      toast(name + ' 선생님을 ' + (role === 'admin' ? '임원 · 교역자로 ' : (list.length ? className(list[0]) + '에 ' : '미배정으로 ')) + '추가했어요');
+      toast(name + ' 선생님을 ' + withRo(roleLbl) + ' 추가했어요');
     }
     save();
     closeModal();
@@ -7503,7 +7613,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (classId && !classById(classId)) classId = '';
     var id = 't' + Date.now().toString(36);
     while (teacherById(id)) id += 'x';
-    data.teachers.push({ id: id, name: name.slice(0, 20), phone: phoneFor(name), classIds: classId ? [classId] : [] });
+    data.teachers.push({ id: id, name: name.slice(0, 20), phone: phoneFor(name), classIds: classId ? [classId] : [], roles: ['교사'], role: 'teacher' });
     save();
     try { form.reset(); } catch (e) {}
     render();
@@ -9426,12 +9536,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (shid) shid.value = sval;
         var sps = el.parentNode.querySelectorAll('.seg-pill');
         for (var spi = 0; spi < sps.length; spi++) sps[spi].classList.toggle('on', sps[spi] === el);
-        if (snm === 'role') {
-          var tcb = fsp.querySelector('#teacherClassBox');
-          var trh = fsp.querySelector('#teacherRoleHint');
-          if (tcb) tcb.hidden = (sval === 'admin');
-          if (trh) trh.hidden = (sval !== 'admin');
-        }
         break;
       }
 
@@ -9514,6 +9618,26 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
     if (el.name === 'birth' || el.name === 'graduation') {
       refreshGradField();
+      return;
+    }
+    if (el.name === 'roles' && el.closest && el.closest('#teacherForm')) {
+      // v5.0 보강 — 역할 다중 선택 칩: 체크 상태를 칩 모양 · 호환용 role · 담당 반 칸에 반영
+      var rform = el.closest('#teacherForm');
+      var rchip = el.closest('.role-chip');
+      if (rchip) rchip.classList.toggle('on', !!el.checked);
+      var rpick = rform.querySelectorAll('input[name="roles"]:checked');
+      var rvals = [];
+      for (var rpi = 0; rpi < rpick.length; rpi++) rvals.push(rpick[rpi].value);
+      var rcompat = roleCompatOf(rvals);
+      var rhid = rform.querySelector('input[name="role"]');
+      if (rhid) rhid.value = rcompat;
+      var hasTeacherRole = rvals.indexOf('교사') >= 0;
+      var rbox = rform.querySelector('#teacherClassBox');
+      if (rbox) rbox.hidden = !hasTeacherRole;
+      var rHint = rform.querySelector('#teacherRoleHint');
+      if (rHint) rHint.innerHTML = hasTeacherRole
+        ? '교사는 담당 반 명단에 보여요. 교역자 · 부장 · 부감 · 총무 · 행정을 함께 고르면 <b>임원 · 교역자</b> 섹션에도 함께 보여요.'
+        : '교사 역할이 없으면 담당 반 배정이 해제되고 <b>임원 · 교역자</b> 섹션에 보여요.';
       return;
     }
     var a = el.getAttribute && el.getAttribute('data-action');

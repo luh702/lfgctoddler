@@ -3606,7 +3606,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return data.children.filter(function (c) { return isNewKid(c, refKey); })
       .sort(function (x, y) { return x.enrolled < y.enrolled ? 1 : -1; });
   }
-  /* ---------- 첫 방문 · 졸업 D-day ---------- */
+  /* ---------- 졸업 D-day ---------- */
+  // 2026-12-19 — 화면에서 '첫 방문' 표시·입력을 뺐다. 기존 저장값(enrolled · firstVisitDate · joinedDate)은
+  //  지우거나 덮어쓰지 않는다. 새친구 배지(isNewKid) 등 다른 코드·DB 호환을 위해 도우미는 남겨 둔다.
   function firstVisitOf(c) {
     return c.enrolled || c.firstVisitDate || c.joinedDate || '';
   }
@@ -5767,10 +5769,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
               ' ' + gradBadge(c) +
             '</div>' +
             '<div class="child-meta">' + esc(ageStr) + ' · ' + esc(guardianText(c)) + '</div>' +
-            (firstVisitOf(c)
-              ? '<div class="child-meta sub">첫 방문 ' + esc(fmtDot(firstVisitOf(c))) +
-                  (sinceVisitText(c, dateKey) ? ' · ' + esc(sinceVisitText(c, dateKey)) : '') + '</div>'
-              : '') +
             (c.traits
               ? '<button type="button" class="trait-pill" data-action="child-info" data-child="' + c.id + '" title="' + esc(c.traits) + '">' +
                   svgIco('warn') + '<span class="tx">' + esc(c.traits) + '</span></button>'
@@ -6689,11 +6687,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<input class="input" name="guardian" type="tel" inputmode="tel" placeholder="예: 07361 423336" maxlength="24"></label>' +
         '<label class="field"><span>유의사항 / 특징 <em>알레르기 · 성향</em></span>' +
           '<textarea class="input" name="traits" maxlength="160" placeholder="예: 계란·우유 알레르기 주의 / 낯가림 있음"></textarea></label>' +
-        '<label class="field"><span>처음 출석한 날 <em>선택 · 모르면 비워두세요</em></span>' +
-          '<input class="input" name="firstVisit" type="date" max="' + todayISO() + '"></label>' +
         graduationFieldHtml(null) +
         '<label class="field"><span>메모</span>' +
-          '<textarea class="input" name="note" placeholder="픽업 시간, 첫 방문 경로 등" maxlength="120"></textarea></label>' +
+          '<textarea class="input" name="note" placeholder="픽업 시간, 방문 메모 등" maxlength="120"></textarea></label>' +
         '<label class="check"><input type="checkbox" name="firstCheck" checked>' +
           '<span>' + esc(md) + ' 출석으로 바로 체크</span></label>' +
         '<div class="form-error" id="nfError" hidden></div>' +
@@ -6734,11 +6730,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
       note: String(fd.get('note') || '').trim(),
       traits: String(fd.get('traits') || '').trim().slice(0, 160),
       status: 'normal',
-      // 처음 출석한 날 — 선택 입력. 비워 두면 '' (명단에는 바로 보인다)
-      enrolled: (function () {
-        var v = String(fd.get('firstVisit') || '').trim();
-        return (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) ? v : '';
-      })()
+      // 2026-12-19 — 첫 방문일 입력을 화면에서 뺐다. 새 원아는 빈 값('')으로 두고 기존 DB 값(enrolled)은 건드리지 않는다
+      enrolled: ''
     };
     if (draft && draft.photo) child.photo = draft.photo;
     var gMode0 = String(fd.get('gradMode') || 'auto');
@@ -6957,12 +6950,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
     set('name', d.name);
     set('birth', d.birthDate);
     set('guardian', formatUkPhone(d.parentPhone));
-    set('firstVisit', d.firstVisitDate && d.firstVisitDate <= todayISO() ? d.firstVisitDate : '');
     set('note', d.notes);
     set('traits', cardWarningPart(d.notes));
     if (typeof refreshGradField === 'function') refreshGradField();
 
-    var labels = { name: '이름', birth: '생년월일', guardian: '보호자 연락처', firstVisit: '첫 방문일', note: '메모', traits: '유의사항' };
+    var labels = { name: '이름', birth: '생년월일', guardian: '보호자 연락처', note: '메모', traits: '유의사항' };
     if (!filled.length) {
       showScanStatus(warning || '사진에서 글자를 읽지 못했어요. 직접 입력해 주세요.', 'warn');
       return;
@@ -7028,11 +7020,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
     var last = statusOf(base, c.id);
     var lastTxt = last === 'p' ? '출석' : last === 'a' ? '결석' : '미체크';
-    var fv = firstVisitOf(c);
     var g = graduationOf(c);
-    var fvTxt = fv
-      ? esc(fmtDot(fv)) + (sinceVisitText(c, todayISO()) ? ' · ' + esc(sinceVisitText(c, todayISO())) : '')
-      : '<span class="muted">기록 없음</span>';
     var gTxt = g
       ? esc(fmtDot(g)) + ' · <b>' + esc(gradLabel(c)) + '</b>' +
         '<span class="info-hint">' + (isManualGrad(c) ? '직접 지정한 날짜' : '생년월일로 자동 계산') +
@@ -7041,7 +7029,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return '<div class="info-list">' +
       infoRow('이번 주일', esc(fmtMD(base)) + ' · ' + esc(lastTxt)) +
       infoRow('최근 4주', '출석 ' + p + ' · 결석 ' + a + ' · 미체크 ' + u) +
-      infoRow('첫 방문', fvTxt) +
       infoRow('졸업', gTxt) +
     '</div>';
   }
@@ -7136,7 +7123,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
           ? '<div class="move-hint"><span>' + svgIco('chick') + '</span><span>적응이 끝난 친구를 믿음·소망·사랑·은혜반으로 옮기면 명단·통계에 바로 반영돼요. 출석·메모 기록은 그대로 따라갑니다.</span></div>'
           : '');
     }
-    var fvNow = firstVisitOf(c);
     var pWeek = sundayOf(ui.date);
     var pFound = prayerFind(pWeek, c.id);
     var pNote = (pFound.p && !pFound.own)
@@ -7145,7 +7131,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var dateFields =
       '<label class="field"><span>생년월일 <em>만 나이 자동 계산</em></span>' +
         '<input class="input" name="birth" type="date" max="' + todayISO() + '" value="' + esc(c.birth || '') + '"></label>' +
-      (fvNow ? '<div class="field-hint">' + svgIco('calendar') + ' 처음 출석한 날: ' + esc(fmtDot(fvNow)) + (sinceVisitText(c, todayISO()) ? ' · ' + esc(sinceVisitText(c, todayISO())) : '') + '</div>' : '') +
       graduationFieldHtml(c);
 
     openModal(head +
@@ -8458,7 +8443,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (it.guardian && it.guardian !== '연락처 미입력' && it.guardian !== (ex.guardian || '')) out.push({ label: '연락처', from: (ex.guardian && ex.guardian !== '연락처 미입력') ? ex.guardian : '', to: it.guardian });
     if (it.note && it.note !== (ex.note || '')) out.push({ label: '메모', from: ex.note || '', to: it.note });
     if (it.traits && it.traits !== (ex.traits || '')) out.push({ label: '유의사항', from: ex.traits || '', to: it.traits });
-    if (it.enrolled && it.enrolled !== (ex.enrolled || '')) out.push({ label: '첫 출석', from: ex.enrolled || '', to: it.enrolled });
     if (it.photo && it.photo !== (ex.photo || '')) out.push({ label: '사진', from: '', to: '새 사진 적용' });
     return out;
   }
@@ -8471,8 +8455,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     ['guardianRel', ['관계', '보호자관계', 'relation', 'relationship']],
     ['guardian', ['연락처', '전화', '전화번호', '휴대폰', '휴대전화', '보호자연락처', 'phone', 'tel', 'mobile', 'guardianphone']],
     ['note', ['메모', '비고', 'note', 'memo', 'remarks']],
-    ['traits', ['유의사항', '특징', '알레르기', 'traits', 'allergy']],
-    ['enrolled', ['첫출석', '첫출석한날', '등록일', '첫방문', '첫방문일', '처음출석한날', 'enrolled', 'firstvisit']]
+    ['traits', ['유의사항', '특징', '알레르기', 'traits', 'allergy']]
+    // 2026-12-19 — 첫 방문일(enrolled) 입력은 화면에서 뺐다. 엑셀에 그런 열이 있어도 읽지 않고, 기존 DB 값만 그대로 둔다
   ];
   function bulkMatchHeader(h) {
     var s = bulkNormHeader(h);
@@ -8539,7 +8523,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       guardian: formatUkPhone(String(raw.guardian == null ? '' : raw.guardian).trim()).slice(0, 24),
       note: String(raw.note == null ? '' : raw.note).trim().slice(0, 200),
       traits: String(raw.traits == null ? '' : raw.traits).trim().slice(0, 160),
-      enrolled: bulkDateISO(raw.enrolled),
+      enrolled: '',
       photo: raw.photo || '',
       source: raw.source || '',
       classId: cid, matchId: null, include: true
@@ -8569,7 +8553,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       bulkAddCand({
         name: cell('name'), birth: cell('birth'), className: cell('className'),
         guardianName: cell('guardianName'), guardianRel: cell('guardianRel'), guardian: cell('guardian'),
-        note: cell('note'), traits: cell('traits'), enrolled: cell('enrolled'), source: srcName + ' ' + (r + 1) + '행'
+        note: cell('note'), traits: cell('traits'), source: srcName + ' ' + (r + 1) + '행'
       });
       n++;
     }
@@ -8740,7 +8724,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
               var d = res.data || {};
               bulkAddCand({
                 name: d.name, birth: d.birthDate, guardianName: d.guardianName, guardianRel: d.guardianRel,
-                guardian: d.parentPhone, note: d.notes, enrolled: d.firstVisitDate, traits: cardWarningPart(d.notes),
+                guardian: d.parentPhone, note: d.notes, traits: cardWarningPart(d.notes),
                 photo: photoUrl, source: fname + ' ' + pageNo + '쪽'
               });
               found++;
@@ -8785,7 +8769,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           bulkScanImage(image).then(function (res) {
             if (!res || !res.ok) { log.push(fname + ' · ' + ((res && res.error) || '읽지 못함')); resolve(); return; }
             var d = res.data || {};
-            bulkAddCand({ name: d.name, birth: d.birthDate, guardianName: d.guardianName, guardianRel: d.guardianRel, guardian: d.parentPhone, note: d.notes, enrolled: d.firstVisitDate, traits: cardWarningPart(d.notes), source: fname });
+            bulkAddCand({ name: d.name, birth: d.birthDate, guardianName: d.guardianName, guardianRel: d.guardianRel, guardian: d.parentPhone, note: d.notes, traits: cardWarningPart(d.notes), source: fname });
             log.push(fname + ' · 1명 추출');
             resolve();
           });
@@ -8838,7 +8822,6 @@ body.dnd-on .drag-handle{cursor:grabbing}
         if (it.guardian && it.guardian !== '연락처 미입력') ex.guardian = formatUkPhone(it.guardian).slice(0, 24);
         if (it.note) ex.note = it.note;
         if (it.traits) ex.traits = it.traits;
-        if (it.enrolled) ex.enrolled = it.enrolled;
         if (it.photo) ex.photo = it.photo;
         updated++;
       } else {
@@ -8853,7 +8836,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           note: it.note || '',
           traits: it.traits || '',
           status: 'normal',
-          enrolled: it.enrolled || ''
+          enrolled: ''
         };
         if (it.photo) nt.photo = it.photo;
         data.children.push(nt);

@@ -608,6 +608,28 @@ textarea.input{height:auto;min-height:64px;padding:12px 14px;font-size:14px;line
 }
 .all-btn:active{transform:translateY(1px);box-shadow:var(--shpress)}
 
+/* v5.2 — 일회성 방문 인원 카운터 (유아부 전체 총원 · 반별 화면에는 넣지 않는다) */
+.visitor-card{padding:11px 14px}
+.visitor-main{display:flex;align-items:center;gap:10px}
+.visitor-ico{flex:0 0 auto;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:17px;color:#fff;background:linear-gradient(180deg,#B3A6FF 0%,#7B6BF2 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 8px -3px rgba(123,107,242,.45)}
+.visitor-tx{flex:1;min-width:0}
+.visitor-tx b{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.visitor-tx small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visitor-ctl{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px}
+.visitor-btn{width:34px;height:34px;border-radius:12px;border:0;display:grid;place-items:center;font-family:inherit;font-size:19px;font-weight:800;line-height:1;color:var(--ink-soft);background:linear-gradient(180deg,#FFFFFF 0%,#EDF0FB 100%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,42,92,.08),0 3px 8px -4px rgba(30,42,92,.2)}
+.visitor-btn.plus{color:#fff;background:linear-gradient(180deg,#8F84FF 0%,#6A59EE 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #5545CF,0 5px 10px -4px rgba(106,89,238,.5)}
+.visitor-btn:active{transform:translateY(1px)}
+.visitor-btn:disabled{opacity:.35;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(30,42,92,.06);cursor:default;transform:none}
+.visitor-n{min-width:22px;text-align:center;font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.summary-visit{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#6A59EE;background:#F1EEFF;border-radius:999px;padding:3px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.summary-visit b{font-weight:800;color:#5545CF}
+.ab-line .ab-vis{color:#6A59EE}
+@media (max-width:335px){
+  .visitor-tx small{font-size:9.5px}
+  .visitor-ctl{gap:6px}
+  .visitor-btn{width:32px;height:32px}
+}
+
 /* 생일 · 졸업 스트립 */
 .bday-strip{
   display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:0;
@@ -2790,6 +2812,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
       teacherPrayers: {},
       // v2.4 — 선생님 출석·불참 달력 (날짜별). 처음엔 비어 있고, 표시한 사람부터 채워진다
       teacherAbsence: {},
+      // v5.2 — 일회성 방문 인원 카운터 (날짜별 · 유아부 전체 총원용). 처음엔 비어 있고, 세는 순간부터 채워진다
+      visitors: {},
       // v0.6 — 반 선생님은 확인 한 번으로 입장. 이 잠금을 켜야 반별 4자리 PIN을 물어본다
       classPinEnabled: false,
       // v5.0 — 성경학교 · 특별행사 출석일 (2027 연간계획표 기준)
@@ -3009,6 +3033,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
       teacherPrayers: normTeacherPrayers(src.teacherPrayers),
       // v2.4 — 선생님 출석·불참 달력 기록 (없으면 빈 객체, 예전 저장값은 그대로)
       teacherAbsence: normTeacherAbsence(src.teacherAbsence),
+      // v5.2 — 일회성 방문 인원 카운터 (날짜별 · 없으면 빈 객체)
+      visitors: normVisitors(src.visitors),
       // v0.6 — 반별 PIN 잠금 스위치 (기본 OFF, 켜면 반 카드에서 4자리 PIN을 물어본다)
       classPinEnabled: (typeof src.classPinEnabled === 'boolean') ? src.classPinEnabled : false,
       // v5.0 — 성경학교 · 특별행사 출석일
@@ -3147,6 +3173,46 @@ body.dnd-on .drag-handle{cursor:grabbing}
       });
     });
     return normTeacherAbsence(out);
+  }
+
+  // v5.2 — 일회성 방문 인원 카운터 (유아부 전체 총원용 · 반별 아님)
+  //  형식: { 'YYYY-MM-DD': { count: number, by, byName, at } }
+  //  서버에는 att:__visitors 한 줄로 간다 (att:__tabsence · att:__soonboki 와 같은 방식 — 기존 출석 자료 100% 호환).
+  //  count:0 은 '0명으로 되돌림' 표시로 남겨 다른 기기에서 옛 숫자가 되살아나지 않게 한다(60일 뒤 정리).
+  function normVisitors(src) {
+    var out = {};
+    if (!src || typeof src !== 'object' || Object.prototype.toString.call(src) === '[object Array]') return out;
+    var horizon = Date.now() - 60 * 86400000;
+    Object.keys(src).forEach(function (d) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      var e = src[d];
+      if (!e || typeof e !== 'object') return;
+      var n = Math.floor(Number(e.count) || 0);
+      if (n < 0) n = 0;
+      var at = Number(e.at) || 0;
+      if (n === 0 && at < horizon) return;
+      out[d] = {
+        count: n,
+        by: (typeof e.by === 'string') ? e.by : null,
+        byName: String(e.byName || '').slice(0, 30),
+        at: at
+      };
+    });
+    return out;
+  }
+  // 두 기기의 방문 인원을 날짜별로 더 늦게 적은 기록(at)으로 합친다
+  function mergeVisitors(localMap, remoteMap) {
+    var out = {};
+    [remoteMap, localMap].forEach(function (src) {
+      if (!src || typeof src !== 'object') return;
+      Object.keys(src).forEach(function (d) {
+        var e = src[d];
+        if (!e || typeof e !== 'object') return;
+        var cur = out[d];
+        if (!cur || (Number(e.at) || 0) >= (Number(cur.at) || 0)) out[d] = e;
+      });
+    });
+    return normVisitors(out);
   }
 
   // v2.1 — 선생님 기도제목은 { 선생님 id: { text, by, byName, at } } · 빈 글은 저장하지 않는다
@@ -3443,6 +3509,31 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
   function dayRec(key) { return data.attendance[key] || {}; }
   function recOf(key, childId) { return dayRec(key)[childId] || null; }
+  /* ---------- v5.2 — 일회성 방문 인원 카운터 (유아부 전체 총원) ----------
+     명단에 없는 일회성 방문객은 아이별 출석이 아니라 날짜별 '인원수'만 센다.
+     출석·결석·출석률 계산은 지금처럼 원아 기준 그대로이고, 총원 표시에만 더한다. */
+  function visitorLog() {
+    if (!data.visitors || typeof data.visitors !== 'object' ||
+        Object.prototype.toString.call(data.visitors) === '[object Array]') {
+      data.visitors = {};
+    }
+    return data.visitors;
+  }
+  function visitorCountOf(dateKey) {
+    var e = visitorLog()[dateKey];
+    var n = e ? Math.floor(Number(e.count) || 0) : 0;
+    return n > 0 ? n : 0;
+  }
+  function setVisitorCount(dateKey, next) {
+    var n = Math.max(0, Math.floor(Number(next) || 0));
+    visitorLog()[dateKey] = {
+      count: n,
+      by: actorKey(),
+      byName: tAbsActorName(),
+      at: Date.now()
+    };
+    return n;
+  }
   function statusOf(key, childId) {
     var r = recOf(key, childId);
     return r && (r.s === 'p' || r.s === 'a') ? r.s : null;
@@ -4343,16 +4434,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
     });
     // 반에 들어 있지 않은 아이가 있어도 전체 원아 수는 명단 그대로 센다
     var total = all.total;
+    // v5.2 — 일회성 방문 인원(유아부 전체 총원에만 더한다 · 출석률은 원아 기준 그대로)
+    var vis = visitorCountOf(dk);
     return {
-      dk: dk, p: p, a: a, u: u, total: total,
+      dk: dk, p: p, a: a, u: u, total: total, vis: vis,
       rate: total ? Math.round(p / total * 100) : 0,
       rows: rows
     };
   }
   function attBoardHtml() {
     var b = attBoardData();
+    var visTxt = b.vis > 0 ? ' <span class="ab-vis">방문 +' + b.vis + '명 · 총원 ' + (b.p + b.vis) + '명</span>' : '';
     var line = b.total
-      ? '<span>총 <b>' + b.p + '</b> / ' + b.total + '명 출석</span> <span>· 결석 ' + b.a + '</span> <span>· 미체크 ' + b.u + '</span>'
+      ? '<span>총 <b>' + b.p + '</b> / ' + b.total + '명 출석</span>' + visTxt + ' <span>· 결석 ' + b.a + '</span> <span>· 미체크 ' + b.u + '</span>'
       : '<span>아직 등록된 아이가 없어요</span>';
     return '<section class="ab-card" data-action="ab-summary" data-cls="all" tabindex="0" role="button"' +
         ' aria-label="' + esc(fmtMD(b.dk) + ' 주일 출석 현황 · 눌러서 전체 출석·결석 명단 보기') + '">' +
@@ -4401,6 +4495,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return {
       dk: dk, cls: cid, rows: rows, per: per, all: all, total: kids.length,
       p: rows.p.length, a: rows.a.length, u: rows.u.length,
+      // v5.2 — 방문 인원은 전체(반 필터 없음) 볼 때만 총원에 함께 보여 준다
+      vis: (!cid) ? visitorCountOf(dk) : 0,
       rate: kids.length ? Math.round(rows.p.length / kids.length * 100) : 0
     };
   }
@@ -4461,7 +4557,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return '<div class="modal-head">' +
         '<div><h3>' + esc(fmtMD(d.dk)) + ' 주일 출석 명단</h3>' +
           '<p>' + (d.cls ? esc(className(d.cls)) + ' · ' : '') +
-            '총 <b>' + d.p + '</b>/' + d.total + '명 출석 · 결석 ' + d.a + ' · 미체크 ' + d.u + '</p></div>' +
+            '총 <b>' + d.p + '</b>/' + d.total + '명 출석 · 결석 ' + d.a + ' · 미체크 ' + d.u +
+            (d.vis > 0 ? ' · 방문 ' + d.vis + '명 · 총원 ' + (d.p + d.vis) + '명' : '') + '</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button>' +
       '</div>' +
       '<div class="as-sum">' +
@@ -4552,7 +4649,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '맨 위 <span class="k">런던순복음교회 유아부</span> 카드를 누르면 <b>2027 연간계획표</b>(월별 설교·성경학교·절기)가 열려요. 이어서 <span class="k">주일 출석 현황</span>(숫자로만 · 누르면 세부 명단), <span class="k">이번 주 순복이</span>·<span class="k">선생님 출석·불참 달력</span> 위젯, <span class="k">반으로 입장</span>, <span class="k">임원 · 교역자 입장</span>, <span class="k">담당 선생님 명단</span>(반별 + 임원·교역자), <span class="k">졸업 예정</span>, 맨 아래 <span class="k">시스템 관리</span>(4자리 PIN)가 있어요.' +
           (data.classPinEnabled ? ' 지금은 <b>반별 PIN 잠금이 켜져</b> 반 카드를 누를 때 4자리를 물어봐요.' : '')) +
         item('check', '반 출석 화면 — 출석 체크에만 집중',
-          '반에 들어가면 <b>아이들 출석 체크</b>만 보여요. 위에서 주일 또는 <b>성경학교 · 특별행사 날짜</b>(달력·행사 칩)를 고르고, 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적고, 이달 생일 아이는 카드에 케이크 배지로 표시돼요. 출석·메모는 누르면 바로 저장돼요.') +
+          '반에 들어가면 <b>아이들 출석 체크</b>만 보여요. 위에서 주일 또는 <b>성경학교 · 특별행사 날짜</b>(달력·행사 칩)를 고르고, 아이 카드를 누를 때마다 <span class="k">출석</span> → <span class="k">결석</span> → <span class="k">비움</span>으로 바뀌어요. 메모는 카드의 메모 칸에 바로 적고, 이달 생일 아이는 카드에 케이크 배지로 표시돼요. 출석·메모는 누르면 바로 저장돼요. 임원 · 교역자는 전체 출석 화면에서 <span class="k">방문 [−] N [+]</span>로 명단에 없는 일회성 방문 인원을 세어 총원(<b>출석 N명 + 방문 M명 = 총 K명</b>)에 더해 볼 수 있어요(반별 화면 · 반별 출석률에는 넣지 않아요).') +
         item('users', '장기결석 · 귀국 탭',
           '반 화면 위쪽 <span class="k">출석 명단 | 장기결석 · 귀국</span> 탭에서 오랫동안 못 나오는 아이와 귀국한 아이를 따로 관리해요. <b>상태 변경</b>을 눌러 <span class="k">정상 / 장기결석 / 귀국</span>과 메모를 저장하면 출석 명단과 통계에서 빠지고 이 탭에 모여요.') +
         item('camera', '아이 정보 · 사진 (반 선생님도 가능)',
@@ -5523,12 +5620,17 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var pct = stats.rate;
     var pW = stats.total ? Math.round(stats.p / stats.total * 1000) / 10 : 0;
     var aW = stats.total ? Math.round(stats.a / stats.total * 1000) / 10 : 0;
+    // v5.2 — 방문 인원 카운터는 유아부 전체(전체 보기) 총원 영역에만 · 반별 화면에는 넣지 않는다
+    var allScope = (cls === 'all');
+    var visitN = allScope ? visitorCountOf(dateKey) : 0;
+    var visitEditable = allScope && isAdmin;
     var summary =
       '<div class="card summary">' +
         '<div class="summary-top">' +
           '<div>' +
             '<div class="left">' + (cls === 'all' ? '유아부 전체' : esc(className(cls))) + ' · ' + stats.total + '명</div>' +
             '<div class="summary-big"><b>' + stats.p + '</b>명 출석</div>' +
+            (visitN > 0 ? '<div class="summary-visit">출석 ' + stats.p + '명 + 방문 ' + visitN + '명 = <b>총 ' + (stats.p + visitN) + '명</b></div>' : '') +
           '</div>' +
           '<div class="summary-side">' +
             '<img class="sum-lamb" src="assets/soonbok-check.png" alt="순복이">' +
@@ -5596,9 +5698,47 @@ body.dnd-on .drag-handle{cursor:grabbing}
       });
     }
 
-    return noticeHtml() + dateBar + chips + summary + selfBtn + bStrip +
+    return noticeHtml() + dateBar + chips + summary +
+      (allScope && attTab === 'list' ? attVisitorCardHtml(dateKey, visitEditable) : '') +
+      selfBtn + bStrip +
       (attTab === 'list' ? '<div class="section-title"><span>출석 명단 <small>' + esc(fmtLong(dateKey)) + ' ' + fmtWk(dateKey) + '</small></span></div>' : '') +
       tabs + bodyList;
+  }
+
+  /* ---------- v5.2 ➕ 일회성 방문 인원 카운터 (유아부 전체 총원 영역에만 한 줄) ---------- */
+  // 명단에 없는 일회성 방문객은 이름 없이 인원수만 센다. 반별 카드·반별 헤더·반별 출석률에는 쓰지 않는다.
+  function attVisitorCardHtml(dateKey, editable) {
+    var v = visitorCountOf(dateKey);
+    var ctl;
+    if (editable) {
+      ctl = '<span class="visitor-ctl">' +
+          '<button type="button" class="visitor-btn" data-action="visitor-dec" aria-label="방문 인원 줄이기"' + (v > 0 ? '' : ' disabled aria-disabled="true"') + '>−</button>' +
+          '<span class="visitor-n" id="visitorCount" aria-live="polite">' + v + '</span>' +
+          '<button type="button" class="visitor-btn plus" data-action="visitor-inc" aria-label="방문 인원 늘리기">+</button>' +
+        '</span>';
+    } else {
+      ctl = '<span class="visitor-n" id="visitorCount">' + v + '</span>';
+    }
+    return '<div class="card visitor-card" id="visitorCard" data-visitor-date="' + esc(dateKey) + '">' +
+        '<div class="visitor-main">' +
+          '<span class="visitor-ico" aria-hidden="true">' + svgIco('user') + '</span>' +
+          '<span class="visitor-tx"><b>방문</b><small>명단에 없는 일회성 방문</small></span>' +
+          ctl +
+        '</div>' +
+      '</div>';
+  }
+  // 방문 인원 +1 / −1 (0명 미만 불가) · 유아부 전체 총원 영역에서만 · 임원 · 교역자만
+  function changeVisitors(delta) {
+    var t = currentTeacher();
+    if (!t) return;
+    if (t.role !== 'admin' || ui.cls !== 'all') { toast('방문 인원은 임원 · 교역자 전체 출석 화면에서만 셀 수 있어요.'); return; }
+    var key = ui.date;
+    var cur = visitorCountOf(key);
+    var nxt = Math.max(0, cur + delta);
+    if (nxt === cur) return;                       // 0명에서 −는 아무 일도 없음
+    setVisitorCount(key, nxt);
+    save();
+    render();
   }
 
   function chipHtml(id, label, count, active, locked) {
@@ -9830,6 +9970,14 @@ body.dnd-on .drag-handle{cursor:grabbing}
         allPresent();
         break;
 
+      case 'visitor-inc':
+        changeVisitors(1);
+        break;
+
+      case 'visitor-dec':
+        changeVisitors(-1);
+        break;
+
       /* ---- v1.8 — 명단 정리 (일괄 선택 삭제) · v2.2 반 관리 안에서 ---- */
       case 'sel-class': {
         if (!adminOnly()) break;
@@ -10584,6 +10732,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
   var TP_ROW_KEY = 'att:__tprayer';
   // v2.4 — 선생님 출석·불참 달력도 같은 att: 이름공간에 한 줄로 둔다 (모르는 기기는 그냥 무시)
   var TA_ROW_KEY = 'att:__tabsence';
+  // v5.2 — 일회성 방문 인원 카운터도 같은 att: 이름공간에 한 줄로 둔다 (원아 id · 날짜 키와 충돌하지 않음)
+  var V_ROW_KEY = 'att:__visitors';
 
   var sb = null;
   var sync = {
@@ -10645,9 +10795,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var sbRow = d.soonboki || {};
     var tpRow = d.teacherPrayers || {};
     var taRow = d.teacherAbsence || {};
+    var vRow = d.visitors || {};
     if (canon(sbRow) !== '{}' || sync.base[SB_ROW_KEY] != null) out[SB_ROW_KEY] = sbRow;
     if (canon(tpRow) !== '{}' || sync.base[TP_ROW_KEY] != null) out[TP_ROW_KEY] = tpRow;
     if (canon(taRow) !== '{}' || sync.base[TA_ROW_KEY] != null) out[TA_ROW_KEY] = taRow;
+    if (canon(vRow) !== '{}' || sync.base[V_ROW_KEY] != null) out[V_ROW_KEY] = vRow;
     return out;
   }
 
@@ -10711,6 +10863,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (key === SB_ROW_KEY) { data.soonboki = normSoonboki(value); return true; }
     if (key === TP_ROW_KEY) { data.teacherPrayers = normTeacherPrayers(value); return true; }
     if (key === TA_ROW_KEY) { data.teacherAbsence = normTeacherAbsence(value); return true; }
+    if (key === V_ROW_KEY) { data.visitors = normVisitors(value); return true; }
     if (key.indexOf('att:') === 0) {
       if (!data.attendance) data.attendance = {};
       data.attendance[key.slice(4)] = (value && typeof value === 'object') ? value : {};
@@ -10725,7 +10878,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   function isWeekKey(key) {
-    if (key === SB_ROW_KEY || key === TP_ROW_KEY || key === TA_ROW_KEY) return false;
+    if (key === SB_ROW_KEY || key === TP_ROW_KEY || key === TA_ROW_KEY || key === V_ROW_KEY) return false;
     return key.indexOf('att:') === 0 || key.indexOf('prayer:') === 0;
   }
 
@@ -10770,9 +10923,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
       }
       var localValue = rowsFromData()[key];
       var dirty = sync.base[key] !== canon(localValue);          // 이 기기에서 고친 내용이 아직 안 올라갔다
-      if (dirty && key === TA_ROW_KEY) {
-        // v2.4 — 선생님 불참은 다른 기기 기록과 합쳐서 둘 다 살린다 (날짜·선생님별로 더 늦은 기록)
-        writeRow(key, mergeTeacherAbsence(localValue, row.data));
+      if (dirty && (key === TA_ROW_KEY || key === V_ROW_KEY)) {
+        // v2.4 — 선생님 불참 · v5.2 — 방문 인원은 다른 기기 기록과 합쳐서 둘 다 살린다 (칸별로 더 늦은 기록)
+        writeRow(key, key === TA_ROW_KEY ? mergeTeacherAbsence(localValue, row.data) : mergeVisitors(localValue, row.data));
         sync.base[key] = canon(row.data);
         sync.revs[key] = rev;
         changed = true;
@@ -10933,7 +11086,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function blankData() {
     return normalizeData({
       version: DATA_VERSION, classes: [], admins: [], teachers: [], children: [],
-      attendance: {}, prayers: {}, soonboki: {}, teacherPrayers: {}, teacherAbsence: {},
+      attendance: {}, prayers: {}, soonboki: {}, teacherPrayers: {}, teacherAbsence: {}, visitors: {},
       classPinEnabled: false, events: []
     });
   }

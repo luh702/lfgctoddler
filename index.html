@@ -1765,10 +1765,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .role-chip.on{background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1.5px var(--primary)}
 .role-chip.on[data-staff="1"]{background:var(--lav-soft);color:var(--lav-ink);box-shadow:inset 0 0 0 1.5px var(--lav)}
 .rb-teach{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:top;line-height:1.35;max-width:100%}
+.rb-role{display:none;font-size:8px;line-height:1.15;height:9.2px;margin-bottom:1px;font-weight:800;letter-spacing:.1px;color:#8B82AD;white-space:nowrap}
+.rb-t.has-role .rb-role,.rb-nm.has-role .rb-role{display:block}
 .rb-tl{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 3px;min-width:0}
 .rb-tn{font-weight:800;color:var(--ink);line-height:1.35}
 .rb-teach.absent .rb-tn{color:var(--absent-ink)}
 .rb-sep{display:inline-flex;align-items:center;height:1.35em;vertical-align:top;margin:0 3px;font-size:11.5px;line-height:1;color:var(--muted);flex:0 0 auto}
+.rb-t.has-role .rb-sep,.rb-nm.has-role .rb-sep{margin-top:10.2px}
 .staff-row .rb-nm{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:4px;line-height:1.35}
 .al-tx .role-tags,.ta-nm .role-tags{vertical-align:-1px}
 .avail-badge{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:99px;font-size:9.5px;font-weight:800;background:var(--lav-soft);color:var(--lav-ink);margin-left:3px;vertical-align:middle}
@@ -5136,26 +5139,37 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '</button>';
   }
 
-  // v5.0 보강 — 불참 선생님 칩: 빨간 이름 + ×, 사유는 이름 바로 아래 작은 (사유)
-  function teacherChipHtml(tr, e) {
+  // v5.0 보강 — 담당 선생님 명단 전용 직분 라벨: 기본 '교사'는 숨기고 직분만 이름 위에 작게
+  function rosterRoleText(tr) {
+    var rs = teacherRolesOf(tr);
+    var out = [];
+    for (var i = 0; i < rs.length; i++) if (rs[i] !== '교사') out.push(rs[i]);
+    return out.join(' · ');
+  }
+  function hasRosterRole(tr) { return !!rosterRoleText(tr); }
+  // v5.0 보강 — 선생님 칩: (직분) / 이름 + × / (사유) 3단 세로 구조
+  // rosterMode=true: 담당 선생님 명단용(직분을 이름 위 작은 글씨로, '교사' 숨김 · 배지 없음)
+  // rosterMode=false: 출석 탭 반 헤더용(기존 역할 배지 그대로)
+  function teacherChipHtml(tr, e, rosterMode) {
     var absent = !!e;
     var reason = (e && e.reason) ? String(e.reason).trim() : '';
     return '<span class="rb-teach' + (absent ? ' absent' : '') + '">' +
+      (rosterMode ? '<span class="rb-role">' + esc(rosterRoleText(tr)) + '</span>' : '') +
       '<span class="rb-tl"><b class="rb-tn">' + esc(tr.name) + '</b>' +
         (absent ? '<span class="t-ab" aria-label="불참">' + svgIco('x') + '</span>' : '') +
-        roleTagsHtml(tr) +
+        (rosterMode ? '' : roleTagsHtml(tr)) +
       '</span>' +
       (reason ? '<span class="rb-reason">(' + esc(reason) + ')</span>' : '') +
     '</span>';
   }
   // v2.4 — 고른 주일에 불참인 선생님은 빨간 이름 + ×, 사유는 이름 아래 작은 (사유)
   // 선생님 이름 + 그 날 불참 표시 (HTML — 이름·사유는 이 함수에서 escape 한다)
-  function teacherNamesAbsHtml(classId, dateKey) {
+  function teacherNamesAbsHtml(classId, dateKey, rosterMode) {
     var ts = teachersOfClass(classId);
     if (!ts.length) return '선생님 미배정';
     return ts.map(function (tr) {
       var e = dateKey ? tAbsOf(dateKey, tr.id) : null;
-      return teacherChipHtml(tr, e);
+      return teacherChipHtml(tr, e, rosterMode);
     }).join('<span class="rb-sep" aria-hidden="true">·</span>');
   }
   // 담당 선생님 명단 (홈 · 로비) — 반별 + 임원 · 교역자 + 미배정 교사
@@ -5170,19 +5184,21 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var body = data.classes.map(function (c) {
       var ts = teachersOfClass(c.id);
       var meta = classMeta(c.id);
+      var rowRole = ts.some(hasRosterRole);
       return '<div class="rb-row' + (c.id === mine ? ' now' : '') + '">' +
         '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
         '<span class="rb-nm" style="--cc:' + meta.color + '">' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
-        '<span class="rb-t' + (ts.length ? '' : ' none') + '">' +
-          teacherNamesAbsHtml(c.id, ui.date) + '</span>' +
+        '<span class="rb-t' + (ts.length ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' +
+          teacherNamesAbsHtml(c.id, ui.date, true) + '</span>' +
         (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
       '</div>';
     }).join('');
     if (staff.length) {
+      var staffRole = staff.some(hasRosterRole);
       body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
         '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
-        '<span class="rb-nm rb-staff-list">' + staff.map(function (x) {
-          return teacherChipHtml(x, tAbsOf(ui.date, x.id));
+        '<span class="rb-nm rb-staff-list' + (staffRole ? ' has-role' : '') + '">' + staff.map(function (x) {
+          return teacherChipHtml(x, tAbsOf(ui.date, x.id), true);
         }).join('<span class="rb-sep" aria-hidden="true">·</span>') + '</span></div>';
     }
     var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });

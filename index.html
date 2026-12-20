@@ -797,6 +797,19 @@ textarea.input{height:auto;min-height:64px;padding:12px 14px;font-size:14px;line
 .t-ab{display:inline-flex;align-items:center;justify-content:center;color:var(--absent-ink);font-size:10.5px;font-weight:800;line-height:1;flex:0 0 auto}
 .t-ab .svgi{font-size:10.5px}
 .rb-reason{display:block;margin-top:1px;font-size:9.5px;line-height:1.25;font-weight:700;color:var(--absent-ink);opacity:.82;max-width:5.4em;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+/* v5.1 — 평일·성회 참석 모드: 참석(초록) · 미체크(연한 회색) · 참석자만 보기 */
+.rb-teach.present .rb-tn{color:var(--present-ink)}
+.rb-teach.waiting .rb-tn{color:#9BA2BA}
+.rb-teach.waiting .rb-role{opacity:.72}
+.roster-presbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #E4F4EC;background:linear-gradient(180deg,#F5FCF9,#EAF8F2)}
+.roster-presbar .rpb-info{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:11px;font-weight:800;color:var(--present-ink)}
+.roster-presbar .rpb-info .svgi{font-size:12px;flex:0 0 auto}
+.roster-presbar .rpb-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roster-presbar .rpb-cnt{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#fff;color:var(--present-ink);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,130,101,.12),0 0 0 1px rgba(169,231,211,.7)}
+.roster-presbar .rpb-toggle{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;border-radius:999px;padding:6px 10px;background:#fff;color:var(--ink-soft);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,42,92,.07),0 0 0 1px rgba(184,192,225,.35)}
+.roster-presbar .rpb-toggle .svgi{font-size:11px}
+.roster-presbar .rpb-toggle.on{background:var(--present-ink);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 5px -1px rgba(12,130,101,.4)}
+.rb-empty{padding:14px 12px;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
 
 .tcal-card .tc-tx small .svgi{vertical-align:-.12em}
 .tcal-card .tc-n .svgi{font-size:10px;vertical-align:-.1em}
@@ -1581,6 +1594,41 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .tup-row .n{color:var(--absent-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ab-hint{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--muted);font-weight:700}
 .ab-hint .svgi{font-size:12px;vertical-align:-.12em}
+/* v5.1 — 달력 참석 모드 · 불참 모드 | 참석 모드 토글 · 행사명 메모 */
+.tc-cell.pres{background:var(--present-soft);color:var(--present-ink)}
+.tc-cell.pres .tc-d{color:var(--present-ink)}
+.tc-cell.pres .tc-n{background:var(--grad-mint);box-shadow:0 1px 3px rgba(12,130,101,.4)}
+.tc-cell.pres.sel,.tc-cell.pres.sel .tc-d{background:var(--grad-primary);color:#fff}
+.tc-cell .tc-ev{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:99px;background:var(--present)}
+.tc-cell.sel .tc-ev{background:#fff}
+.tc-legend{flex-wrap:wrap;row-gap:3px}
+.tc-legend .dot.present{background:var(--present)}
+.tc-dayctl{margin:8px 0 4px;padding:10px 11px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shsm),var(--ring)}
+.tc-dayctl.present{background:linear-gradient(180deg,#FFFFFF,#F1FBF7);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(169,231,211,.6)}
+.tc-dayctl-top{display:flex;align-items:center;gap:7px}
+.tc-mode{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#EEF1FB}
+.tc-mode button{font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;color:var(--muted);line-height:1.2}
+.tc-mode button.on{background:#fff;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,42,92,.1);color:var(--ink)}
+.tc-mode button.on[data-mode="absent"]{color:var(--absent-ink)}
+.tc-mode button.on[data-mode="present"]{color:var(--present-ink)}
+.tc-dayctl-hint{margin:6px 2px 0;font-size:10px;font-weight:700;color:var(--muted);line-height:1.45}
+.tc-title-form{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tc-title-form .tc-title-in{width:auto;flex:1;min-width:0;font-size:12px;font-weight:700;padding:8px 10px;border-radius:12px;background:#fff;box-shadow:inset 0 1px 2px rgba(30,42,92,.08),0 0 0 1px rgba(184,192,225,.35)}
+.tc-title-form .tc-title-save{flex:0 0 auto;height:34px;padding:0 11px;border-radius:11px;background:linear-gradient(180deg,#FFFFFF,#EEF2FC);color:var(--ink-soft);font-size:11px;font-weight:800;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,42,92,.07)}
+.tc-dayctl.present .tc-title-form .tc-title-save{background:var(--present-soft);color:var(--present-ink)}
+.ta-evline{display:flex;align-items:center;gap:4px;margin:0 2px 6px;font-size:11px;font-weight:800;color:var(--present-ink)}
+.ta-evline .svgi{font-size:12px}
+.ta-head small.pres{color:var(--present-ink)}
+.ta-row.present{background:var(--present-soft);box-shadow:none}
+.ta-row.present .ta-nm{color:var(--present-ink)}
+.ta-row.present .ta-st{color:var(--present-ink)}
+.ta-row.waiting .ta-nm{color:#9BA2BA}
+.ta-row.waiting .ta-st{color:#9BA2BA}
+.ta-row.waiting .ta-pbtn{background:var(--present-soft);color:var(--present-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(169,231,211,.7)}
+.ta-row.present .ta-pbtn{background:var(--present-ink);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 5px -1px rgba(12,130,101,.4)}
+.tup-row.pres .n{color:var(--present-ink)}
+.tup-row.pres .n.none{color:var(--muted)}
+.tcal-card .tc-n.pres{background:var(--present-soft);color:var(--present-ink)}
 
 /* =========================================================
    하단 탭바 — 반투명 블러 플로팅 글래스 바
@@ -2100,6 +2148,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     pWeek: null,               // 기도 탭 기준 주일
     memoOpen: null,            // childId
     rosterOpen: false,         // 담당 선생님 명단 펼침
+    rosterPresOnly: false,     // v5.1 — 평일·성회 참석 모드: 참석자만 보기
     gradOpen: false,           // v5.0 — 졸업 예정자 모아보기 (기본 접힘)
     gradPastOpen: false,       // v1.5 — 지난 졸업 대상까지 보기
     bMonth: null,              // { y, m }
@@ -2113,7 +2162,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
   };
 
   // v2.4 — 선생님 출석·불참 달력 창의 상태 (달력에서 고른 날짜 · 사유 입력 중인 선생님)
-  var tcal = { y: null, m: null, date: null, edit: null };
+  // v5.1 — picked: 달력에서 사용자가 직접 고른 날('YYYY-MM-DD' · 없으면 '') — 홈 명단·달력 위젯이 그 날을 보여 준다
+  var tcal = { y: null, m: null, date: null, edit: null, picked: '' };
 
   /* =========================================================
      3. 유틸
@@ -3028,6 +3078,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
   // v2.4 — 선생님 불참은 { 'YYYY-MM-DD': { 선생님id: { reason, by, byName, at } } }
   //  사유가 빈 기록은 '불참 취소' 표시로 남긴다 (다른 기기에서 되살아나지 않게). 60일이 지난 취소 표시는 정리.
+  // v5.1 — 평일·성회 '참석 모드' 확장(같은 att:__tabsence 안에 저장 · 기존 기록 100% 호환):
+  //  · 선생님id: { kind:'present', by, byName, at } (참석 체크) · { kind:'present', on:false, ... } (참석 해제 표시, 60일 뒤 정리)
+  //  · '__mode': { mode:'present'|'absent', by, byName, at } (날짜별 수동 모드 전환)
+  //  · '__title': { title, by, byName, at } (행사명 메모 · 빈 값은 지움 표시)
   function normTeacherAbsence(src) {
     var out = {};
     if (!src || typeof src !== 'object' || Object.prototype.toString.call(src) === '[object Array]') return out;
@@ -3040,13 +3094,34 @@ body.dnd-on .drag-handle{cursor:grabbing}
       Object.keys(day).forEach(function (tid) {
         var e = day[tid];
         if (!e || typeof e !== 'object') return;
-        var reason = (typeof e.reason === 'string') ? e.reason.trim().slice(0, 40) : '';
         var at = Number(e.at) || 0;
+        var by = (typeof e.by === 'string') ? e.by : null;
+        var byName = String(e.byName || '').slice(0, 30);
+        if (tid === '__mode') {
+          if (e.mode !== 'present' && e.mode !== 'absent') return;
+          rows.__mode = { mode: e.mode, by: by, byName: byName, at: at };
+          return;
+        }
+        if (tid === '__title') {
+          var ttl = (typeof e.title === 'string') ? e.title.trim().slice(0, 30) : '';
+          if (!ttl && at < horizon) return;
+          rows.__title = { title: ttl, by: by, byName: byName, at: at };
+          return;
+        }
+        if (tid.indexOf('__') === 0) return;          // 모르는 예약 키는 그냥 둔다(다른 기능 몫)
+        if (e.kind === 'present') {
+          if (e.on === false && at < horizon) return;
+          var p = { kind: 'present', by: by, byName: byName, at: at };
+          if (e.on === false) p.on = false;
+          rows[String(tid)] = p;
+          return;
+        }
+        var reason = (typeof e.reason === 'string') ? e.reason.trim().slice(0, 40) : '';
         if (!reason && at < horizon) return;
         rows[String(tid)] = {
           reason: reason,
-          by: (typeof e.by === 'string') ? e.by : null,
-          byName: String(e.byName || '').slice(0, 30),
+          by: by,
+          byName: byName,
           at: at
         };
       });
@@ -3663,16 +3738,18 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return data.teacherAbsence;
   }
   // 그 날 불참 기록이 있으면 돌려준다 (사유가 빈 기록은 '취소됨'으로 보고 없는 것으로 본다)
+  // v5.1 — 참석 모드 기록(kind:'present')은 불참이 아니므로 null 을 돌려준다
   function tAbsOf(dateKey, teacherId) {
     var day = tAbsLog()[dateKey];
     var e = day ? day[teacherId] : null;
-    return (e && e.reason) ? e : null;
+    return (e && e.kind !== 'present' && e.reason) ? e : null;
   }
   function tAbsCount(dateKey) {
     var day = tAbsLog()[dateKey] || {};
     var n = 0;
     Object.keys(day).forEach(function (id) {
-      if (day[id] && day[id].reason && teacherById(id)) n++;
+      if (id.indexOf('__') === 0) return;          // 예약 키(__mode · __title)는 선생님이 아니다
+      if (day[id] && day[id].kind !== 'present' && day[id].reason && teacherById(id)) n++;
     });
     return n;
   }
@@ -3685,6 +3762,61 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (e) out.push({ t: tr, e: e });
     });
     return out;
+  }
+
+  /* ---------- v5.1 — 평일·성회 '참석 모드' 확장 ----------
+     같은 att:__tabsence 안에 예약 키(__mode · __title)와 kind:'present' 기록을 둔다.
+     · 주일(일) = 불참 모드(기본) · 평일(월~토) = 참석 모드(기본) · 날짜별 __mode 로 바꾼다
+     · 기존 불참 기록({ reason, by, byName, at })은 모양 그대로 100% 호환된다 */
+  function tDayDefaultMode(dateKey) {
+    return (parseISO(dateKey).getDay() === 0) ? 'absent' : 'present';
+  }
+  function tDayReserved(dateKey, key) {
+    var day = tAbsLog()[dateKey];
+    var e = day ? day[key] : null;
+    return (e && typeof e === 'object') ? e : null;
+  }
+  function tDayMode(dateKey) {
+    var m = tDayReserved(dateKey, '__mode');
+    if (m && (m.mode === 'present' || m.mode === 'absent')) return m.mode;
+    return tDayDefaultMode(dateKey);
+  }
+  // 직접 적은 행사명(__title) — 없으면 행사 출석일(data.events)의 행사명을 쓴다
+  function tDayOwnTitle(dateKey) {
+    var m = tDayReserved(dateKey, '__title');
+    return (m && typeof m.title === 'string') ? m.title : '';
+  }
+  function tDayTitle(dateKey) {
+    return tDayOwnTitle(dateKey) || (dateKey ? eventTitleOn(dateKey) : '');
+  }
+  function tPresOf(dateKey, teacherId) {
+    var day = tAbsLog()[dateKey];
+    var e = day ? day[teacherId] : null;
+    return (e && e.kind === 'present' && e.on !== false) ? e : null;
+  }
+  function tPresCount(dateKey) {
+    var day = tAbsLog()[dateKey] || {};
+    var n = 0;
+    Object.keys(day).forEach(function (id) {
+      if (id.indexOf('__') === 0) return;
+      var e = day[id];
+      if (e && e.kind === 'present' && e.on !== false && teacherById(id)) n++;
+    });
+    return n;
+  }
+  // 그 날 참석으로 체크된 선생님 목록 — { t: 선생님, e: 기록 }. classId를 주면 그 반만
+  function tPresList(dateKey, classId) {
+    var out = [];
+    data.teachers.forEach(function (tr) {
+      if (classId && (tr.classIds || []).indexOf(classId) < 0) return;
+      var e = tPresOf(dateKey, tr.id);
+      if (e) out.push({ t: tr, e: e });
+    });
+    return out;
+  }
+  // 그 날의 모드에 맞는 숫자 (참석 모드 = 참석 N명 · 불참 모드 = 불참 N명)
+  function tDayCount(dateKey) {
+    return tDayMode(dateKey) === 'present' ? tPresCount(dateKey) : tAbsCount(dateKey);
   }
   // 누가 적을 수 있나 — 관리자는 모두, 반 선생님은 자기 반 선생님만
   // v2.5 — 로그인 전(게스트)에는 반별 PIN 잠금이 꺼져 있으면(기본값) 바로 적을 수 있고,
@@ -3720,6 +3852,35 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!log[dateKey]) return false;
     if (!log[dateKey][teacherId]) return false;
     log[dateKey][teacherId] = { reason: '', by: actorKey(), byName: tAbsActorName(), at: Date.now() };
+    return true;
+  }
+  // v5.1 — 참석 체크 / 해제. 해제는 on:false 기록을 남겨 다른 기기에서 되살아나지 않게 한다
+  function tPresSet(dateKey, teacherId, on) {
+    var tr = teacherById(teacherId);
+    if (!tr || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+    var log = tAbsLog();
+    if (!log[dateKey]) log[dateKey] = {};
+    var entry = { kind: 'present', by: actorKey(), byName: tAbsActorName(), at: Date.now() };
+    if (!on) entry.on = false;
+    log[dateKey][teacherId] = entry;
+    return true;
+  }
+  // v5.1 — 날짜별 모드 바꾸기(불참 모드 | 참석 모드 · 타임스탬프로 다른 기기와 합침)
+  function tDaySetMode(dateKey, mode) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+    if (mode !== 'present' && mode !== 'absent') return false;
+    var log = tAbsLog();
+    if (!log[dateKey]) log[dateKey] = {};
+    log[dateKey]['__mode'] = { mode: mode, by: actorKey(), byName: tAbsActorName(), at: Date.now() };
+    return true;
+  }
+  // v5.1 — 행사명 한 줄 메모 (빈 값은 '지움' 표시로 남겨 다른 기기에도 반영)
+  function tDaySetTitle(dateKey, title) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+    var t = String(title == null ? '' : title).trim().slice(0, 30);
+    var log = tAbsLog();
+    if (!log[dateKey]) log[dateKey] = {};
+    log[dateKey]['__title'] = { title: t, by: actorKey(), byName: tAbsActorName(), at: Date.now() };
     return true;
   }
   // 선생님을 명단에서 지울 때 그 선생님의 불참 기록도 함께 정리
@@ -4403,7 +4564,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         item('upload', '파일/사진 일괄 등록 · 업데이트',
           '엑셀(.xlsx/.xls/.csv)의 이름·생년월일·반·보호자(이름/관계/연락처)·메모 열을 자동으로 읽어요. PDF는 페이지를 그림으로 바꿔 등록카드 AI 스캔으로 여러 명을 한 번에 읽고, 페이지 속 <b>아이 사진</b>도 찾아 함께 넣어요. 사진 파일도 스캔해요. 읽은 결과는 기존 명단과 대조해 <b>신규 추가 / 기존 정보 업데이트(바뀐 항목 표시)</b>를 확인한 뒤 <b>[일괄 저장]</b>으로 반영해요.') +
         item('calendar', '선생님 출석·불참 달력 · 가능일',
-          '홈의 <span class="k">선생님 출석·불참 달력</span>에서 날짜를 골라 못 나오는 선생님을 <b>불참(사유)</b>으로 표시해요. 선생님 옆 <b>가능일</b>을 누르면 <span class="k">출석 가능일</span>(요일) · <span class="k">격주</span> · <span class="k">온라인 관리</span>와 메모를 저장할 수 있어요. 임원 · 교역자는 반별 명단과 따로 <span class="k">임원 · 교역자</span>로 보여요.') +
+          '홈의 <span class="k">선생님 출석·불참 달력</span>은 <b>요일을 따라 모드가 바뀝니다</b>. 주일은 <b>불참 모드</b>(기본 출석 · 못 오는 분만 불참 사유), 평일·성회는 <b>참석 모드</b>(오는 분만 원탭 <b>참석</b> 체크 + 행사명 한 줄 메모). 날짜 위 <span class="k">불참 모드 | 참석 모드</span>로 바꿀 수 있고, 참석 모드에서는 참석자가 초록, 미체크가 연한 회색이며 홈 명단에서 <span class="k">참석자만 보기</span>로 참석자만 추릴 수 있어요. 선생님 옆 <b>가능일</b>을 누르면 <span class="k">출석 가능일</span>(요일) · <span class="k">격주</span> · <span class="k">온라인 관리</span>와 메모를 저장할 수 있어요. 임원 · 교역자는 반별 명단과 따로 <span class="k">임원 · 교역자</span>로 보여요.') +
         item('sheep', '순복이 · 졸업',
           '<b>순복이는 다음 기록(새 친구 · 순복이 휴가)이 생길 때까지 자동으로 이어져요.</b> <span class="k">이번 주 순복이</span> 위젯에 기간(<span class="k">12/13 ~ 진행 중 (2주째)</span>)이 보이고, <span class="k">이번 주 고르기</span> 맨 위에서 <b>순복이 휴가</b>(빨래 · 쉬는 주)도 고를 수 있어요. 교회에 먼저 돌려받으면 <b>반납 완료 (교회 보관)</b> · <b>수동 반납 취소</b>를 써요. <span class="k">생일</span> 탭에서 이번 달 생일을 축하하고, 홈의 <span class="k">졸업 예정</span> 카드에서 올해·내년 졸업할 아이를 확인해요.') +
         item('pray', '기도제목 · 함께 기도',
@@ -5458,10 +5619,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
   // v5.0 보강 — 선생님 칩: (직분 알약) / 이름 / (사유) 3단 세로 구조 · 가운데 정렬
   // rosterMode=true: 담당 선생님 명단용(직분을 이름 위 작은 연보라 둥근 알약으로, '교사' 숨김 · × 없음)
   // rosterMode=false: 출석 탭 반 헤더용(기존 역할 배지 그대로 · 불참 × 유지)
-  function teacherChipHtml(tr, e, rosterMode) {
+  // v5.1 — presOn=true/false 를 주면 참석 모드: 체크 = 초록, 미체크 = 연한 회색(불참 표시 없음)
+  function teacherChipHtml(tr, e, rosterMode, presOn) {
     var absent = !!e;
+    var presMode = (typeof presOn === 'boolean');
+    var present = presMode && presOn;
     var reason = (e && e.reason) ? String(e.reason).trim() : '';
-    return '<span class="rb-teach' + (absent ? ' absent' : '') + '">' +
+    return '<span class="rb-teach' + (absent ? ' absent' : '') + (presMode ? (present ? ' present' : ' waiting') : '') + '">' +
       (rosterMode ? '<span class="rb-role">' + esc(rosterRoleText(tr)) + '</span>' : '') +
       '<span class="rb-tl"><b class="rb-tn">' + esc(tr.name) + '</b>' +
         (absent && !rosterMode ? '<span class="t-ab" aria-label="불참">' + svgIco('x') + '</span>' : '') +
@@ -5471,49 +5635,117 @@ body.dnd-on .drag-handle{cursor:grabbing}
     '</span>';
   }
   // v2.4 — 고른 주일에 불참인 선생님은 빨간 이름 + ×, 사유는 이름 아래 작은 (사유)
-  // 선생님 이름 + 그 날 불참 표시 (HTML — 이름·사유는 이 함수에서 escape 한다)
+  // v5.1 — 고른 날이 참석 모드(평일·성회)면 체크한 분 초록 · 나머지 연한 회색으로 보여 준다
   function teacherNamesAbsHtml(classId, dateKey, rosterMode) {
     var ts = teachersOfClass(classId);
     if (!ts.length) return '선생님 미배정';
+    var presMode = !!dateKey && tDayMode(dateKey) === 'present';
     return ts.map(function (tr) {
+      if (presMode) return teacherChipHtml(tr, null, rosterMode, !!tPresOf(dateKey, tr.id));
       var e = dateKey ? tAbsOf(dateKey, tr.id) : null;
       return teacherChipHtml(tr, e, rosterMode);
     }).join('<span class="rb-sep" aria-hidden="true">·</span>');
   }
+  // v5.1 — 홈 담당 선생님 명단이 보여 주는 날: 달력에서 직접 고른 날이 있으면 그 날, 없으면 ui.date
+  function rosterDateKey() {
+    return tcalPickedKey() || ui.date || todayISO();
+  }
   // 담당 선생님 명단 (홈 · 로비) — 반별 + 임원 · 교역자 + 미배정 교사
+  //  v5.1 — 참석 모드(평일·성회)면 행사명 + 참석 N명 + '참석자만 보기' 토글, 체크 초록 · 미체크 연한 회색
   function rosterHtml(t, cls) {
     var mine = (cls && cls !== 'all') ? cls : (t ? (t.role === 'admin' ? null : t.classId) : null);
-    var mineAbs = mine ? tAbsList(ui.date, mine).length : tAbsList(ui.date).length;
+    var dateKey = rosterDateKey();
+    var presMode = tDayMode(dateKey) === 'present';
+    var dayTitle = tDayTitle(dateKey);
     var staff = data.teachers.filter(function (x) { return isStaff(x); });
-    var headNames = mine
-      ? (className(mine) + ' · ' + teacherNamesText(mine, ', ') + (mineAbs ? ' · ' + mineAbs + '명 불참' : ''))
-      : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명' + (mineAbs ? ' · ' + mineAbs + '명 불참' : '') + (staff.length ? ' · 임원·교역자 ' + staff.length + '명' : ''));
     var open = !!ui.rosterOpen;
-    var body = data.classes.map(function (c) {
-      var ts = teachersOfClass(c.id);
-      var meta = classMeta(c.id);
-      var rowRole = ts.some(hasRosterRole);
-      return '<div class="rb-row' + (c.id === mine ? ' now' : '') + '">' +
-        '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
-        '<span class="rb-nm" style="--cc:' + meta.color + '">' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
-        '<span class="rb-t' + (ts.length ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' +
-          teacherNamesAbsHtml(c.id, ui.date, true) + '</span>' +
-        (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
-      '</div>';
-    }).join('');
-    if (staff.length) {
-      var staffRole = staff.some(hasRosterRole);
-      body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
-        '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
-        '<span class="rb-nm rb-staff-list' + (staffRole ? ' has-role' : '') + '">' + staff.map(function (x) {
-          return teacherChipHtml(x, tAbsOf(ui.date, x.id), true);
-        }).join('<span class="rb-sep" aria-hidden="true">·</span>') + '</span></div>';
-    }
-    var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
-    if (loose.length) {
-      body += '<div class="staff-head">' + svgIco('teacher') + ' 미배정</div>' +
-        '<div class="rb-row"><span class="rb-dot" style="background:var(--muted)"></span>' +
-        '<span class="rb-nm">' + loose.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>';
+    var presOnly = presMode && !!ui.rosterPresOnly;
+    var presbar = '';
+    var headNames, body;
+    if (presMode) {
+      var presN = mine ? tPresList(dateKey, mine).length : tPresList(dateKey).length;
+      var dDow = WD[parseISO(dateKey).getDay()];
+      headNames = (mine ? (className(mine) + ' · ') : ('전체 ' + data.classes.length + '개 반 · ')) +
+        fmtMD(dateKey) + '(' + dDow + ')' + (dayTitle ? ' · ' + dayTitle : '') +
+        ' · 참석 ' + presN + '명';
+      presbar =
+        '<div class="roster-presbar">' +
+          '<span class="rpb-info">' + svgIco('event') +
+            (dayTitle ? '<b class="rpb-title">' + esc(dayTitle) + '</b>' : '') +
+            '<span class="rpb-cnt">참석 ' + presN + '명</span></span>' +
+          '<button type="button" class="rpb-toggle' + (presOnly ? ' on' : '') + '" data-action="roster-pres-only" aria-pressed="' + (presOnly ? 'true' : 'false') + '">' +
+            (presOnly ? svgIco('check') + ' ' : '') + '참석자만 보기</button>' +
+        '</div>';
+      body = data.classes.map(function (c) {
+        var ts = teachersOfClass(c.id);
+        var meta = classMeta(c.id);
+        var rowRole = ts.some(hasRosterRole);
+        var visible = presOnly ? ts.filter(function (tr) { return !!tPresOf(dateKey, tr.id); }) : ts;
+        if (presOnly && !visible.length) return '';         // 참석자만 보기: 빈 반은 숨김
+        var chips = visible.length
+          ? visible.map(function (tr) {
+              return teacherChipHtml(tr, null, true, !!tPresOf(dateKey, tr.id));
+            }).join('<span class="rb-sep" aria-hidden="true">·</span>')
+          : '선생님 미배정';
+        return '<div class="rb-row' + (c.id === mine ? ' now' : '') + '">' +
+          '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
+          '<span class="rb-nm" style="--cc:' + meta.color + '">' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
+          '<span class="rb-t' + (visible.length ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' + chips + '</span>' +
+          (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
+        '</div>';
+      }).join('');
+      if (staff.length) {
+        var stVis = presOnly ? staff.filter(function (x) { return !!tPresOf(dateKey, x.id); }) : staff;
+        if (stVis.length) {
+          var staffRole = stVis.some(hasRosterRole);
+          body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
+            '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
+            '<span class="rb-nm rb-staff-list' + (staffRole ? ' has-role' : '') + '">' + stVis.map(function (x) {
+              return teacherChipHtml(x, null, true, !!tPresOf(dateKey, x.id));
+            }).join('<span class="rb-sep" aria-hidden="true">·</span>') + '</span></div>';
+        }
+      }
+      var loose = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
+      var looseVis = presOnly ? loose.filter(function (x) { return !!tPresOf(dateKey, x.id); }) : loose;
+      if (looseVis.length) {
+        body += '<div class="staff-head">' + svgIco('teacher') + ' 미배정</div>' +
+          '<div class="rb-row"><span class="rb-dot" style="background:var(--muted)"></span>' +
+          '<span class="rb-nm">' + looseVis.map(function (x) {
+            return teacherChipHtml(x, null, true, !!tPresOf(dateKey, x.id));
+          }).join('<span class="rb-sep" aria-hidden="true">·</span>') + '</span></div>';
+      }
+      if (!body) body = '<div class="rb-empty">아직 참석 표시된 선생님이 없어요 · 달력에서 참석을 눌러 주세요</div>';
+    } else {
+      var mineAbs = mine ? tAbsList(dateKey, mine).length : tAbsList(dateKey).length;
+      headNames = mine
+        ? (className(mine) + ' · ' + teacherNamesText(mine, ', ') + (mineAbs ? ' · ' + mineAbs + '명 불참' : ''))
+        : ('전체 ' + data.classes.length + '개 반 · 선생님 ' + data.teachers.length + '명' + (mineAbs ? ' · ' + mineAbs + '명 불참' : '') + (staff.length ? ' · 임원·교역자 ' + staff.length + '명' : ''));
+      body = data.classes.map(function (c) {
+        var ts = teachersOfClass(c.id);
+        var meta = classMeta(c.id);
+        var rowRole = ts.some(hasRosterRole);
+        return '<div class="rb-row' + (c.id === mine ? ' now' : '') + '">' +
+          '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
+          '<span class="rb-nm" style="--cc:' + meta.color + '">' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
+          '<span class="rb-t' + (ts.length ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' +
+            teacherNamesAbsHtml(c.id, dateKey, true) + '</span>' +
+          (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
+        '</div>';
+      }).join('');
+      if (staff.length) {
+        var staffRole0 = staff.some(hasRosterRole);
+        body += '<div class="staff-head">' + svgIco('dove') + ' 임원 · 교역자</div>' +
+          '<div class="rb-row staff-row"><span class="rb-dot" style="background:var(--lav)"></span>' +
+          '<span class="rb-nm rb-staff-list' + (staffRole0 ? ' has-role' : '') + '">' + staff.map(function (x) {
+            return teacherChipHtml(x, tAbsOf(dateKey, x.id), true);
+          }).join('<span class="rb-sep" aria-hidden="true">·</span>') + '</span></div>';
+      }
+      var loose0 = data.teachers.filter(function (x) { return !isStaff(x) && !(x.classIds || []).length; });
+      if (loose0.length) {
+        body += '<div class="staff-head">' + svgIco('teacher') + ' 미배정</div>' +
+          '<div class="rb-row"><span class="rb-dot" style="background:var(--muted)"></span>' +
+          '<span class="rb-nm">' + loose0.map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>';
+      }
     }
     return '<div class="roster-card' + (open ? ' open' : '') + '">' +
       '<button type="button" class="roster-head" data-action="roster-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -5521,7 +5753,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<span class="rh-txt"><b>담당 선생님 명단</b><small>' + esc(headNames) + '</small></span>' +
         '<span class="chev">›</span>' +
       '</button>' +
-      (open ? '<div class="roster-body">' + body + '</div>' : '') +
+      (open ? '<div class="roster-body">' + presbar + body + '</div>' : '') +
     '</div>';
   }
 
@@ -5535,21 +5767,74 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function anyLooseTeacher() {
     return data.teachers.some(function (x) { return !(x.classIds || []).length; });
   }
-  // v2.5 — 로비 2열 위젯(오른쪽) 달력 카드 (다가오는 주일 불참 요약 · 누르면 달력 창 · v4.0 콤팩트)
+  // v5.1 — 달력에서 사용자가 직접 고른 날(없으면 빈 문자열)
+  function tcalPickedKey() {
+    return (/^\d{4}-\d{2}-\d{2}$/.test(String(tcal.picked || ''))) ? tcal.picked : '';
+  }
+  // v5.1 — 로비 위젯이 보여 줄 다가오는 날: 다음 주일, 또는 그보다 가까운 행사·성회 날
+  function tcalUpcomingKey() {
+    var today = todayISO();
+    var sun = tAbsNextSunday();
+    var limit = iso(addDays(parseISO(today), 60));
+    var best = '';
+    function consider(k) {
+      if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(k) || k < today || k > limit) return;
+      if (!best || k < best) best = k;
+    }
+    eventsOf().forEach(function (e) { consider(e.date); });
+    var log = data.teacherAbsence || {};
+    Object.keys(log).forEach(function (k) {
+      var day = log[k];
+      if (!day || typeof day !== 'object') return;
+      var has = Object.keys(day).some(function (id) {
+        var e = day[id];
+        if (!e || typeof e !== 'object') return false;
+        if (id === '__mode' || id === '__title') return true;
+        if (e.kind === 'present') return e.on !== false;
+        return !!e.reason;
+      });
+      if (has) consider(k);
+    });
+    if (best && best <= sun) return best;
+    return sun;
+  }
+  // v5.1 — 로비 달력 위젯이 쓰는 날 (직접 고른 날이 있으면 그 날 우선)
+  function tcalLobbyDateKey() {
+    return tcalPickedKey() || tcalUpcomingKey();
+  }
+  // v2.5 — 로비 2열 위젯(오른쪽) 달력 카드 (다가오는 주일 불참 / 다가오는 성회 참석 · 누르면 달력 창)
   function tcalLoginCardHtml() {
-    var dk = tAbsNextSunday();
-    var list = tAbsList(dk);
-    var names = list.slice(0, 2).map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ') +
-      (list.length > 2 ? ' 외 ' + (list.length - 2) + '명' : '');
+    var dk = tcalLobbyDateKey();
+    var mode = tDayMode(dk);
+    var title = tDayTitle(dk);
     var lock = !!data.classPinEnabled;
-    var main = list.length
-      ? '<b>' + esc(list[0].t.name) + '</b> ' + (list.length > 1 ? '외 ' + (list.length - 1) + '명' : '불참')
-      : '불참 없음';
-    var sub = esc(fmtMD(dk)) + ' · ' +
-      (lock ? ('잠금 · ' + (anyLooseTeacher() ? '미배정만' : '보기만')) : '열기') + ' ›';
-    return '<button type="button" class="tcal-card tcal-login" data-action="tcal-open" data-date="' + dk + '"' +
-        ' aria-label="선생님 출석·불참 달력 열기 · ' + esc(fmtMD(dk)) + ' ' + esc(fmtWk(dk)) + ' 불참 ' + list.length + '명' +
-        (list.length ? ' · ' + esc(names) : '') + '">' +
+    var main, aria;
+    if (mode === 'present') {
+      var plist = tPresList(dk);
+      var pnames = plist.slice(0, 2).map(function (x) { return x.t.name; }).join(' · ') +
+        (plist.length > 2 ? ' 외 ' + (plist.length - 2) + '명' : '');
+      main = '<b>참석 ' + plist.length + '명</b>';
+      aria = '선생님 출석·불참 달력 열기 · ' + fmtMD(dk) + ' ' + fmtWk(dk) + (title ? ' ' + title : '') +
+        ' 참석 ' + plist.length + '명' + (plist.length ? ' · ' + pnames : '');
+    } else {
+      var list = tAbsList(dk);
+      var anames = list.slice(0, 2).map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ') +
+        (list.length > 2 ? ' 외 ' + (list.length - 2) + '명' : '');
+      main = list.length
+        ? '<b>' + esc(list[0].t.name) + '</b> ' + (list.length > 1 ? '외 ' + (list.length - 1) + '명' : '불참')
+        : '불참 없음';
+      aria = '선생님 출석·불참 달력 열기 · ' + fmtMD(dk) + ' ' + fmtWk(dk) + ' 불참 ' + list.length + '명' +
+        (list.length ? ' · ' + anames : '');
+    }
+    var sub;
+    if (title) {
+      sub = esc(fmtMD(dk)) + ' · ' + esc(title) + (lock ? ' · 잠금' : '') + ' ›';
+    } else {
+      sub = esc(fmtMD(dk)) + ' · ' +
+        (lock ? ('잠금 · ' + (anyLooseTeacher() ? '미배정만' : '보기만')) : '열기') + ' ›';
+    }
+    return '<button type="button" class="tcal-card tcal-login' + (mode === 'present' ? ' present' : '') + '" data-action="tcal-open" data-date="' + dk + '"' +
+        ' aria-label="' + esc(aria) + '">' +
         '<span class="tc-k w-k">' + svgIco('calendar') + ' 선생님 출석·불참 달력</span>' +
         '<span class="w-mid">' +
           '<span class="tc-tx w-tx"><b class="tc-main">' + main + '</b>' +
@@ -5560,14 +5845,20 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
   function tcalCardHtml(t) {
     var dateKey = ui.date;
-    var list = tAbsList(dateKey);
-    var names = list.map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ');
+    var mode = tDayMode(dateKey);
+    var title = tDayTitle(dateKey);
+    var list = mode === 'present' ? tPresList(dateKey) : tAbsList(dateKey);
+    var names = mode === 'present'
+      ? list.map(function (x) { return x.t.name; }).join(' · ')
+      : list.map(function (x) { return x.t.name + '(' + x.e.reason + ')'; }).join(' · ');
     return '<button type="button" class="tcal-card" data-action="tcal-open" data-date="' + dateKey + '" aria-label="선생님 출석·불참 달력 열기">' +
         '<span class="tc-ico">' + svgIco('calendar') + '</span>' +
         '<span class="tc-tx"><b>선생님 출석·불참 달력</b><small>' +
-          esc(fmtMD(dateKey)) + ' ' + esc(fmtWk(dateKey)) + ' · ' +
-          (list.length ? esc(names) : '불참 선생님 없음') + '</small></span>' +
-        '<span class="tc-n' + (list.length ? '' : ' none') + '">' + (list.length ? list.length + '명' : '0명') + '</span>' +
+          esc(fmtMD(dateKey)) + ' ' + esc(fmtWk(dateKey)) + (title ? ' · ' + esc(title) : '') + ' · ' +
+          (mode === 'present'
+            ? ('참석 ' + list.length + '명' + (names ? ' · ' + esc(names) : ''))
+            : (list.length ? esc(names) : '불참 선생님 없음')) + '</small></span>' +
+        '<span class="tc-n' + (list.length ? (mode === 'present' ? ' pres' : '') : ' none') + '">' + (list.length ? list.length + '명' : '0명') + '</span>' +
       '</button>';
   }
   function tcalMonthText() { return tcal.y + '년 ' + tcal.m + '월'; }
@@ -5580,6 +5871,14 @@ body.dnd-on .drag-handle{cursor:grabbing}
     tcal.edit = null;
     openModal(tcalModalHtml(currentTeacher()));
   }
+  // v5.1 — 모달을 다시 그려도 스크롤 위치를 유지 (원탭 참석 체크가 화면 맨 위로 튀지 않게)
+  function tcalRedraw() {
+    var box = document.querySelector('#modalRoot .modal');
+    var sc = box ? box.scrollTop : 0;
+    openModal(tcalModalHtml(currentTeacher()));
+    var nb = document.querySelector('#modalRoot .modal');
+    if (nb) nb.scrollTop = sc;
+  }
   function tcalGridHtml() {
     var lead = new Date(tcal.y, tcal.m - 1, 1).getDay();
     var days = new Date(tcal.y, tcal.m, 0).getDate();
@@ -5589,13 +5888,22 @@ body.dnd-on .drag-handle{cursor:grabbing}
     for (var d = 1; d <= days; d++) {
       var key = tcal.y + '-' + pad2(tcal.m) + '-' + pad2(d);
       var dow = new Date(tcal.y, tcal.m - 1, d).getDay();
-      var cnt = tAbsCount(key);
+      var mode = tDayMode(key);
+      var cnt = mode === 'present' ? tPresCount(key) : tAbsCount(key);
+      var ttl = tDayTitle(key);
       var cls = 'tc-cell' + (dow === 0 ? ' sun' : '') + (key === today ? ' today' : '') +
-        (key === tcal.date ? ' sel' : '') + (cnt ? ' has' : '');
+        (key === tcal.date ? ' sel' : '') +
+        (mode === 'present' ? (cnt ? ' pres' : '') : (cnt ? ' has' : '')) +
+        (ttl ? ' evday' : '');
+      var cellAria = tcal.m + '월 ' + d + '일 ' +
+        (mode === 'present' ? ('참석 ' + cnt + '명') : (cnt ? '불참 ' + cnt + '명' : '불참 없음')) +
+        (ttl ? ' · ' + ttl : '');
       cells += '<button type="button" class="' + cls + '" data-action="tcal-day" data-date="' + key + '"' +
-        ' aria-label="' + tcal.m + '월 ' + d + '일 ' + (cnt ? '불참 ' + cnt + '명' : '불참 없음') + '"' +
+        ' aria-label="' + esc(cellAria) + '"' +
         (key === tcal.date ? ' aria-current="date"' : '') + '>' +
-        '<span class="tc-d">' + d + '</span>' + (cnt ? '<span class="tc-n">' + cnt + '</span>' : '') + '</button>';
+        '<span class="tc-d">' + d + '</span>' +
+        (cnt ? '<span class="tc-n">' + cnt + '</span>' : '') +
+        (ttl ? '<span class="tc-ev" aria-hidden="true"></span>' : '') + '</button>';
     }
     var rest = (7 - ((lead + days) % 7)) % 7;
     for (var j = 0; j < rest; j++) cells += '<span class="tc-cell empty"></span>';
@@ -5605,11 +5913,27 @@ body.dnd-on .drag-handle{cursor:grabbing}
       '<div class="tc-grid">' + cells + '</div>';
   }
   function tAbsRowHtml(t, dateKey, tr) {
-    var e = tAbsOf(dateKey, tr.id);
     var can = canMarkAbsence(t, tr);
+    var ro = '<span class="ta-ro">' + ((!t && tAbsGuestLocked(tr)) ? svgIco('lock') + ' 보기만' : '보기만') + '</span>';
+    if (tDayMode(dateKey) === 'present') {
+      // v5.1 — 참석 모드: 원탭 '참석' 체크 (체크 초록 · 미체크 연한 회색)
+      var on = !!tPresOf(dateKey, tr.id);
+      var pbtn = can
+        ? '<button type="button" class="ta-pbtn' + (on ? ' on' : '') + '" data-action="tcal-pres" data-teacher="' + tr.id + '" data-on="' + (on ? '0' : '1') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? svgIco('check') + ' 참석' : '참석') + '</button>'
+        : ro;
+      return '<div class="ta-row ' + (on ? 'present' : 'waiting') + '">' +
+        '<span class="ta-info">' +
+          '<span class="ta-nm">' + esc(tr.name) + ' ' + roleTagsHtml(tr) + '</span>' +
+          '<span class="ta-av">' + (teacherAvailBadge(tr) || '') +
+            '<button type="button" data-action="tcal-avail" data-teacher="' + tr.id + '">' + svgIco('calendar') + ' 가능일</button>' +
+            '<span class="ta-st">' + (on ? svgIco('check') + ' 참석' : '미체크') + '</span></span>' +
+        '</span>' + pbtn +
+      '</div>';
+    }
+    var e = tAbsOf(dateKey, tr.id);
     var btn = can
       ? '<button type="button" data-action="tcal-edit" data-teacher="' + tr.id + '">' + (e ? '고치기' : svgIco('x') + ' 불참 표시') + '</button>'
-      : '<span class="ta-ro">' + ((!t && tAbsGuestLocked(tr)) ? svgIco('lock') + ' 보기만' : '보기만') + '</span>';
+      : ro;
     return '<div class="ta-row' + (e ? ' absent' : '') + '">' +
       '<span class="ta-info">' +
         '<span class="ta-nm">' + esc(tr.name) + ' ' + roleTagsHtml(tr) + '</span>' +
@@ -5845,24 +6169,99 @@ body.dnd-on .drag-handle{cursor:grabbing}
   }
 
   function tcalUpcomingHtml() {
+    var today = todayISO();
     var base = iso(mostRecentSunday(new Date()));
-    var rows = '';
+    var limit = iso(addDays(parseISO(today), 60));
+    var keys = {};
     for (var i = 0; i < 8; i++) {
       var k = iso(addDays(parseISO(base), 7 * i));
-      var list = tAbsList(k);
-      if (!list.length) continue;
-      rows += '<button type="button" class="tup-row" data-action="tcal-day" data-date="' + k + '">' +
-        '<span class="d">' + esc(fmtMD(k)) + '</span>' +
-        '<span class="n">' + esc(list.map(function (x) { return x.t.name + ' ' + x.e.reason; }).join(' · ')) + '</span></button>';
+      if (k < today) k = iso(addDays(parseISO(k), 7));
+      keys[k] = true;
     }
-    return rows ? '<div class="tup"><div class="tup-h">다가오는 주일 불참</div>' + rows + '</div>' : '';
+    eventsOf().forEach(function (e) { if (e.date >= today && e.date <= limit) keys[e.date] = true; });
+    Object.keys(tAbsLog()).forEach(function (dk) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dk) && dk >= today && dk <= limit) keys[dk] = true;
+    });
+    var list = Object.keys(keys).sort();
+    var rows = '';
+    for (var j = 0; j < list.length && j < 10; j++) {
+      var dk = list[j];
+      var mode = tDayMode(dk);
+      var title = tDayTitle(dk);
+      if (mode === 'present') {
+        var pc = tPresCount(dk);
+        if (!title && !pc) continue;
+        var pnames = tPresList(dk).slice(0, 3).map(function (x) { return x.t.name; }).join(' · ');
+        rows += '<button type="button" class="tup-row pres" data-action="tcal-day" data-date="' + dk + '">' +
+          '<span class="d">' + esc(fmtMD(dk)) + ' ' + esc(WD[parseISO(dk).getDay()]) + '</span>' +
+          '<span class="n' + (pc ? '' : ' none') + '">' + (title ? esc(title) + ' · ' : '') + '참석 ' + pc + '명' +
+            (pnames ? ' · ' + esc(pnames) : '') + '</span></button>';
+      } else {
+        var alist = tAbsList(dk);
+        if (!alist.length && !title) continue;
+        var anames = alist.length ? alist.map(function (x) { return x.t.name + ' ' + x.e.reason; }).join(' · ') : '불참 없음';
+        rows += '<button type="button" class="tup-row" data-action="tcal-day" data-date="' + dk + '">' +
+          '<span class="d">' + esc(fmtMD(dk)) + '</span>' +
+          '<span class="n">' + (title ? esc(title) + ' · ' : '') + esc(anames) + '</span></button>';
+      }
+    }
+    return rows ? '<div class="tup"><div class="tup-h">다가오는 주일 불참 · 성회 참석</div>' + rows + '</div>' : '';
+  }
+  // v5.1 — 불참 모드 | 참석 모드 수동 전환토글 · 행사명 한 줄 메모
+  function tcalModeSegHtml(dateKey) {
+    var mode = tDayMode(dateKey);
+    return '<div class="tc-mode" role="group" aria-label="표시 모드">' +
+      '<button type="button" class="' + (mode === 'absent' ? 'on' : '') + '" data-action="tcal-mode" data-mode="absent" aria-pressed="' + (mode === 'absent' ? 'true' : 'false') + '">불참 모드</button>' +
+      '<button type="button" class="' + (mode === 'present' ? 'on' : '') + '" data-action="tcal-mode" data-mode="present" aria-pressed="' + (mode === 'present' ? 'true' : 'false') + '">참석 모드</button>' +
+    '</div>';
+  }
+  function tcalDayCtlHtml(dateKey) {
+    var mode = tDayMode(dateKey);
+    var own = tDayOwnTitle(dateKey);
+    var evTtl = eventTitleOn(dateKey);
+    var hint = mode === 'present'
+      ? '올 수 있는 선생님만 원탭으로 참석 체크해요'
+      : '기본 출석 · 못 오는 분만 불참(사유)을 표시해요';
+    var ph = evTtl ? ('행사명 · 예: ' + evTtl) : '행사명 메모 (선택) · 예: 부활성회, 교사모임';
+    return '<div class="tc-dayctl' + (mode === 'present' ? ' present' : '') + '">' +
+      '<div class="tc-dayctl-top">' + tcalModeSegHtml(dateKey) + '</div>' +
+      '<div class="tc-dayctl-hint">' + esc(hint) + '</div>' +
+      '<form id="tcalMetaForm" class="tc-title-form" novalidate>' +
+        '<input type="hidden" name="date" value="' + esc(dateKey) + '">' +
+        '<input class="input tc-title-in" id="tcalTitleInput" name="title" type="text" maxlength="30" autocomplete="off" value="' + esc(own) + '" placeholder="' + esc(ph) + '" aria-label="행사명 메모">' +
+        '<button type="submit" class="tc-title-save">저장</button>' +
+      '</form>' +
+    '</div>';
+  }
+  // v5.1 — 행사명 저장 (바뀐 게 없으면 false)
+  function tcalTitleCommit(dateKey, val) {
+    var cur = tDayOwnTitle(dateKey);
+    var v = String(val == null ? '' : val).trim().slice(0, 30);
+    if (v === cur) return false;
+    tDaySetTitle(dateKey, v);
+    tcal.picked = dateKey;
+    save();
+    return true;
+  }
+  function submitTcalMeta(form) {
+    var fd = new FormData(form);
+    var dk = String(fd.get('date') || tcal.date || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) { closeModal(); return; }
+    var changed = tcalTitleCommit(dk, fd.get('title'));
+    tcal.date = dk;
+    tcal.picked = dk;
+    tcalRedraw();
+    toast(changed ? (tDayOwnTitle(dk) ? '행사명을 저장했어요' : '행사명을 비웠어요') : '행사명을 저장했어요');
   }
   function tcalModalHtml(t) {
     if (tcal.edit) return tAbsFormHtml(t);
     var dateKey = tcal.date;
-    var n = tAbsCount(dateKey);
+    var mode = tDayMode(dateKey);
+    var cnt = mode === 'present' ? tPresCount(dateKey) : tAbsCount(dateKey);
+    var sumTxt = mode === 'present' ? ('참석 ' + cnt + '명') : (cnt ? '불참 ' + cnt + '명' : '불참 없음');
+    var title = tDayTitle(dateKey);
     return '<div class="modal-head"><div><h3>선생님 출석·불참 달력</h3>' +
-        '<p>날짜를 골라 못 나오는 선생님을 표시해 두세요</p></div>' +
+        '<p>' + (mode === 'present' ? '평일·성회는 오는 분만 참석을 체크해요' : '주일은 못 나오는 분만 불참(사유)으로 표시해요') + '</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
       '<div class="tc-nav">' +
         '<button class="mn-btn" data-action="tcal-prev" aria-label="지난 달">‹</button>' +
@@ -5871,12 +6270,15 @@ body.dnd-on .drag-handle{cursor:grabbing}
         '<button class="tc-today" data-action="tcal-today">오늘</button>' +
       '</div>' +
       tcalGridHtml() +
-      '<div class="tc-legend"><span><i class="dot"></i>숫자 = 그 날 불참 선생님 수</span><span>일요일 = 주일</span></div>' +
+      '<div class="tc-legend"><span><i class="dot"></i>불참</span><span><i class="dot present"></i>참석</span>' +
+        '<span>일요일 = 불참 모드 · 평일 = 참석 모드</span></div>' +
+      tcalDayCtlHtml(dateKey) +
       '<div class="ta-head">' + esc(fmtLong(dateKey)) + ' ' + esc(fmtWk(dateKey)) +
-        '<small>' + (n ? '불참 ' + n + '명' : '불참 없음') + '</small></div>' +
+        '<small class="' + (mode === 'present' ? 'pres' : '') + '">' + sumTxt + '</small></div>' +
+      (title ? '<div class="ta-evline">' + svgIco('event') + ' ' + esc(title) + '</div>' : '') +
       tcalTeacherListHtml(t) +
       tcalUpcomingHtml() +
-      '<div class="ab-hint">고른 날의 불참은 출석 화면과 담당 선생님 명단에 <b>불참(사유)</b>으로 보여요.' +
+      '<div class="ab-hint">주일(불참 모드)은 못 오는 분만 <b>불참(사유)</b>, 평일·성회(참석 모드)는 오는 분만 <b>참석</b>을 체크해요. 고른 날의 불참·참석은 출석 화면과 담당 선생님 명단에 보여요.' +
         (!t
           ? (' 지금은 <b>로그인 전</b>이라 ' + (data.classPinEnabled
               ? (anyLooseTeacher()
@@ -5934,6 +6336,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var dk = tcal.date;
     tAbsSet(dk, tr.id, reason);
     save();
+    tcal.picked = dk;
     tcal.edit = null;
     render();
     openModal(tcalModalHtml(currentTeacher()));
@@ -5944,10 +6347,27 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!tr || !canMarkAbsence(currentTeacher(), tr)) { toast('이 선생님 불참은 지금 바꿀 수 없어요.'); return; }
     tAbsClear(tcal.date, tr.id);
     save();
+    tcal.picked = tcal.date;
     tcal.edit = null;
     render();
     openModal(tcalModalHtml(currentTeacher()));
     toast(tr.name + ' 선생님 불참을 취소했어요 · 참석으로 돌려놨어요');
+  }
+  // v5.1 — 참석 모드 원탭 참석 체크 / 해제
+  function tcalTogglePres(teacherId) {
+    var tr = teacherById(teacherId);
+    if (!tr) return;
+    if (!canMarkAbsence(currentTeacher(), tr)) {
+      toast(!currentTeacher() ? '반별 잠금이 켜져 있어요 · 반으로 입장하면 표시할 수 있어요.' : '그 반 선생님만 표시할 수 있어요.');
+      return;
+    }
+    var onNow = !!tPresOf(tcal.date, tr.id);
+    tPresSet(tcal.date, tr.id, !onNow);
+    save();
+    tcal.picked = tcal.date;
+    tcal.edit = null;
+    tcalRedraw();
+    toast(tr.name + ' 선생님 ' + fmtMD(tcal.date) + (onNow ? ' 참석을 취소했어요' : ' 참석으로 표시했어요'));
   }
 
   /* ---------- v1.8 — 명단 정리의 아이 줄 · v2.2 한 카드에서 이동·삭제 ---------- */
@@ -6904,6 +7324,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     ui.view = 'attendance';
     ui.memoOpen = null;
     ui.rosterOpen = false;
+    ui.rosterPresOnly = false;
     ui.rosterTab = 'kids';
     resetSel();
     ui.cls = cls;
@@ -9374,6 +9795,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
         render();
         break;
 
+      case 'roster-pres-only':
+        ui.rosterPresOnly = !ui.rosterPresOnly;
+        render();
+        break;
+
       case 'roster-tab':
         ui.rosterTab = el.getAttribute('data-tab') === 'teachers' ? 'teachers' : 'kids';
         ui.memoOpen = null;
@@ -9741,6 +10167,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
         tcal.y = tdObj.getFullYear();
         tcal.m = tdObj.getMonth() + 1;
         tcal.date = tday;
+        tcal.picked = tday;
         tcal.edit = null;
         openModal(tcalModalHtml(currentTeacher()));
         break;
@@ -9761,7 +10188,25 @@ body.dnd-on .drag-handle{cursor:grabbing}
       }
 
       case 'tcal-today':
+        tcal.picked = todayISO();
         tcalOpen(todayISO());
+        break;
+
+      case 'tcal-mode': {
+        var tmode = el.getAttribute('data-mode') === 'present' ? 'present' : 'absent';
+        var tdkM = tcal.date;
+        if (!tdkM || tDayMode(tdkM) === tmode) break;
+        tDaySetMode(tdkM, tmode);
+        tcal.picked = tdkM;
+        tcal.edit = null;
+        save();
+        tcalRedraw();
+        toast(fmtMD(tdkM) + ' ' + (tmode === 'present' ? '참석 모드' : '불참 모드') + '로 바꿨어요');
+        break;
+      }
+
+      case 'tcal-pres':
+        tcalTogglePres(el.getAttribute('data-teacher'));
         break;
 
       case 'tcal-edit':
@@ -9919,6 +10364,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
       case 'modal-close':
         closeModal();
+        render();                  // v5.1 — 달력에서 고른 날·참석 체크를 홈 명단·위젯에도 바로 반영
         break;
 
       case 'confirm-ok':
@@ -9933,6 +10379,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
 
     if (el.id === 'dateInput') {
       if (el.value) { ui.date = el.value; ui.memoOpen = null; resetSel(); render(); }
+      return;
+    }
+    if (el.id === 'tcalTitleInput') {
+      var tf = (el.form && el.form.querySelector) ? el.form.querySelector('input[name="date"]') : null;
+      if (tf && tf.value) tcalTitleCommit(tf.value, el.value);
       return;
     }
     if (el.id === 'photoInput') {
@@ -10070,6 +10521,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     } else if (e.target.id === 'absenceForm') {
       e.preventDefault();
       submitAbsence(e.target);
+    } else if (e.target.id === 'tcalMetaForm') {
+      e.preventDefault();
+      submitTcalMeta(e.target);
     } else if (e.target.id === 'availForm') {
       e.preventDefault();
       submitAvailForm(e.target);

@@ -1812,14 +1812,15 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .role-chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .role-chip.on{background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1.5px var(--primary)}
 .role-chip.on[data-staff="1"]{background:var(--lav-soft);color:var(--lav-ink);box-shadow:inset 0 0 0 1.5px var(--lav)}
-.rb-teach{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:top;line-height:1.35;max-width:100%}
-.rb-role{display:none;font-size:8px;line-height:1.15;height:9.2px;margin-bottom:1px;font-weight:800;letter-spacing:.1px;color:#8B82AD;white-space:nowrap}
-.rb-t.has-role .rb-role,.rb-nm.has-role .rb-role{display:block}
+.rb-teach{display:inline-flex;flex-direction:column;align-items:center;text-align:center;vertical-align:top;line-height:1.35;max-width:100%}
+.rb-role{display:none;box-sizing:border-box;height:13px;padding:1px 4.5px;margin-bottom:1px;border-radius:999px;background:var(--lav-soft);border:1px solid rgba(139,124,246,.28);color:var(--lav-ink);font-size:7.5px;line-height:1.15;font-weight:800;letter-spacing:.1px;white-space:nowrap;align-items:center;justify-content:center}
+.rb-t.has-role .rb-role,.rb-nm.has-role .rb-role{display:inline-flex}
+.rb-role:empty{visibility:hidden}
 .rb-tl{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 3px;min-width:0}
 .rb-tn{font-weight:800;color:var(--ink);line-height:1.35}
 .rb-teach.absent .rb-tn{color:var(--absent-ink)}
 .rb-sep{display:inline-flex;align-items:center;height:1.35em;vertical-align:top;margin:0 3px;font-size:11.5px;line-height:1;color:var(--muted);flex:0 0 auto}
-.rb-t.has-role .rb-sep,.rb-nm.has-role .rb-sep{margin-top:10.2px}
+.rb-t.has-role .rb-sep,.rb-nm.has-role .rb-sep{margin-top:14px}
 .staff-row .rb-nm{flex:1 1 auto;white-space:normal;overflow:visible;text-overflow:clip;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:4px;line-height:1.35}
 .al-tx .role-tags,.ta-nm .role-tags{vertical-align:-1px}
 .avail-badge{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:99px;font-size:9.5px;font-weight:800;background:var(--lav-soft);color:var(--lav-ink);margin-left:3px;vertical-align:middle}
@@ -5454,16 +5455,16 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return out.join(' · ');
   }
   function hasRosterRole(tr) { return !!rosterRoleText(tr); }
-  // v5.0 보강 — 선생님 칩: (직분) / 이름 + × / (사유) 3단 세로 구조
-  // rosterMode=true: 담당 선생님 명단용(직분을 이름 위 작은 글씨로, '교사' 숨김 · 배지 없음)
-  // rosterMode=false: 출석 탭 반 헤더용(기존 역할 배지 그대로)
+  // v5.0 보강 — 선생님 칩: (직분 알약) / 이름 / (사유) 3단 세로 구조 · 가운데 정렬
+  // rosterMode=true: 담당 선생님 명단용(직분을 이름 위 작은 연보라 둥근 알약으로, '교사' 숨김 · × 없음)
+  // rosterMode=false: 출석 탭 반 헤더용(기존 역할 배지 그대로 · 불참 × 유지)
   function teacherChipHtml(tr, e, rosterMode) {
     var absent = !!e;
     var reason = (e && e.reason) ? String(e.reason).trim() : '';
     return '<span class="rb-teach' + (absent ? ' absent' : '') + '">' +
       (rosterMode ? '<span class="rb-role">' + esc(rosterRoleText(tr)) + '</span>' : '') +
       '<span class="rb-tl"><b class="rb-tn">' + esc(tr.name) + '</b>' +
-        (absent ? '<span class="t-ab" aria-label="불참">' + svgIco('x') + '</span>' : '') +
+        (absent && !rosterMode ? '<span class="t-ab" aria-label="불참">' + svgIco('x') + '</span>' : '') +
         (rosterMode ? '' : roleTagsHtml(tr)) +
       '</span>' +
       (reason ? '<span class="rb-reason">(' + esc(reason) + ')</span>' : '') +

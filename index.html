@@ -206,7 +206,13 @@ b,strong{font-weight:800}
 .sb-take.returned .sbt-k{color:#0C8A71}
 .sb-take.returned .sbt-main{color:#1C6B58;white-space:normal;font-size:12.5px;line-height:1.3}
 .sb-take.returned .sbt-sub{color:#5E9C8B;white-space:normal}
+.sb-take.guest{background:linear-gradient(180deg,#F2F8FF 0%,#E4F0FF 100%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(40,90,160,.07),0 8px 16px -8px rgba(74,144,226,.34),0 0 0 1px rgba(178,210,250,.7)}
+.sb-take.guest .sbt-k{color:#3C7AC0}
+.sb-take.guest .sbt-main{color:#234C75}
+.sb-take.guest .sbt-main b{color:#1F5FA8}
+.sb-take.guest .sbt-sub{color:#6A92B8}
 .sb-vtag{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:1.4;background:var(--lav-soft);color:var(--lav-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.85);white-space:nowrap;vertical-align:1px;margin-right:2px}
+.sb-gtag{display:inline-flex;align-items:center;padding:0 5px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:1.5;background:#E1EEFF;color:#2B6CB0;box-shadow:inset 0 1px 0 rgba(255,255,255,.85);white-space:nowrap;vertical-align:1px}
 .sb-per{font-weight:800;color:#A98C67}
 .sb-per .sb-ext{font-weight:800;color:#B5792F}
 .sb-per .sb-ext.ongoing{color:#C4651B}
@@ -1428,6 +1434,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .sb-card.vacation .sc-k{color:#7B6FD0}
 .sb-card.vacation .sc-main{color:#4B4188}
 .sb-card.vacation .sc-per,.sb-card.vacation .sc-memo{color:#8B84AE}
+.sb-card.guest{background:linear-gradient(180deg,#F2F8FF 0%,#E6F0FF 100%);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(74,144,226,.34),0 0 0 1px rgba(178,210,250,.7)}
+.sb-card.guest .sc-k{color:#3C7AC0}
+.sb-card.guest .sc-main{color:#234C75}
+.sb-card.guest .sc-per,.sb-card.guest .sc-memo{color:#6A92B8}
 
 .sbm-week{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:17px;background:linear-gradient(180deg,#FFFFFF,#F9FAFF);border:0;box-shadow:var(--shsm),var(--ring);margin-bottom:11px}
 .sbm-week .mn-btn{width:40px;height:40px}
@@ -1450,6 +1460,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .sbm-hero.vacation .sh-main{color:#443B7A}
 .sbm-hero.vacation .sh-main .sh-vac-t{color:#5C4CD9}
 .sbm-hero.vacation .sh-sub{color:#8A80B0}
+.sbm-hero.guest{background:linear-gradient(135deg,#F1F7FF 0%,#E6F0FF 55%,#F7FAFF 100%)}
+.sbm-hero.guest .sh-k{color:#3C7AC0}
+.sbm-hero.guest .sh-main{color:#234C75}
+.sbm-hero.guest .sh-main b{color:#1F5FA8}
+.sbm-hero.guest .sh-sub{color:#6A92B8}
 .sbm-hero.none{background:linear-gradient(135deg,#F3F5FE 0%,#FFFFFF 100%)}
 .sbm-hero.none .sh-k{color:#9AA1C0}
 .sbm-hero.none .sh-main{color:var(--ink-soft)}
@@ -1489,6 +1504,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .sb-vac-card .svac-chk{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--lav-ink);background:#fff;border-radius:999px;padding:3px 8px;box-shadow:inset 0 1px 0 #fff}
 .sb-vac-card.on{background:linear-gradient(180deg,#FFFFFF,#EDE9FF);box-shadow:inset 0 0 0 1.6px rgba(139,124,246,.65),0 4px 10px -6px rgba(123,107,242,.4)}
 .sb-vac-card.on .svac-tx b{color:#4B4188}
+.sb-guest-box{margin-top:8px;padding:10px 11px;border-radius:16px;background:linear-gradient(180deg,#FAFCFF,#F2F7FF);box-shadow:var(--shsm),inset 0 0 0 1px rgba(178,210,250,.55)}
+.sb-guest-box.on{background:linear-gradient(180deg,#FFFFFF,#EAF3FF);box-shadow:inset 0 0 0 1.6px rgba(74,144,226,.6),0 4px 10px -6px rgba(74,144,226,.35)}
+.sb-guest-head{display:flex;align-items:center;gap:9px}
+.sb-guest-ico{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#2B6CB0;font-size:17px;box-shadow:var(--shsm)}
+.sb-guest-tx{flex:1;min-width:0}
+.sb-guest-tx b{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}
+.sb-guest-tx small{display:block;font-size:10px;font-weight:700;color:#6A8FB5;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-guest-box .svac-chk{flex:0 0 auto;font-size:10px;font-weight:800;color:#2B6CB0;background:#fff;border-radius:999px;padding:3px 8px;box-shadow:inset 0 1px 0 #fff}
+.sb-guest-box.on .sb-guest-tx b{color:#234C75}
+.sb-guest-row{display:flex;gap:6px;align-items:center;margin-top:8px}
+.sb-guest-row .input{height:40px;flex:1;min-width:0;font-size:12px;padding:0 10px}
+.sb-guest-btn{flex:0 0 auto;height:40px;padding:0 13px;border-radius:12px;border:0;background:linear-gradient(180deg,#7FB8F5,#4A90E2);color:#fff;font-size:11px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #2F6FB5;white-space:nowrap}
+.sb-guest-btn:active{transform:translateY(1px)}
 .sb-grp{display:flex;align-items:center;gap:5px;margin:10px 2px 5px;font-size:10.5px;font-weight:800;color:var(--muted)}
 .sb-grp i{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.6}
 .sb-hist{margin-top:12px}
@@ -1506,6 +1534,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
 .sb-h .n small{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sb-h .n small.sb-per-line{font-size:9.8px;font-weight:800;color:#A98C67;white-space:normal;overflow:visible;text-overflow:clip}
 .sb-h.vac{background:#FAF8FF;box-shadow:inset 0 0 0 1.5px rgba(198,188,255,.55)}
+.sb-h.guest{background:#F5F9FF;box-shadow:inset 0 0 0 1.5px rgba(170,205,245,.6)}
 .sb-h.manual{background:#F5FBF8;box-shadow:inset 0 0 0 1.5px rgba(160,228,214,.55)}
 .sb-h .go{flex:0 0 auto;color:#B9C0DD;font-weight:800;font-size:14px;display:inline-flex}
 .sb-h.now{background:#FFFBF5;box-shadow:inset 0 0 0 1.5px rgba(234,214,188,.8)}
@@ -3075,6 +3104,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
   // v2.1 — 순복이 기록은 { 'YYYY-MM-DD'(주일): { childId, childName, classId, memo, by, byName, at } }
   //  형식이 깨진 칸은 버리고, 쓸 수 있는 칸만 그대로 살린다 (빈 객체가 기본)
   // v5.0 보강 — 순복이 휴가(childId '__vacation__' · kind 'vacation')와 수동 반납일(endDate)을 함께 보존한다.
+  // v5.2 보강 — 방문 친구(childId '__guest__' · kind 'guest' · classId '')도 같은 자리에 보존한다.
   //  기존 기록(둘 다 없는 기록)은 필드 모양을 그대로 유지해 서버 자료와 무결하게 호환한다.
   function normSoonboki(src) {
     var out = {};
@@ -3086,16 +3116,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
       var cid = String(e.childId == null ? '' : e.childId);
       if (!cid) return;
       var wk = sundayOf(w);
+      var isVacRow = (cid === '__vacation__' || e.kind === 'vacation');
+      var isGuestRow = (!isVacRow && (cid === '__guest__' || e.kind === 'guest'));
       var row = {
-        childId: cid,
-        childName: String(e.childName || '').slice(0, 20),
-        classId: String(e.classId || ''),
+        childId: isGuestRow ? '__guest__' : cid,
+        childName: isGuestRow ? (String(e.childName || '').trim().slice(0, 20) || '방문 친구') : String(e.childName || '').slice(0, 20),
+        classId: isGuestRow ? '' : String(e.classId || ''),
         memo: (typeof e.memo === 'string') ? e.memo.slice(0, 40) : '',
         by: (typeof e.by === 'string') ? e.by : null,
         byName: String(e.byName || '').slice(0, 30),
         at: Number(e.at) || 0
       };
-      if (cid === '__vacation__' || e.kind === 'vacation') row.kind = 'vacation';
+      if (isVacRow) row.kind = 'vacation';
+      else if (isGuestRow) row.kind = 'guest';
       if (typeof e.endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.endDate) && e.endDate >= wk) row.endDate = e.endDate;
       out[wk] = row;
     });
@@ -3630,8 +3663,13 @@ body.dnd-on .drag-handle{cursor:grabbing}
     return (t.className || className(t.classId)) + ' 교사';
   }
   var SB_VACATION_ID = '__vacation__';
+  var SB_GUEST_ID = '__guest__';
   function sbIsVacation(e) {
     return !!(e && (e.kind === 'vacation' || e.childId === SB_VACATION_ID));
+  }
+  // v5.2 보강 — 방문 친구 (명단에 없는 친구 · 한국 간 친구가 방문했을 때 · childId '__guest__')
+  function sbIsGuest(e) {
+    return !!(e && (e.kind === 'guest' || e.childId === SB_GUEST_ID));
   }
   function sbWeekKeys() {
     return Object.keys(sbLog()).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
@@ -3691,7 +3729,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var info = sbEndInfo(w, e);
     var vac = sbIsVacation(e);
     if (info.closedBy === 'manual') return { state: 'returned', ref: ref, week: w, entry: e, info: info, vac: vac };
-    return { state: vac ? 'vacation' : 'out', ref: ref, week: w, entry: e, info: info, vac: vac };
+    return { state: vac ? 'vacation' : 'out', ref: ref, week: w, entry: e, info: info, vac: vac, guest: sbIsGuest(e) };
   }
   // 이번 주 기록을 고른다 — 이미 있던 한 줄 메모는 그대로 이어받는다 (휴가 → 아이로 바뀔 때는 휴가 메모를 버림)
   function sbSet(week, childId, memo) {
@@ -3699,7 +3737,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (!c) return false;
     var w = sbWeekOf(week);
     var prev = sbLog()[w] || null;
-    var keepMemo = (prev && !sbIsVacation(prev)) ? (prev.memo || '') : '';
+    var keepMemo = (prev && !sbIsVacation(prev) && !sbIsGuest(prev)) ? (prev.memo || '') : '';
     sbLog()[w] = {
       childId: c.id,
       childName: c.name,
@@ -3722,6 +3760,25 @@ body.dnd-on .drag-handle{cursor:grabbing}
       classId: '',
       memo: keepMemo || '빨래 · 쉬는 날',
       kind: 'vacation',
+      by: actorKey(),
+      byName: sbActorName(),
+      at: Date.now()
+    };
+    return true;
+  }
+  // v5.2 보강 — 방문 친구 직접 입력 — 명단에 없는 친구. 새 친구·휴가처럼 다음 기록 전까지 자동으로 이어짐
+  function sbGuestSet(week, name) {
+    var w = sbWeekOf(week);
+    var nm = String(name == null ? '' : name).trim().slice(0, 20);
+    if (!nm) return false;
+    var prev = sbLog()[w] || null;
+    var keepMemo = sbIsGuest(prev) ? (prev.memo || '') : '';
+    sbLog()[w] = {
+      childId: SB_GUEST_ID,
+      childName: nm,
+      classId: '',
+      memo: keepMemo,
+      kind: 'guest',
       by: actorKey(),
       byName: sbActorName(),
       at: Date.now()
@@ -3767,6 +3824,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     if (t.role === 'admin') return true;
     if (!entry) return true;
     if (sbIsVacation(entry)) return true;
+    if (sbIsGuest(entry)) return true;    // v5.2 — 방문 친구는 어느 반 기록도 아니다 (누구나 고칠 수 있음)
     return entry.classId === t.classId;
   }
   // v2.3 — 모든 반을 반별로 묶어 보여 주는 사람 (관리자 · 로그인 화면)
@@ -3774,13 +3832,23 @@ body.dnd-on .drag-handle{cursor:grabbing}
   function sbChildName(e) {
     if (!e) return '';
     if (sbIsVacation(e)) return '순복이 휴가';
+    if (sbIsGuest(e)) return String(e.childName || '').trim() || '방문 친구';
     var c = childById(e.childId);
     return c ? c.name : (e.childName || '지난 친구');
   }
   function sbClassOf(e) {
     if (!e || sbIsVacation(e)) return '';
+    if (sbIsGuest(e)) return '방문';
     var c = childById(e.childId);
     return (c ? c.classId : (e.classId || ''));
+  }
+  // v5.2 — 반 이름 표시 (방문 친구는 '방문' 그대로 · 나머지는 className)
+  function sbClassLabel(cls) { return cls === '방문' ? '방문' : className(cls); }
+  // v5.2 — 화면에 보여 줄 이름 텍스트: 방문 친구는 '이름 (방문)'
+  function sbNameText(e) {
+    if (!e) return '';
+    if (sbIsVacation(e)) return '순복이 휴가';
+    return sbChildName(e) + (sbIsGuest(e) ? ' (방문)' : '');
   }
   // 지난 기록은 최근 주일부터
   function sbWeeksDesc() { return sbWeekKeys().reverse(); }
@@ -4701,7 +4769,12 @@ body.dnd-on .drag-handle{cursor:grabbing}
       sub = pv.plain + ' ›';
     } else {
       var pp = sbPeriodInfo(a.week, e, wk);
-      main = '<b>' + esc(sbChildName(e)) + '</b>' + (cls ? '<span class="sbt-cls">' + esc(className(cls)) + '</span>' : '');
+      if (sbIsGuest(e)) {
+        tone = ' guest';
+        main = '<b>' + esc(sbChildName(e)) + '</b> <span class="sb-gtag">(방문)</span>';
+      } else {
+        main = '<b>' + esc(sbChildName(e)) + '</b>' + (cls ? '<span class="sbt-cls">' + esc(className(cls)) + '</span>' : '');
+      }
       sub = pp.plain + ' ›';
     }
     return '<button type="button" class="sb-take' + tone + '" data-action="soonboki-open" data-week="' + wk + '" aria-label="이번 주 순복이 보기 · 누가 가져갔는지 고르기">' +
@@ -4736,7 +4809,10 @@ body.dnd-on .drag-handle{cursor:grabbing}
       perLine = '<span class="sc-per">' + sbPeriodHtml(a.week, e, wk) + '</span>';
       if (e && e.memo) memoLine = '<span class="sc-memo">' + svgIco('note') + ' ' + esc(e.memo) + '</span>';
     } else {
-      main = '<b>' + esc(sbChildName(e)) + '</b>' + (cls ? ' <span class="sbt-cls">(' + esc(className(cls)) + ')</span>' : '') + (a.week < wk ? '와 지금도 함께 지내요' : '와 한 주 동안 함께 지내요');
+      if (sbIsGuest(e)) tone = ' guest';
+      main = '<b>' + esc(sbChildName(e)) + '</b>' +
+        (sbIsGuest(e) ? ' <span class="sb-gtag">(방문)</span>' : (cls ? ' <span class="sbt-cls">(' + esc(className(cls)) + ')</span>' : '')) +
+        (a.week < wk ? '와 지금도 함께 지내요' : '와 한 주 동안 함께 지내요');
       perLine = '<span class="sc-per">' + sbPeriodHtml(a.week, e, wk) + '</span>';
       if (e && e.memo) memoLine = '<span class="sc-memo">' + svgIco('note') + ' ' + esc(e.memo) + '</span>';
     }
@@ -4773,6 +4849,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var editable = sbCanEdit(t, e);
     var wd = WD[parseISO(wk).getDay()];
     var vac = sbIsVacation(e);
+    var guest = sbIsGuest(e);
     var pInfo = e ? sbPeriodInfo(wk, e, sbThisWeek()) : null;
 
     var weekNav = '<div class="sbm-week">' +
@@ -4795,11 +4872,11 @@ body.dnd-on .drag-handle{cursor:grabbing}
       var tail = '와 한 주 동안 함께 지내요';
       if (pInfo && pInfo.kind === 'closed' && pInfo.weeks >= 2) tail = '와 ' + pInfo.weeks + '주 동안 함께 지내요';
       else if (pInfo && pInfo.kind === 'ongoing') tail = '와 함께 지내고 있어요';
-      hero = '<div class="sbm-hero">' +
+      hero = '<div class="sbm-hero' + (guest ? ' guest' : '') + '">' +
           '<img src="assets/soonbok-sit.png" alt="순복이">' +
           '<span class="sh-tx"><span class="sh-k">' + svgIco('sheep') + ' ' + (isThis ? '이번 주' : sbWeekLabel(wk) + ' 주') + ' 순복이</span>' +
             '<span class="sh-main">' + (isThis ? '이번 주 순복이는 ' : sbWeekLabel(wk) + ' 주 순복이는 ') + '<b>' + esc(sbChildName(e)) + '</b>' +
-              (cls ? ' <span style="font-weight:700;font-size:12px;color:#9A7644">(' + esc(className(cls)) + ')</span>' : '') +
+              (guest ? ' <span class="sb-gtag">(방문)</span>' : (cls ? ' <span style="font-weight:700;font-size:12px;color:#9A7644">(' + esc(className(cls)) + ')</span>' : '')) +
               tail + '</span>' +
             '<span class="sh-per">' + sbPeriodHtml(wk, e, sbThisWeek()) + '</span>' +
             '<span class="sh-sub">' + (e.byName ? esc(e.byName) + ' 선생님 기록' : '함께 기도해 주세요') + '</span>' +
@@ -4811,7 +4888,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
       if (prevA.state === 'out' || prevA.state === 'vacation') {
         prevSub = sbIsVacation(prevA.entry)
           ? sbWeekLabel(prevA.week) + '부터 순복이 휴가 중이에요 · 이번 주에 새 친구를 고르면 ' + sbWeekLabel(wk) + '에 휴가가 끝나요'
-          : sbWeekLabel(prevA.week) + '부터 ' + sbChildName(prevA.entry) + ' 친구와 함께 지내고 있어요 · 이번 주에 새 친구를 고르면 ' + sbWeekLabel(wk) + '에 마감돼요';
+          : sbWeekLabel(prevA.week) + '부터 ' + (sbIsGuest(prevA.entry) ? sbNameText(prevA.entry) : sbChildName(prevA.entry) + ' 친구') + '와 함께 지내고 있어요 · 이번 주에 새 친구를 고르면 ' + sbWeekLabel(wk) + '에 마감돼요';
       } else if (prevA.state === 'returned') {
         prevSub = prevA.vac ? '순복이 휴가가 끝났어요 · 이번 주에 다음 친구를 골라 주세요' : '교회에 돌아와 있어요 · 이번 주에 다음 친구를 골라 주세요';
       }
@@ -4854,7 +4931,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     // 메모 · 지우기 (고칠 수 있을 때만)
     var memoForm = '';
     if (e && editable) {
-      var memoPh = vac ? '한 줄 메모 · 예: 빨래 · 쉬는 날' : '한 줄 메모 (선택) · 예: 이번 주도 순복이가 함께해요';
+      var memoPh = vac ? '한 줄 메모 · 예: 빨래 · 쉬는 날' : (sbIsGuest(e) ? '한 줄 메모 (선택) · 예: 한국에서 방문했어요' : '한 줄 메모 (선택) · 예: 이번 주도 순복이가 함께해요');
       memoForm = '<form id="sbMemoForm" class="sbm-memo" novalidate>' +
           '<input class="input" name="memo" type="text" maxlength="40" autocomplete="off" value="' + esc(e.memo || '') + '" placeholder="' + memoPh + '" aria-label="순복이 메모">' +
           '<button type="submit" class="save">메모</button>' +
@@ -4892,7 +4969,19 @@ body.dnd-on .drag-handle{cursor:grabbing}
           '<span class="svac-tx"><b>순복이 휴가</b><small>빨래 · 쉬는 주</small></span>' +
           '<span class="svac-chk">' + (vacOn ? '선택됨' : '고르기') + '</span>' +
         '</button>';
-      picker = vacCard + '<div class="sb-pick-h"><span>' + (isThis ? '이번 주' : sbWeekLabel(wk) + ' 주') + '는 누가 가져갔나요?</span><small>한 번 누르면 바로 저장돼요</small></div>' +
+      var guestOn = sbIsGuest(e);
+      var guestCard = '<form id="sbGuestForm" class="sb-guest-box' + (guestOn ? ' on' : '') + '" novalidate>' +
+          '<div class="sb-guest-head">' +
+            '<span class="sb-guest-ico">' + svgIco('user') + '</span>' +
+            '<span class="sb-guest-tx"><b>방문 친구 직접 입력</b><small>' + (guestOn ? '지금 ' + esc(sbNameText(e)) + ' 선택됨' : '명단에 없는 친구 · 이름을 적어 바로 기록') + '</small></span>' +
+            (guestOn ? '<span class="svac-chk">선택됨</span>' : '') +
+          '</div>' +
+          '<div class="sb-guest-row">' +
+            '<input class="input" name="guestName" type="text" maxlength="20" autocomplete="off" placeholder="방문 친구 이름 입력" aria-label="방문 친구 이름" value="' + esc(guestOn ? sbChildName(e) : '') + '">' +
+            '<button type="submit" class="sb-guest-btn">기록</button>' +
+          '</div>' +
+        '</form>';
+      picker = vacCard + guestCard + '<div class="sb-pick-h"><span>' + (isThis ? '이번 주' : sbWeekLabel(wk) + ' 주') + '는 누가 가져갔나요?</span><small>한 번 누르면 바로 저장돼요</small></div>' +
         (grid || '<div class="empty" style="padding:14px">아직 등록된 친구가 없어요.</div>');
     }
 
@@ -4914,12 +5003,15 @@ body.dnd-on .drag-handle{cursor:grabbing}
       }
       var c = sbClassOf(x);
       var xv = sbIsVacation(x);
+      var xg = sbIsGuest(x);
       var xp = sbPeriodInfo(w, x, sbThisWeek());
-      var toneCls = xv ? ' vac' : (xp.kind === 'manual' ? ' manual' : '');
-      var nameHtml = xv ? '<span class="sb-vtag">휴가</span>순복이 휴가 중이에요' : esc(sbChildName(x));
+      var toneCls = xv ? ' vac' : (xg ? ' guest' : (xp.kind === 'manual' ? ' manual' : ''));
+      var nameHtml = xv ? '<span class="sb-vtag">휴가</span>순복이 휴가 중이에요'
+        : (esc(sbChildName(x)) + (xg ? ' <span class="sb-gtag">(방문)</span>' : ''));
       var metaHtml = xv
         ? (x.memo ? esc(x.memo) : '빨래 · 쉬는 주')
-        : ((c ? esc(className(c)) : '') + (x.memo ? ((c ? ' · ' : '') + esc(x.memo)) : ''));
+        : (xg ? ('방문 친구' + (x.memo ? ' · ' + esc(x.memo) : ''))
+          : ((c ? esc(sbClassLabel(c)) : '') + (x.memo ? ((c ? ' · ' : '') + esc(x.memo)) : '')));
       return '<button type="button" class="sb-h' + (isNow ? ' now' : '') + toneCls + '" data-action="sb-hist" data-week="' + w + '">' +
         '<span class="d">' + sbWeekLabel(w) + '<small>' + WD[parseISO(w).getDay()] + '요일</small></span>' +
         '<span class="n">' + nameHtml +
@@ -4949,7 +5041,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
     }
 
     return '<div class="modal-head"><div><h3>' + svgIco('sheep') + ' 순복이 가져간 친구</h3>' +
-        '<p>매주 한 친구 · 순복이 휴가 · 다음 기록까지 자동 이어짐</p></div>' +
+        '<p>매주 한 친구 · 순복이 휴가 · 방문 친구 · 다음 기록까지 자동 이어짐</p></div>' +
         '<button class="x-btn" data-action="modal-close" aria-label="닫기">' + svgIco('x') + '</button></div>' +
       weekNav + hero + periodBox + tabBar + bodyHtml +
       '<div class="modal-actions" style="margin-top:14px"><button type="button" class="btn ghost" data-action="modal-close">닫기</button></div>';
@@ -4988,6 +5080,26 @@ body.dnd-on .drag-handle{cursor:grabbing}
     toast((wk === sbThisWeek() ? '이번 주' : sbWeekLabel(wk) + ' 주') + ' 순복이를 휴가로 기록했어요 · 빨래 · 쉬는 주');
   }
 
+  // v5.2 보강 — 방문 친구를 직접 입력해 기록 (다음 친구·휴가·방문 기록 전까지 자동 이어짐)
+  function sbPickGuest(name, week) {
+    var t = currentTeacher();
+    var nm = String(name == null ? '' : name).trim().slice(0, 20);
+    if (!nm) { toast('친구 이름을 입력해 주세요'); return; }
+    var wk = sbWeekOf(week);
+    var prev = sbOf(wk);
+    if (prev && !sbCanEdit(t, prev)) { toast('그 주 기록은 그 반 선생님이나 관리자만 바꿀 수 있어요.'); return; }
+    if (!sbGuestSet(wk, nm)) { toast('친구 이름을 입력해 주세요'); return; }
+    save();
+    render();
+    openSoonboki(wk, sbTab);
+    var closedNote = '';
+    if (wk === sbThisWeek()) {
+      var older = sbWeekKeys().filter(function (k) { return k < wk; });
+      if (older.length) { var ow = older[older.length - 1]; var oi = sbEndInfo(ow); if (oi.closedBy === 'next' && oi.end === wk) closedNote = ' · 앞 기록(' + sbWeekLabel(ow) + ' ~ ' + sbWeekLabel(wk) + ')은 자동 마감됐어요'; }
+    }
+    toast(nm + ' (방문) 친구가 ' + (wk === sbThisWeek() ? '이번 주' : sbWeekLabel(wk) + ' 주') + ' 순복이와 함께 지내요' + closedNote);
+  }
+
   // v5.0 보강 — 반납 완료(교회 보관) / 휴가 끝 (복귀)
   function sbReturnSubmit(form) {
     var wk = sbViewWeek || sbWeekOf(ui.date);
@@ -5021,8 +5133,8 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var e = sbOf(wk);
     if (!e) return;
     if (!sbCanEdit(currentTeacher(), e)) { toast('이 기록은 그 반 선생님이나 관리자만 지울 수 있어요.'); return; }
-    openConfirm(sbIsVacation(e) ? '순복이 휴가 기록을 지울까요?' : '순복이 기록을 지울까요?',
-      sbWeekLabel(wk) + ' 주 기록(' + sbChildName(e) + ')을 지웁니다.',
+    openConfirm(sbIsVacation(e) ? '순복이 휴가 기록을 지울까요?' : (sbIsGuest(e) ? '방문 친구 기록을 지울까요?' : '순복이 기록을 지울까요?'),
+      sbWeekLabel(wk) + ' 주 기록(' + sbNameText(e) + ')을 지웁니다.',
       function () {
         confirmCb = null;
         sbRemove(wk);
@@ -7306,7 +7418,9 @@ body.dnd-on .drag-handle{cursor:grabbing}
     var sbWhere = '아직 기록 전';
     if (sbNowA.state === 'returned') sbWhere = sbNowA.vac ? '순복이 휴가 끝 · 다음 친구를 골라 주세요' : '교회에 돌아왔어요 · 다음 친구를 골라 주세요';
     else if (sbNowA.state === 'vacation') sbWhere = '휴가 · ' + sbPeriodInfo(sbNowA.week, sbNowA.entry, sbThisWeek()).plain;
-    else if (sbNowA.state === 'out') sbWhere = sbChildName(sbNowA.entry) + (sbClassOf(sbNowA.entry) ? ' · ' + className(sbClassOf(sbNowA.entry)) : '') + ' · ' + sbPeriodInfo(sbNowA.week, sbNowA.entry, sbThisWeek()).plain;
+    else if (sbNowA.state === 'out') sbWhere = sbIsGuest(sbNowA.entry)
+      ? sbNameText(sbNowA.entry) + ' · ' + sbPeriodInfo(sbNowA.week, sbNowA.entry, sbThisWeek()).plain
+      : sbChildName(sbNowA.entry) + (sbClassOf(sbNowA.entry) ? ' · ' + sbClassLabel(sbClassOf(sbNowA.entry)) : '') + ' · ' + sbPeriodInfo(sbNowA.week, sbNowA.entry, sbThisWeek()).plain;
     var sbAdminBlock =
       '<div class="section-title">순복이 · 선생님 기도제목 <small>우리 부서 나눔</small></div>' +
       '<div class="card" style="padding:3px 13px">' +
@@ -10650,6 +10764,12 @@ body.dnd-on .drag-handle{cursor:grabbing}
     } else if (e.target.id === 'prayerForm') {
       e.preventDefault();
       submitPrayer(e.target);
+    } else if (e.target.id === 'sbGuestForm') {
+      e.preventDefault();
+      var gEl = e.target.querySelector('input[name="guestName"]');
+      var gName = gEl ? String(gEl.value || '').trim() : '';
+      if (!gName) { toast('친구 이름을 입력해 주세요'); if (gEl) gEl.focus(); return; }
+      sbPickGuest(gName, sbViewWeek || sbWeekOf(ui.date));
     } else if (e.target.id === 'sbMemoForm') {
       e.preventDefault();
       var mEl = e.target.querySelector('input[name="memo"]');

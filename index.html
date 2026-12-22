@@ -6066,7 +6066,7 @@ body.dnd-on .drag-handle{cursor:grabbing}
           inner = ts.map(function (tr) { return teacherChipHtml(tr, tAbsOf(dateKey, tr.id), true); })
             .join('<span class="rb-sep" aria-hidden="true">·</span>');
         } else if (allTs.length) {
-          inner = '현장 선생님 없음 · 온라인 ' + (allTs.length - ts.length) + '명';
+          inner = '온라인 ' + (allTs.length - ts.length) + '명';
         } else {
           inner = '선생님 미배정';
         }

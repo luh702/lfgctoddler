@@ -6060,20 +6060,22 @@ body.dnd-on .drag-handle{cursor:grabbing}
         var allTs = teachersOfClass(c.id);
         var ts = allTs.filter(function (x) { return !tOnlineOffsite(dateKey, x); });
         var meta = classMeta(c.id);
-        var rowRole = ts.some(hasRosterRole);
+        var rowRole = (ts.length ? ts : allTs).some(hasRosterRole);
         var inner;
         if (ts.length) {
           inner = ts.map(function (tr) { return teacherChipHtml(tr, tAbsOf(dateKey, tr.id), true); })
             .join('<span class="rb-sep" aria-hidden="true">·</span>');
         } else if (allTs.length) {
-          inner = '온라인 ' + (allTs.length - ts.length) + '명';
+          // v5.3d — 온라인 교사만 있는 반도 '온라인 N명' 글자 대신 실제 교사 칩(이름 + 이름 아래 작은 '온라인' 배지)으로 표시
+          inner = allTs.map(function (tr) { return teacherChipHtml(tr, null, true); })
+            .join('<span class="rb-sep" aria-hidden="true">·</span>');
         } else {
           inner = '선생님 미배정';
         }
         return '<div class="rb-row' + (c.id === mine ? ' now' : '') + '">' +
           '<span class="rb-dot" style="background:' + meta.color + '"></span>' +
           '<span class="rb-nm" style="--cc:' + meta.color + '">' + classIcoHtml(c.id) + ' ' + esc(c.name) + '</span>' +
-          '<span class="rb-t' + (ts.length ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' + inner + '</span>' +
+          '<span class="rb-t' + ((ts.length || allTs.length) ? '' : ' none') + (rowRole ? ' has-role' : '') + '">' + inner + '</span>' +
           (c.id === mine ? '<span class="rb-me">우리 반</span>' : '') +
         '</div>';
       }).join('');
